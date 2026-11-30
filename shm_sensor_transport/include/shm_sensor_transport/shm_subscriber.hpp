@@ -45,7 +45,7 @@ class ShmSubscriber
 public:
   using Traits = ShmMessageTraits<SensorMessageT>;
   using MetadataMessage = typename Traits::MetadataMessage;
-  using Callback = std::function<void(std::unique_ptr<SensorMessageT>, const MetadataMessage &)>;
+  using Callback = std::function<void (std::unique_ptr<SensorMessageT>, const MetadataMessage &)>;
 
   template<typename NodeT>
   ShmSubscriber(
@@ -53,8 +53,9 @@ public:
   {
     if (node == nullptr) {throw std::invalid_argument("node must not be null");}
     if (!callback) {throw std::invalid_argument("callback must not be empty");}
-    auto state = std::make_shared<State>(std::move(callback), options.rate_limit_hz,
-        node->get_logger());
+    auto state = std::make_shared<State>(
+      std::move(callback), options.rate_limit_hz,
+      node->get_logger());
     shm_transport::ShmSubscriberOptions transport_options;
     transport_options.qos = options.qos;
     transport_options.subscription_options = options.subscription_options;

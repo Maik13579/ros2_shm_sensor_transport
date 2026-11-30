@@ -177,7 +177,7 @@ TEST_F(PointCloudTransportShmFixture, PublishesAndSubscribesThroughPointCloudTra
   point_cloud_transport::PointCloudTransport pub_transport(pub_node);
   point_cloud_transport::PointCloudTransport sub_transport(sub_node);
   auto pub = pub_transport.advertise(topic, qos.get_rmw_qos_profile());
-  auto hints = point_cloud_transport::TransportHints("shm");
+  auto hints = point_cloud_transport::TransportHints(std::string{"shm"});
   auto sub = sub_transport.subscribe(
     topic,
     qos.get_rmw_qos_profile(),

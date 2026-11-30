@@ -59,8 +59,9 @@ public:
     const std::string & topic, const rclcpp::QoS & qos, CallbackT && callback,
     const rclcpp::SubscriptionOptions & options = {})
   {
-    return rclcpp::create_subscription<MessageT>(parameters_, topics_, topic, qos,
-             std::forward<CallbackT>(callback), options);
+    return rclcpp::create_subscription<MessageT>(
+      parameters_, topics_, topic, qos,
+      std::forward<CallbackT>(callback), options);
   }
 
 private:

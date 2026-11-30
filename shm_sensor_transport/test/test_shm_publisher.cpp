@@ -174,7 +174,8 @@ TEST_F(RclcppFixture, CompressedImagePublisherPublishesReadableMetadata)
   EXPECT_EQ(meta->format, "jpeg");
 
   shm_transport::ShmHandle handle;
-  EXPECT_EQ(handle.copy_payload(meta->payload),
+  EXPECT_EQ(
+    handle.copy_payload(meta->payload),
     (std::vector<std::uint8_t>{0xff, 0xd8, 1, 2, 0xff, 0xd9}));
 }
 

@@ -71,8 +71,9 @@ shm_sensor_transport::ShmPublisherOptions publisher_options(
   const auto prefix = parameter_prefix(base_topic);
   shm_sensor_transport::ShmPublisherOptions options;
   options.qos = make_qos(custom_qos);
-  options.name_prefix = declare_or_get_parameter<std::string>(node, prefix + ".name_prefix",
-        "ros2_shm_sensor");
+  options.name_prefix = declare_or_get_parameter<std::string>(
+    node, prefix + ".name_prefix",
+    "ros2_shm_sensor");
   options.slot_count = declare_or_get_parameter<int>(node, prefix + ".slot_count", 8);
   const auto slot_size = declare_or_get_parameter<std::int64_t>(
     node, prefix + ".slot_size_bytes", 0);
