@@ -54,8 +54,7 @@ def test_three_warmup_messages_precede_measurement(tmp_path, subscribers):
     assert rows['Expected frames'] == [delivered] * 7
     assert rows['Received frames'] == [delivered] * 7
     assert rows['Valid frames'] == [f'{delivered} / {delivered}'] * 7
-    assert rows['IPC pointer matches'] == ['—'] * 6 + [
-        f'{delivered} / {delivered}']
+    assert 'IPC pointer matches' not in rows
     results = json.loads(json_output.read_text())
     assert list(results['phases']) == labels
     for phase in results['phases'].values():

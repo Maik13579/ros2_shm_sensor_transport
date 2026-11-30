@@ -544,8 +544,6 @@ def print_summary_table(summaries: dict[str, PhaseSummary]) -> None:
         ('Expected frames', lambda s: str(s.expected_frames)),
         ('Received frames', lambda s: str(s.received_frames)),
         ('Valid frames', lambda s: f'{s.valid_frames} / {s.received_frames}'),
-        ('IPC pointer matches', lambda s:
-         f'{s.zero_copy_frames} / {s.received_frames}' if s.zero_copy_frames is not None else '—'),
         ('Mean latency', lambda s: f'{s.mean_latency_ms:.3f} ms'),
         ('Median latency', lambda s: f'{s.median_latency_ms:.3f} ms'),
         ('Min latency', lambda s: f'{s.min_latency_ms:.3f} ms'),

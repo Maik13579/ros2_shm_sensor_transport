@@ -31,8 +31,8 @@ communication. Both SHM publishing paths use eight slots, each sized for one
 payload. Python SHM subscribers reconstruct `sensor_msgs.msg.Image` through
 `ShmSubscriber` and `RosImageLoader`; C++ SHM subscribers use `ShmImageSubscriber`.
 IPC publishes a `std::unique_ptr<Image>` and uses `Image::ConstSharedPtr`
-subscriptions. Its pointer row counts deliveries with both the same message
-address and the same payload address as the source. Multiple IPC subscribers
+subscriptions. IPC verification checks that the received message and payload
+addresses match the source. Multiple IPC subscribers
 share the immutable image; the other six phases use separate subscriber processes.
 
 The publisher fills the payload before taking its timestamp. Latency runs from
@@ -76,7 +76,6 @@ ros2 run shm_sensor_transport_test benchmark_image_transport \
 | Expected frames | 600 | 600 | 600 | 600 | 600 | 600 | 600 |
 | Received frames | 153 | 600 | 600 | 158 | 600 | 600 | 600 |
 | Valid frames | 153 / 153 | 600 / 600 | 600 / 600 | 158 / 158 | 600 / 600 | 600 / 600 | 600 / 600 |
-| IPC pointer matches | — | — | — | — | — | — | 600 / 600 |
 | Mean latency | 2.549 ms | 1.423 ms | 1.299 ms | 1.031 ms | 0.865 ms | 0.768 ms | 0.073 ms |
 | Median latency | 2.523 ms | 1.398 ms | 1.255 ms | 1.014 ms | 0.856 ms | 0.766 ms | 0.074 ms |
 | Min latency | 1.354 ms | 0.627 ms | 0.513 ms | 0.450 ms | 0.374 ms | 0.299 ms | 0.008 ms |
@@ -106,7 +105,6 @@ ros2 run shm_sensor_transport_test benchmark_image_transport \
 | Expected frames | 1200 | 1200 | 1200 | 1200 | 1200 | 1200 | 1200 |
 | Received frames | 463 | 1200 | 1200 | 352 | 1200 | 1200 | 1200 |
 | Valid frames | 463 / 463 | 1200 / 1200 | 1200 / 1200 | 352 / 352 | 1200 / 1200 | 1200 / 1200 | 1200 / 1200 |
-| IPC pointer matches | — | — | — | — | — | — | 1200 / 1200 |
 | Mean latency | 2.641 ms | 1.507 ms | 1.421 ms | 1.237 ms | 0.915 ms | 0.765 ms | 0.094 ms |
 | Median latency | 2.556 ms | 1.470 ms | 1.392 ms | 1.197 ms | 0.894 ms | 0.756 ms | 0.091 ms |
 | Min latency | 1.440 ms | 0.595 ms | 0.511 ms | 0.494 ms | 0.367 ms | 0.287 ms | 0.014 ms |
@@ -136,7 +134,6 @@ ros2 run shm_sensor_transport_test benchmark_image_transport \
 | Expected frames | 1800 | 1800 | 1800 | 1800 | 1800 | 1800 | 1800 |
 | Received frames | 781 | 1800 | 1800 | 766 | 1800 | 1800 | 1800 |
 | Valid frames | 781 / 781 | 1800 / 1800 | 1800 / 1800 | 766 / 766 | 1800 / 1800 | 1800 / 1800 | 1800 / 1800 |
-| IPC pointer matches | — | — | — | — | — | — | 1800 / 1800 |
 | Mean latency | 2.949 ms | 1.640 ms | 1.494 ms | 1.293 ms | 0.912 ms | 0.779 ms | 0.101 ms |
 | Median latency | 2.843 ms | 1.614 ms | 1.465 ms | 1.254 ms | 0.906 ms | 0.769 ms | 0.104 ms |
 | Min latency | 1.429 ms | 0.635 ms | 0.564 ms | 0.437 ms | 0.351 ms | 0.283 ms | 0.013 ms |
@@ -166,7 +163,6 @@ ros2 run shm_sensor_transport_test benchmark_image_transport \
 | Expected frames | 300 | 300 | 300 | 300 | 300 | 300 | 300 |
 | Received frames | 80 | 300 | 300 | 86 | 300 | 300 | 300 |
 | Valid frames | 80 / 80 | 300 / 300 | 300 / 300 | 86 / 86 | 300 / 300 | 300 / 300 | 300 / 300 |
-| IPC pointer matches | — | — | — | — | — | — | 300 / 300 |
 | Mean latency | 2.504 ms | 1.538 ms | 1.563 ms | 1.238 ms | 0.924 ms | 0.769 ms | 0.090 ms |
 | Median latency | 2.477 ms | 1.522 ms | 1.521 ms | 1.185 ms | 0.924 ms | 0.751 ms | 0.093 ms |
 | Min latency | 1.444 ms | 0.676 ms | 0.657 ms | 0.497 ms | 0.384 ms | 0.328 ms | 0.029 ms |
@@ -196,7 +192,6 @@ ros2 run shm_sensor_transport_test benchmark_image_transport \
 | Expected frames | 1200 | 1200 | 1200 | 1200 | 1200 | 1200 | 1200 |
 | Received frames | 1200 | 1200 | 1200 | 1200 | 1200 | 1200 | 1200 |
 | Valid frames | 1200 / 1200 | 1200 / 1200 | 1200 / 1200 | 1200 / 1200 | 1200 / 1200 | 1200 / 1200 | 1200 / 1200 |
-| IPC pointer matches | — | — | — | — | — | — | 1200 / 1200 |
 | Mean latency | 0.893 ms | 0.778 ms | 0.698 ms | 0.432 ms | 0.488 ms | 0.398 ms | 0.045 ms |
 | Median latency | 0.857 ms | 0.760 ms | 0.666 ms | 0.417 ms | 0.478 ms | 0.392 ms | 0.038 ms |
 | Min latency | 0.379 ms | 0.249 ms | 0.215 ms | 0.123 ms | 0.141 ms | 0.085 ms | 0.003 ms |
@@ -226,7 +221,6 @@ ros2 run shm_sensor_transport_test benchmark_image_transport \
 | Expected frames | 150 | 150 | 150 | 150 | 150 | 150 | 150 |
 | Received frames | 37 | 150 | 150 | 34 | 150 | 150 | 150 |
 | Valid frames | 37 / 37 | 150 / 150 | 150 / 150 | 34 / 34 | 150 / 150 | 150 / 150 | 150 / 150 |
-| IPC pointer matches | — | — | — | — | — | — | 150 / 150 |
 | Mean latency | 8.566 ms | 3.465 ms | 3.143 ms | 3.734 ms | 2.285 ms | 2.003 ms | 0.106 ms |
 | Median latency | 8.413 ms | 3.205 ms | 2.938 ms | 3.828 ms | 2.116 ms | 1.887 ms | 0.110 ms |
 | Min latency | 6.227 ms | 1.560 ms | 1.421 ms | 2.035 ms | 0.976 ms | 0.890 ms | 0.037 ms |
