@@ -12,15 +12,16 @@
   <depend>rclcpp</depend>
   <depend>rclcpp_components</depend>
   <depend>sensor_msgs</depend>
+  <depend>shm_sensor_transport</depend>
+
+  <exec_depend>ament_index_python</exec_depend>
 
   <exec_depend>python3-numpy</exec_depend>
   <exec_depend>rclpy</exec_depend>
-  <exec_depend>shm_sensor_transport</exec_depend>
   <exec_depend>shm_sensor_transport_interfaces</exec_depend>
   <exec_depend>shm_sensor_transport_py</exec_depend>
 
   <test_depend>ament_cmake_pytest</test_depend>
-  <test_depend>shm_sensor_transport</test_depend>
   <test_depend>shm_transport_py</test_depend>
   <test_depend>rmw_fastrtps_cpp</test_depend>
   <exec_depend>launch</exec_depend>

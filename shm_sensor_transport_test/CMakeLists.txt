@@ -24,9 +24,11 @@ find_package(ament_cmake_python REQUIRED)
 find_package(rclcpp REQUIRED)
 find_package(rclcpp_components REQUIRED)
 find_package(sensor_msgs REQUIRED)
+find_package(shm_sensor_transport REQUIRED)
 
 add_library(benchmark_image_publisher_component SHARED
   src/benchmark_image_publisher_component.cpp
+  src/benchmark_image_subscriber.cpp
   src/register_components.cpp
 )
 target_compile_features(benchmark_image_publisher_component PUBLIC cxx_std_17)
@@ -36,6 +38,7 @@ target_include_directories(benchmark_image_publisher_component PUBLIC
 )
 target_link_libraries(benchmark_image_publisher_component PUBLIC
   rclcpp::rclcpp
+  shm_sensor_transport::shm_sensor_transport
   rclcpp_components::component
   ${sensor_msgs_TARGETS}
 )
@@ -50,7 +53,11 @@ target_link_libraries(benchmark_image_publisher PUBLIC
   rclcpp::rclcpp
 )
 
-install(TARGETS benchmark_image_publisher benchmark_image_publisher_component
+add_executable(benchmark_image_subscriber src/benchmark_image_subscriber_main.cpp)
+target_link_libraries(benchmark_image_subscriber PUBLIC benchmark_image_publisher_component)
+
+install(TARGETS benchmark_image_publisher benchmark_image_subscriber
+  benchmark_image_publisher_component
   ARCHIVE DESTINATION lib
   LIBRARY DESTINATION lib
   RUNTIME DESTINATION lib/${PROJECT_NAME}
@@ -61,7 +68,7 @@ install(DIRECTORY include/
 install(PROGRAMS scripts/benchmark_image_transport
   DESTINATION lib/${PROJECT_NAME}
 )
-install(FILES package.xml
+install(FILES package.xml README.md
   DESTINATION share/${PROJECT_NAME}
 )
 install(DIRECTORY test
@@ -72,7 +79,6 @@ ament_python_install_package(${PROJECT_NAME})
 
 if(BUILD_TESTING)
   find_package(ament_cmake_pytest REQUIRED)
-  find_package(shm_sensor_transport REQUIRED)
   add_executable(sensor_interop_peer src/sensor_interop_peer.cpp)
   target_link_libraries(sensor_interop_peer PUBLIC shm_sensor_transport::shm_sensor_transport)
   ament_add_pytest_test(test_sensor_interop test/test_sensor_interop.py TIMEOUT 90
@@ -80,7 +86,7 @@ if(BUILD_TESTING)
         "ROS_LOG_DIR=${CMAKE_CURRENT_BINARY_DIR}/ros_logs"
         "RMW_IMPLEMENTATION=rmw_fastrtps_cpp"
         "ROS_DOMAIN_ID=225")
-  ament_add_pytest_test(test_benchmark_warmup test/test_benchmark_warmup.py TIMEOUT 60
+  ament_add_pytest_test(test_benchmark_warmup test/test_benchmark_warmup.py TIMEOUT 120
     ENV "ROS_LOG_DIR=${CMAKE_CURRENT_BINARY_DIR}/ros_logs"
         "RMW_IMPLEMENTATION=rmw_fastrtps_cpp"
         "ROS_DOMAIN_ID=227")

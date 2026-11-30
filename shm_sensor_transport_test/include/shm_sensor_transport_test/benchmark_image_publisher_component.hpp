@@ -15,10 +15,13 @@
 #pragma once
 
 #include <cstdint>
+#include <functional>
+#include <memory>
 #include <string>
 
 #include <rclcpp/rclcpp.hpp>
 #include <sensor_msgs/msg/image.hpp>
+#include <shm_sensor_transport/shm_publisher.hpp>
 
 namespace shm_sensor_transport_test
 {
@@ -29,6 +32,9 @@ class BenchmarkImagePublisherComponent : public rclcpp::Node
 public:
   /// @brief Construct the publisher node and declare benchmark parameters.
   explicit BenchmarkImagePublisherComponent(const rclcpp::NodeOptions & options);
+
+  /// Observe pointer identities before ownership is transferred to the publisher.
+  void set_publish_observer(std::function<void(const sensor_msgs::msg::Image &)> observer);
 
 private:
   /// @brief Publish the next benchmark image frame until the configured count is reached.
@@ -48,6 +54,8 @@ private:
   rclcpp::Time warmup_finished_;
   bool measurement_started_{false};
   rclcpp::Publisher<sensor_msgs::msg::Image>::SharedPtr publisher_;
+  std::unique_ptr<shm_sensor_transport::ShmImagePublisher> shm_publisher_;
+  std::function<void(const sensor_msgs::msg::Image &)> publish_observer_;
   rclcpp::TimerBase::SharedPtr timer_;
 };
 

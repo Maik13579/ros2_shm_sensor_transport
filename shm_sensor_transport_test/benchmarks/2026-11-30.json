@@ -1,7 +1,7 @@
 {
-  "date": "2026-11-30T12:56:12.721431+00:00",
+  "date": "2026-11-30T17:12:50.436236+00:00",
   "sensor_version": "1.0.0",
-  "core_commit": "c469077",
+  "core_commit": "707b982",
   "ros_distro": "jazzy",
   "python": "3.12.3",
   "platform": "Linux-6.8.0-151-generic-x86_64-with-glibc2.39",
@@ -9,425 +9,137 @@
   "repetitions": 3,
   "warmup_frames": 3,
   "warmup_pause_seconds": 1.0,
+  "publisher_language": "C++",
   "results": [
     {
       "case": "1MiB_120Hz_1sub",
       "repetition": 1,
       "frames": 600,
       "payload_bytes": 1048576,
-      "rate_hz": 120,
+      "rate_hz": 120.0,
       "subscribers": 1,
-      "metrics": {
-        "Subscribers": [
-          "1",
-          "1"
-        ],
-        "Expected delivered frames": [
-          "600",
-          "600"
-        ],
-        "Received frames": [
-          "167",
-          "600"
-        ],
-        "Valid frames": [
-          "167 / 167",
-          "600 / 600"
-        ],
-        "Mean latency": [
-          "1.396 ms",
-          "0.763 ms"
-        ],
-        "Median latency": [
-          "1.321 ms",
-          "0.713 ms"
-        ],
-        "Min latency": [
-          "1.032 ms",
-          "0.423 ms"
-        ],
-        "Max latency": [
-          "2.116 ms",
-          "1.778 ms"
-        ],
-        "Receive rate": [
-          "33.6 fps",
-          "120.2 fps"
-        ],
-        "Receive throughput": [
-          "33.6 MiB/s",
-          "120.2 MiB/s"
-        ],
-        "Wall throughput": [
-          "25.3 MiB/s",
-          "107.2 MiB/s"
-        ],
-        "CPU time / wall time": [
-          "1.134 s / 6.588 s",
-          "1.164 s / 5.597 s"
-        ],
-        "CPU percent": [
-          "17.2%",
-          "20.8%"
-        ],
-        "Max RSS, benchmark process": [
-          "74532 KiB",
-          "74940 KiB"
-        ],
-        "Max RSS, child processes": [
-          "81548 KiB",
-          "88252 KiB"
-        ]
-      }
-    },
-    {
-      "case": "1MiB_120Hz_2sub",
-      "repetition": 1,
-      "frames": 600,
-      "payload_bytes": 1048576,
-      "rate_hz": 120,
-      "subscribers": 2,
-      "metrics": {
-        "Subscribers": [
-          "2",
-          "2"
-        ],
-        "Expected delivered frames": [
-          "1200",
-          "1200"
-        ],
-        "Received frames": [
-          "116",
-          "1200"
-        ],
-        "Valid frames": [
-          "116 / 116",
-          "1200 / 1200"
-        ],
-        "Mean latency": [
-          "1.570 ms",
-          "0.761 ms"
-        ],
-        "Median latency": [
-          "1.529 ms",
-          "0.726 ms"
-        ],
-        "Min latency": [
-          "1.145 ms",
-          "0.424 ms"
-        ],
-        "Max latency": [
-          "3.393 ms",
-          "1.888 ms"
-        ],
-        "Receive rate": [
-          "23.4 fps",
-          "240.4 fps"
-        ],
-        "Receive throughput": [
-          "23.4 MiB/s",
-          "240.4 MiB/s"
-        ],
-        "Wall throughput": [
-          "17.6 MiB/s",
-          "214.5 MiB/s"
-        ],
-        "CPU time / wall time": [
-          "1.350 s / 6.589 s",
-          "1.544 s / 5.595 s"
-        ],
-        "CPU percent": [
-          "20.5%",
-          "27.6%"
-        ],
-        "Max RSS, benchmark process": [
-          "75072 KiB",
-          "75452 KiB"
-        ],
-        "Max RSS, child processes": [
-          "81752 KiB",
-          "88568 KiB"
-        ]
-      }
-    },
-    {
-      "case": "1MiB_120Hz_3sub",
-      "repetition": 1,
-      "frames": 600,
-      "payload_bytes": 1048576,
-      "rate_hz": 120,
-      "subscribers": 3,
-      "metrics": {
-        "Subscribers": [
-          "3",
-          "3"
-        ],
-        "Expected delivered frames": [
-          "1800",
-          "1800"
-        ],
-        "Received frames": [
-          "265",
-          "1800"
-        ],
-        "Valid frames": [
-          "265 / 265",
-          "1800 / 1800"
-        ],
-        "Mean latency": [
-          "1.573 ms",
-          "0.793 ms"
-        ],
-        "Median latency": [
-          "1.527 ms",
-          "0.752 ms"
-        ],
-        "Min latency": [
-          "1.129 ms",
-          "0.448 ms"
-        ],
-        "Max latency": [
-          "3.112 ms",
-          "2.087 ms"
-        ],
-        "Receive rate": [
-          "53.4 fps",
-          "360.7 fps"
-        ],
-        "Receive throughput": [
-          "53.4 MiB/s",
-          "360.7 MiB/s"
-        ],
-        "Wall throughput": [
-          "40.2 MiB/s",
-          "321.7 MiB/s"
-        ],
-        "CPU time / wall time": [
-          "1.747 s / 6.589 s",
-          "2.003 s / 5.596 s"
-        ],
-        "CPU percent": [
-          "26.5%",
-          "35.8%"
-        ],
-        "Max RSS, benchmark process": [
-          "74444 KiB",
-          "75168 KiB"
-        ],
-        "Max RSS, child processes": [
-          "82344 KiB",
-          "88964 KiB"
-        ]
-      }
-    },
-    {
-      "case": "1MiB_60Hz_1sub",
-      "repetition": 1,
-      "frames": 300,
-      "payload_bytes": 1048576,
-      "rate_hz": 60,
-      "subscribers": 1,
-      "metrics": {
-        "Subscribers": [
-          "1",
-          "1"
-        ],
-        "Expected delivered frames": [
-          "300",
-          "300"
-        ],
-        "Received frames": [
-          "9",
-          "300"
-        ],
-        "Valid frames": [
-          "9 / 9",
-          "300 / 300"
-        ],
-        "Mean latency": [
-          "1.447 ms",
-          "0.852 ms"
-        ],
-        "Median latency": [
-          "1.393 ms",
-          "0.755 ms"
-        ],
-        "Min latency": [
-          "1.303 ms",
-          "0.483 ms"
-        ],
-        "Max latency": [
-          "1.888 ms",
-          "2.154 ms"
-        ],
-        "Receive rate": [
-          "2.7 fps",
-          "60.2 fps"
-        ],
-        "Receive throughput": [
-          "2.7 MiB/s",
-          "60.2 MiB/s"
-        ],
-        "Wall throughput": [
-          "1.2 MiB/s",
-          "53.8 MiB/s"
-        ],
-        "CPU time / wall time": [
-          "0.567 s / 7.563 s",
-          "0.668 s / 5.572 s"
-        ],
-        "CPU percent": [
-          "7.5%",
-          "12.0%"
-        ],
-        "Max RSS, benchmark process": [
-          "74416 KiB",
-          "75216 KiB"
-        ],
-        "Max RSS, child processes": [
-          "81308 KiB",
-          "87756 KiB"
-        ]
-      }
-    },
-    {
-      "case": "256KiB_240Hz_1sub",
-      "repetition": 1,
-      "frames": 1200,
-      "payload_bytes": 262144,
-      "rate_hz": 240,
-      "subscribers": 1,
-      "metrics": {
-        "Subscribers": [
-          "1",
-          "1"
-        ],
-        "Expected delivered frames": [
-          "1200",
-          "1200"
-        ],
-        "Received frames": [
-          "1200",
-          "1200"
-        ],
-        "Valid frames": [
-          "1200 / 1200",
-          "1200 / 1200"
-        ],
-        "Mean latency": [
-          "0.559 ms",
-          "0.445 ms"
-        ],
-        "Median latency": [
-          "0.542 ms",
-          "0.436 ms"
-        ],
-        "Min latency": [
-          "0.326 ms",
-          "0.200 ms"
-        ],
-        "Max latency": [
-          "1.044 ms",
-          "0.788 ms"
-        ],
-        "Receive rate": [
-          "240.2 fps",
-          "240.2 fps"
-        ],
-        "Receive throughput": [
-          "60.1 MiB/s",
-          "60.0 MiB/s"
-        ],
-        "Wall throughput": [
-          "53.5 MiB/s",
-          "53.5 MiB/s"
-        ],
-        "CPU time / wall time": [
-          "1.394 s / 5.603 s",
-          "1.106 s / 5.608 s"
-        ],
-        "CPU percent": [
-          "24.9%",
-          "19.7%"
-        ],
-        "Max RSS, benchmark process": [
-          "74380 KiB",
-          "74876 KiB"
-        ],
-        "Max RSS, child processes": [
-          "79152 KiB",
-          "79704 KiB"
-        ]
-      }
-    },
-    {
-      "case": "4MiB_30Hz_1sub",
-      "repetition": 1,
-      "frames": 150,
-      "payload_bytes": 4194304,
-      "rate_hz": 30,
-      "subscribers": 1,
-      "metrics": {
-        "Subscribers": [
-          "1",
-          "1"
-        ],
-        "Expected delivered frames": [
-          "150",
-          "150"
-        ],
-        "Received frames": [
-          "13",
-          "150"
-        ],
-        "Valid frames": [
-          "13 / 13",
-          "150 / 150"
-        ],
-        "Mean latency": [
-          "5.108 ms",
-          "1.507 ms"
-        ],
-        "Median latency": [
-          "5.012 ms",
-          "1.436 ms"
-        ],
-        "Min latency": [
-          "4.804 ms",
-          "1.190 ms"
-        ],
-        "Max latency": [
-          "5.669 ms",
-          "3.995 ms"
-        ],
-        "Receive rate": [
-          "3.0 fps",
-          "30.2 fps"
-        ],
-        "Receive throughput": [
-          "11.8 MiB/s",
-          "120.9 MiB/s"
-        ],
-        "Wall throughput": [
-          "6.9 MiB/s",
-          "108.6 MiB/s"
-        ],
-        "CPU time / wall time": [
-          "0.925 s / 7.515 s",
-          "0.880 s / 5.525 s"
-        ],
-        "CPU percent": [
-          "12.3%",
-          "15.9%"
-        ],
-        "Max RSS, benchmark process": [
-          "74136 KiB",
-          "74848 KiB"
-        ],
-        "Max RSS, child processes": [
-          "98588 KiB",
-          "122068 KiB"
-        ]
+      "warmup_frames": 3,
+      "warmup_pause_seconds": 1.0,
+      "phases": {
+        "Normal Py": {
+          "subscriber_count": 1,
+          "expected_frames": 600,
+          "received_frames": 199,
+          "valid_frames": 199,
+          "mean_latency_ms": 2.43254008040201,
+          "median_latency_ms": 2.398111,
+          "min_latency_ms": 1.361283,
+          "max_latency_ms": 4.001023,
+          "receive_rate_fps": 39.9412026719563,
+          "receive_throughput_mib_s": 39.9412026719563,
+          "wall_throughput_mib_s": 30.155605622347792,
+          "cpu_seconds": 1.9940482689999999,
+          "wall_seconds": 6.599104739999802,
+          "cpu_percent": 30.216951352708175,
+          "zero_copy_frames": null
+        },
+        "SHM Py (Relay)": {
+          "subscriber_count": 1,
+          "expected_frames": 600,
+          "received_frames": 600,
+          "valid_frames": 600,
+          "mean_latency_ms": 1.42349523,
+          "median_latency_ms": 1.398476,
+          "min_latency_ms": 0.609638,
+          "max_latency_ms": 3.04069,
+          "receive_rate_fps": 120.20238733187792,
+          "receive_throughput_mib_s": 120.20238733187792,
+          "wall_throughput_mib_s": 107.03486555761609,
+          "cpu_seconds": 2.054133815,
+          "wall_seconds": 5.605650055000297,
+          "cpu_percent": 36.64398945431301,
+          "zero_copy_frames": null
+        },
+        "SHM Py": {
+          "subscriber_count": 1,
+          "expected_frames": 600,
+          "received_frames": 600,
+          "valid_frames": 600,
+          "mean_latency_ms": 1.2988142666666667,
+          "median_latency_ms": 1.2545215,
+          "min_latency_ms": 0.513478,
+          "max_latency_ms": 3.152218,
+          "receive_rate_fps": 120.27922147701912,
+          "receive_throughput_mib_s": 120.27922147701912,
+          "wall_throughput_mib_s": 107.15169549305857,
+          "cpu_seconds": 1.93647583,
+          "wall_seconds": 5.599538086999928,
+          "cpu_percent": 34.582778077637975,
+          "zero_copy_frames": null
+        },
+        "Normal C++": {
+          "subscriber_count": 1,
+          "expected_frames": 600,
+          "received_frames": 143,
+          "valid_frames": 143,
+          "mean_latency_ms": 1.119050202797203,
+          "median_latency_ms": 1.129941,
+          "min_latency_ms": 0.497185,
+          "max_latency_ms": 1.954945,
+          "receive_rate_fps": 28.65596986029763,
+          "receive_throughput_mib_s": 28.65596986029763,
+          "wall_throughput_mib_s": 21.67696153850632,
+          "cpu_seconds": 1.5202398760000007,
+          "wall_seconds": 6.596865513000012,
+          "cpu_percent": 23.044882042906035,
+          "zero_copy_frames": null
+        },
+        "SHM C++ (Relay)": {
+          "subscriber_count": 1,
+          "expected_frames": 600,
+          "received_frames": 600,
+          "valid_frames": 600,
+          "mean_latency_ms": 0.8651702266666667,
+          "median_latency_ms": 0.856374,
+          "min_latency_ms": 0.405342,
+          "max_latency_ms": 1.944315,
+          "receive_rate_fps": 120.24630994397056,
+          "receive_throughput_mib_s": 120.24630994397056,
+          "wall_throughput_mib_s": 107.04869437772452,
+          "cpu_seconds": 1.3863344139999998,
+          "wall_seconds": 5.604925902999639,
+          "cpu_percent": 24.7342148316013,
+          "zero_copy_frames": null
+        },
+        "SHM C++": {
+          "subscriber_count": 1,
+          "expected_frames": 600,
+          "received_frames": 600,
+          "valid_frames": 600,
+          "mean_latency_ms": 0.7471506633333334,
+          "median_latency_ms": 0.7319495,
+          "min_latency_ms": 0.281945,
+          "max_latency_ms": 1.604273,
+          "receive_rate_fps": 120.25098528310687,
+          "receive_throughput_mib_s": 120.25098528310687,
+          "wall_throughput_mib_s": 107.11150510801248,
+          "cpu_seconds": 1.4288062269999995,
+          "wall_seconds": 5.601639145999798,
+          "cpu_percent": 25.506930913611747,
+          "zero_copy_frames": null
+        },
+        "IPC": {
+          "subscriber_count": 1,
+          "expected_frames": 600,
+          "received_frames": 600,
+          "valid_frames": 600,
+          "mean_latency_ms": 0.07526438333333334,
+          "median_latency_ms": 0.07442,
+          "min_latency_ms": 0.007728,
+          "max_latency_ms": 0.194322,
+          "receive_rate_fps": 120.19784146416353,
+          "receive_throughput_mib_s": 120.19784146416353,
+          "wall_throughput_mib_s": 117.41184509580144,
+          "cpu_seconds": 0.624205488000001,
+          "wall_seconds": 5.110216941999624,
+          "cpu_percent": 12.21485301083421,
+          "zero_copy_frames": 600
+        }
       }
     },
     {
@@ -435,419 +147,130 @@
       "repetition": 2,
       "frames": 600,
       "payload_bytes": 1048576,
-      "rate_hz": 120,
+      "rate_hz": 120.0,
       "subscribers": 1,
-      "metrics": {
-        "Subscribers": [
-          "1",
-          "1"
-        ],
-        "Expected delivered frames": [
-          "600",
-          "600"
-        ],
-        "Received frames": [
-          "62",
-          "600"
-        ],
-        "Valid frames": [
-          "62 / 62",
-          "600 / 600"
-        ],
-        "Mean latency": [
-          "1.392 ms",
-          "0.762 ms"
-        ],
-        "Median latency": [
-          "1.352 ms",
-          "0.710 ms"
-        ],
-        "Min latency": [
-          "1.021 ms",
-          "0.423 ms"
-        ],
-        "Max latency": [
-          "1.996 ms",
-          "2.061 ms"
-        ],
-        "Receive rate": [
-          "12.5 fps",
-          "120.2 fps"
-        ],
-        "Receive throughput": [
-          "12.5 MiB/s",
-          "120.2 MiB/s"
-        ],
-        "Wall throughput": [
-          "9.4 MiB/s",
-          "107.2 MiB/s"
-        ],
-        "CPU time / wall time": [
-          "1.008 s / 6.588 s",
-          "1.164 s / 5.598 s"
-        ],
-        "CPU percent": [
-          "15.3%",
-          "20.8%"
-        ],
-        "Max RSS, benchmark process": [
-          "74432 KiB",
-          "75112 KiB"
-        ],
-        "Max RSS, child processes": [
-          "81600 KiB",
-          "89036 KiB"
-        ]
-      }
-    },
-    {
-      "case": "1MiB_120Hz_2sub",
-      "repetition": 2,
-      "frames": 600,
-      "payload_bytes": 1048576,
-      "rate_hz": 120,
-      "subscribers": 2,
-      "metrics": {
-        "Subscribers": [
-          "2",
-          "2"
-        ],
-        "Expected delivered frames": [
-          "1200",
-          "1200"
-        ],
-        "Received frames": [
-          "95",
-          "1200"
-        ],
-        "Valid frames": [
-          "95 / 95",
-          "1200 / 1200"
-        ],
-        "Mean latency": [
-          "1.753 ms",
-          "0.763 ms"
-        ],
-        "Median latency": [
-          "1.767 ms",
-          "0.707 ms"
-        ],
-        "Min latency": [
-          "1.170 ms",
-          "0.402 ms"
-        ],
-        "Max latency": [
-          "2.844 ms",
-          "2.114 ms"
-        ],
-        "Receive rate": [
-          "29.0 fps",
-          "240.5 fps"
-        ],
-        "Receive throughput": [
-          "29.0 MiB/s",
-          "240.5 MiB/s"
-        ],
-        "Wall throughput": [
-          "11.1 MiB/s",
-          "214.2 MiB/s"
-        ],
-        "CPU time / wall time": [
-          "1.388 s / 8.592 s",
-          "1.559 s / 5.602 s"
-        ],
-        "CPU percent": [
-          "16.2%",
-          "27.8%"
-        ],
-        "Max RSS, benchmark process": [
-          "74524 KiB",
-          "75012 KiB"
-        ],
-        "Max RSS, child processes": [
-          "81664 KiB",
-          "87564 KiB"
-        ]
-      }
-    },
-    {
-      "case": "1MiB_120Hz_3sub",
-      "repetition": 2,
-      "frames": 600,
-      "payload_bytes": 1048576,
-      "rate_hz": 120,
-      "subscribers": 3,
-      "metrics": {
-        "Subscribers": [
-          "3",
-          "3"
-        ],
-        "Expected delivered frames": [
-          "1800",
-          "1800"
-        ],
-        "Received frames": [
-          "526",
-          "1800"
-        ],
-        "Valid frames": [
-          "526 / 526",
-          "1800 / 1800"
-        ],
-        "Mean latency": [
-          "1.610 ms",
-          "0.801 ms"
-        ],
-        "Median latency": [
-          "1.550 ms",
-          "0.757 ms"
-        ],
-        "Min latency": [
-          "1.053 ms",
-          "0.450 ms"
-        ],
-        "Max latency": [
-          "3.484 ms",
-          "2.007 ms"
-        ],
-        "Receive rate": [
-          "105.8 fps",
-          "360.7 fps"
-        ],
-        "Receive throughput": [
-          "105.8 MiB/s",
-          "360.7 MiB/s"
-        ],
-        "Wall throughput": [
-          "79.8 MiB/s",
-          "321.3 MiB/s"
-        ],
-        "CPU time / wall time": [
-          "2.249 s / 6.590 s",
-          "2.049 s / 5.601 s"
-        ],
-        "CPU percent": [
-          "34.1%",
-          "36.6%"
-        ],
-        "Max RSS, benchmark process": [
-          "74992 KiB",
-          "75996 KiB"
-        ],
-        "Max RSS, child processes": [
-          "81768 KiB",
-          "88748 KiB"
-        ]
-      }
-    },
-    {
-      "case": "1MiB_60Hz_1sub",
-      "repetition": 2,
-      "frames": 300,
-      "payload_bytes": 1048576,
-      "rate_hz": 60,
-      "subscribers": 1,
-      "metrics": {
-        "Subscribers": [
-          "1",
-          "1"
-        ],
-        "Expected delivered frames": [
-          "300",
-          "300"
-        ],
-        "Received frames": [
-          "26",
-          "300"
-        ],
-        "Valid frames": [
-          "26 / 26",
-          "300 / 300"
-        ],
-        "Mean latency": [
-          "1.404 ms",
-          "0.829 ms"
-        ],
-        "Median latency": [
-          "1.380 ms",
-          "0.748 ms"
-        ],
-        "Min latency": [
-          "1.177 ms",
-          "0.459 ms"
-        ],
-        "Max latency": [
-          "1.991 ms",
-          "1.803 ms"
-        ],
-        "Receive rate": [
-          "5.3 fps",
-          "60.2 fps"
-        ],
-        "Receive throughput": [
-          "5.3 MiB/s",
-          "60.2 MiB/s"
-        ],
-        "Wall throughput": [
-          "4.0 MiB/s",
-          "53.8 MiB/s"
-        ],
-        "CPU time / wall time": [
-          "0.569 s / 6.563 s",
-          "0.640 s / 5.572 s"
-        ],
-        "CPU percent": [
-          "8.7%",
-          "11.5%"
-        ],
-        "Max RSS, benchmark process": [
-          "74476 KiB",
-          "74980 KiB"
-        ],
-        "Max RSS, child processes": [
-          "81480 KiB",
-          "87368 KiB"
-        ]
-      }
-    },
-    {
-      "case": "256KiB_240Hz_1sub",
-      "repetition": 2,
-      "frames": 1200,
-      "payload_bytes": 262144,
-      "rate_hz": 240,
-      "subscribers": 1,
-      "metrics": {
-        "Subscribers": [
-          "1",
-          "1"
-        ],
-        "Expected delivered frames": [
-          "1200",
-          "1200"
-        ],
-        "Received frames": [
-          "1200",
-          "1200"
-        ],
-        "Valid frames": [
-          "1200 / 1200",
-          "1200 / 1200"
-        ],
-        "Mean latency": [
-          "0.547 ms",
-          "0.460 ms"
-        ],
-        "Median latency": [
-          "0.531 ms",
-          "0.454 ms"
-        ],
-        "Min latency": [
-          "0.318 ms",
-          "0.196 ms"
-        ],
-        "Max latency": [
-          "1.033 ms",
-          "0.850 ms"
-        ],
-        "Receive rate": [
-          "240.2 fps",
-          "240.2 fps"
-        ],
-        "Receive throughput": [
-          "60.1 MiB/s",
-          "60.1 MiB/s"
-        ],
-        "Wall throughput": [
-          "53.6 MiB/s",
-          "53.5 MiB/s"
-        ],
-        "CPU time / wall time": [
-          "1.362 s / 5.601 s",
-          "1.139 s / 5.607 s"
-        ],
-        "CPU percent": [
-          "24.3%",
-          "20.3%"
-        ],
-        "Max RSS, benchmark process": [
-          "74588 KiB",
-          "75088 KiB"
-        ],
-        "Max RSS, child processes": [
-          "78500 KiB",
-          "79872 KiB"
-        ]
-      }
-    },
-    {
-      "case": "4MiB_30Hz_1sub",
-      "repetition": 2,
-      "frames": 150,
-      "payload_bytes": 4194304,
-      "rate_hz": 30,
-      "subscribers": 1,
-      "metrics": {
-        "Subscribers": [
-          "1",
-          "1"
-        ],
-        "Expected delivered frames": [
-          "150",
-          "150"
-        ],
-        "Received frames": [
-          "21",
-          "150"
-        ],
-        "Valid frames": [
-          "21 / 21",
-          "150 / 150"
-        ],
-        "Mean latency": [
-          "5.107 ms",
-          "1.594 ms"
-        ],
-        "Median latency": [
-          "4.879 ms",
-          "1.504 ms"
-        ],
-        "Min latency": [
-          "4.479 ms",
-          "1.169 ms"
-        ],
-        "Max latency": [
-          "6.608 ms",
-          "3.819 ms"
-        ],
-        "Receive rate": [
-          "5.9 fps",
-          "30.2 fps"
-        ],
-        "Receive throughput": [
-          "23.6 MiB/s",
-          "120.8 MiB/s"
-        ],
-        "Wall throughput": [
-          "9.9 MiB/s",
-          "108.6 MiB/s"
-        ],
-        "CPU time / wall time": [
-          "0.976 s / 8.518 s",
-          "0.880 s / 5.522 s"
-        ],
-        "CPU percent": [
-          "11.5%",
-          "15.9%"
-        ],
-        "Max RSS, benchmark process": [
-          "74860 KiB",
-          "75256 KiB"
-        ],
-        "Max RSS, child processes": [
-          "99168 KiB",
-          "122360 KiB"
-        ]
+      "warmup_frames": 3,
+      "warmup_pause_seconds": 1.0,
+      "phases": {
+        "Normal Py": {
+          "subscriber_count": 1,
+          "expected_frames": 600,
+          "received_frames": 153,
+          "valid_frames": 153,
+          "mean_latency_ms": 2.6145878496732027,
+          "median_latency_ms": 2.544119,
+          "min_latency_ms": 1.353804,
+          "max_latency_ms": 4.593058,
+          "receive_rate_fps": 31.441301187077965,
+          "receive_throughput_mib_s": 31.441301187077965,
+          "wall_throughput_mib_s": 23.192103584585443,
+          "cpu_seconds": 1.9158446959999995,
+          "wall_seconds": 6.597072984000079,
+          "cpu_percent": 29.040829177523264,
+          "zero_copy_frames": null
+        },
+        "SHM Py (Relay)": {
+          "subscriber_count": 1,
+          "expected_frames": 600,
+          "received_frames": 600,
+          "valid_frames": 600,
+          "mean_latency_ms": 1.4451573783333334,
+          "median_latency_ms": 1.421631,
+          "min_latency_ms": 0.626947,
+          "max_latency_ms": 2.76224,
+          "receive_rate_fps": 120.24463653463268,
+          "receive_throughput_mib_s": 120.24463653463268,
+          "wall_throughput_mib_s": 106.88319735538249,
+          "cpu_seconds": 2.134722955,
+          "wall_seconds": 5.61360452200006,
+          "cpu_percent": 38.02766914972172,
+          "zero_copy_frames": null
+        },
+        "SHM Py": {
+          "subscriber_count": 1,
+          "expected_frames": 600,
+          "received_frames": 600,
+          "valid_frames": 600,
+          "mean_latency_ms": 1.3428369766666666,
+          "median_latency_ms": 1.3128419999999998,
+          "min_latency_ms": 0.574994,
+          "max_latency_ms": 3.321822,
+          "receive_rate_fps": 120.25281145386693,
+          "receive_throughput_mib_s": 120.25281145386693,
+          "wall_throughput_mib_s": 107.13870714416502,
+          "cpu_seconds": 2.0144813479999994,
+          "wall_seconds": 5.600216915000146,
+          "cpu_percent": 35.97148786512579,
+          "zero_copy_frames": null
+        },
+        "Normal C++": {
+          "subscriber_count": 1,
+          "expected_frames": 600,
+          "received_frames": 158,
+          "valid_frames": 158,
+          "mean_latency_ms": 0.977200588607595,
+          "median_latency_ms": 0.9472404999999999,
+          "min_latency_ms": 0.306906,
+          "max_latency_ms": 1.64325,
+          "receive_rate_fps": 31.75541391720874,
+          "receive_throughput_mib_s": 31.75541391720874,
+          "wall_throughput_mib_s": 23.951770781055554,
+          "cpu_seconds": 1.443606598000001,
+          "wall_seconds": 6.5965895150002325,
+          "cpu_percent": 21.88413565399711,
+          "zero_copy_frames": null
+        },
+        "SHM C++ (Relay)": {
+          "subscriber_count": 1,
+          "expected_frames": 600,
+          "received_frames": 600,
+          "valid_frames": 600,
+          "mean_latency_ms": 0.844382635,
+          "median_latency_ms": 0.838826,
+          "min_latency_ms": 0.3745,
+          "max_latency_ms": 1.936546,
+          "receive_rate_fps": 120.22087842971179,
+          "receive_throughput_mib_s": 120.22087842971179,
+          "wall_throughput_mib_s": 107.01372280450876,
+          "cpu_seconds": 1.3502784029999995,
+          "wall_seconds": 5.606757565999942,
+          "cpu_percent": 24.08305312125945,
+          "zero_copy_frames": null
+        },
+        "SHM C++": {
+          "subscriber_count": 1,
+          "expected_frames": 600,
+          "received_frames": 600,
+          "valid_frames": 600,
+          "mean_latency_ms": 0.7675468033333334,
+          "median_latency_ms": 0.7681165,
+          "min_latency_ms": 0.328977,
+          "max_latency_ms": 1.878498,
+          "receive_rate_fps": 120.2445195150794,
+          "receive_throughput_mib_s": 120.2445195150794,
+          "wall_throughput_mib_s": 107.08291392510836,
+          "cpu_seconds": 1.4434610599999997,
+          "wall_seconds": 5.603134785999828,
+          "cpu_percent": 25.76166940703761,
+          "zero_copy_frames": null
+        },
+        "IPC": {
+          "subscriber_count": 1,
+          "expected_frames": 600,
+          "received_frames": 600,
+          "valid_frames": 600,
+          "mean_latency_ms": 0.07324203666666666,
+          "median_latency_ms": 0.073912,
+          "min_latency_ms": 0.007287,
+          "max_latency_ms": 0.176391,
+          "receive_rate_fps": 120.22619888457815,
+          "receive_throughput_mib_s": 120.22619888457815,
+          "wall_throughput_mib_s": 117.38235392803296,
+          "cpu_seconds": 0.6232656459999997,
+          "wall_seconds": 5.1115008339997985,
+          "cpu_percent": 12.19339810832601,
+          "zero_copy_frames": 600
+        }
       }
     },
     {
@@ -855,69 +278,392 @@
       "repetition": 3,
       "frames": 600,
       "payload_bytes": 1048576,
-      "rate_hz": 120,
+      "rate_hz": 120.0,
       "subscribers": 1,
-      "metrics": {
-        "Subscribers": [
-          "1",
-          "1"
-        ],
-        "Expected delivered frames": [
-          "600",
-          "600"
-        ],
-        "Received frames": [
-          "90",
-          "600"
-        ],
-        "Valid frames": [
-          "90 / 90",
-          "600 / 600"
-        ],
-        "Mean latency": [
-          "1.324 ms",
-          "0.733 ms"
-        ],
-        "Median latency": [
-          "1.283 ms",
-          "0.686 ms"
-        ],
-        "Min latency": [
-          "1.048 ms",
-          "0.401 ms"
-        ],
-        "Max latency": [
-          "1.971 ms",
-          "1.647 ms"
-        ],
-        "Receive rate": [
-          "23.6 fps",
-          "120.2 fps"
-        ],
-        "Receive throughput": [
-          "23.6 MiB/s",
-          "120.2 MiB/s"
-        ],
-        "Wall throughput": [
-          "11.9 MiB/s",
-          "107.2 MiB/s"
-        ],
-        "CPU time / wall time": [
-          "1.076 s / 7.588 s",
-          "1.126 s / 5.597 s"
-        ],
-        "CPU percent": [
-          "14.2%",
-          "20.1%"
-        ],
-        "Max RSS, benchmark process": [
-          "74124 KiB",
-          "74792 KiB"
-        ],
-        "Max RSS, child processes": [
-          "81540 KiB",
-          "87640 KiB"
-        ]
+      "warmup_frames": 3,
+      "warmup_pause_seconds": 1.0,
+      "phases": {
+        "Normal Py": {
+          "subscriber_count": 1,
+          "expected_frames": 600,
+          "received_frames": 149,
+          "valid_frames": 149,
+          "mean_latency_ms": 2.549307087248322,
+          "median_latency_ms": 2.522991,
+          "min_latency_ms": 1.302745,
+          "max_latency_ms": 4.029951,
+          "receive_rate_fps": 30.111860827936272,
+          "receive_throughput_mib_s": 30.111860827936272,
+          "wall_throughput_mib_s": 22.595287281673563,
+          "cpu_seconds": 1.9255303379999997,
+          "wall_seconds": 6.594295444999716,
+          "cpu_percent": 29.1999403736161,
+          "zero_copy_frames": null
+        },
+        "SHM Py (Relay)": {
+          "subscriber_count": 1,
+          "expected_frames": 600,
+          "received_frames": 600,
+          "valid_frames": 600,
+          "mean_latency_ms": 1.4045613466666667,
+          "median_latency_ms": 1.3710435,
+          "min_latency_ms": 0.646972,
+          "max_latency_ms": 2.87729,
+          "receive_rate_fps": 120.24803921388241,
+          "receive_throughput_mib_s": 120.24803921388241,
+          "wall_throughput_mib_s": 106.91539591720345,
+          "cpu_seconds": 1.9977526779999997,
+          "wall_seconds": 5.611913933000324,
+          "cpu_percent": 35.59841975217057,
+          "zero_copy_frames": null
+        },
+        "SHM Py": {
+          "subscriber_count": 1,
+          "expected_frames": 600,
+          "received_frames": 600,
+          "valid_frames": 600,
+          "mean_latency_ms": 1.2753018816666666,
+          "median_latency_ms": 1.247067,
+          "min_latency_ms": 0.477699,
+          "max_latency_ms": 3.153589,
+          "receive_rate_fps": 120.19818953003202,
+          "receive_throughput_mib_s": 120.19818953003202,
+          "wall_throughput_mib_s": 107.1918148030064,
+          "cpu_seconds": 1.949996734,
+          "wall_seconds": 5.59744231500008,
+          "cpu_percent": 34.83728146289922,
+          "zero_copy_frames": null
+        },
+        "Normal C++": {
+          "subscriber_count": 1,
+          "expected_frames": 600,
+          "received_frames": 161,
+          "valid_frames": 161,
+          "mean_latency_ms": 1.0312502670807453,
+          "median_latency_ms": 1.014354,
+          "min_latency_ms": 0.449502,
+          "max_latency_ms": 1.7553,
+          "receive_rate_fps": 32.76341547797467,
+          "receive_throughput_mib_s": 32.76341547797467,
+          "wall_throughput_mib_s": 24.39729649520656,
+          "cpu_seconds": 1.4620094610000005,
+          "wall_seconds": 6.599091830999896,
+          "cpu_percent": 22.154707017896982,
+          "zero_copy_frames": null
+        },
+        "SHM C++ (Relay)": {
+          "subscriber_count": 1,
+          "expected_frames": 600,
+          "received_frames": 600,
+          "valid_frames": 600,
+          "mean_latency_ms": 0.9198312283333333,
+          "median_latency_ms": 0.9195985,
+          "min_latency_ms": 0.344,
+          "max_latency_ms": 1.722186,
+          "receive_rate_fps": 120.17975206197406,
+          "receive_throughput_mib_s": 120.17975206197406,
+          "wall_throughput_mib_s": 106.96203551067953,
+          "cpu_seconds": 1.5244300880000008,
+          "wall_seconds": 5.609466921000148,
+          "cpu_percent": 27.176024201034068,
+          "zero_copy_frames": null
+        },
+        "SHM C++": {
+          "subscriber_count": 1,
+          "expected_frames": 600,
+          "received_frames": 600,
+          "valid_frames": 600,
+          "mean_latency_ms": 0.7766237583333333,
+          "median_latency_ms": 0.7658895,
+          "min_latency_ms": 0.299244,
+          "max_latency_ms": 1.387031,
+          "receive_rate_fps": 120.19004404091585,
+          "receive_throughput_mib_s": 120.19004404091585,
+          "wall_throughput_mib_s": 107.15266409909505,
+          "cpu_seconds": 1.357092938000001,
+          "wall_seconds": 5.5994874699999855,
+          "cpu_percent": 24.236020622794687,
+          "zero_copy_frames": null
+        },
+        "IPC": {
+          "subscriber_count": 1,
+          "expected_frames": 600,
+          "received_frames": 600,
+          "valid_frames": 600,
+          "mean_latency_ms": 0.06614747833333333,
+          "median_latency_ms": 0.0635715,
+          "min_latency_ms": 0.008,
+          "max_latency_ms": 0.24301,
+          "receive_rate_fps": 120.22615824380061,
+          "receive_throughput_mib_s": 120.22615824380061,
+          "wall_throughput_mib_s": 117.32588471233424,
+          "cpu_seconds": 0.639614662999999,
+          "wall_seconds": 5.113961011000356,
+          "cpu_percent": 12.507226035242732,
+          "zero_copy_frames": 600
+        }
+      }
+    },
+    {
+      "case": "1MiB_120Hz_2sub",
+      "repetition": 1,
+      "frames": 600,
+      "payload_bytes": 1048576,
+      "rate_hz": 120.0,
+      "subscribers": 2,
+      "warmup_frames": 3,
+      "warmup_pause_seconds": 1.0,
+      "phases": {
+        "Normal Py": {
+          "subscriber_count": 2,
+          "expected_frames": 1200,
+          "received_frames": 487,
+          "valid_frames": 487,
+          "mean_latency_ms": 2.64071640862423,
+          "median_latency_ms": 2.555867,
+          "min_latency_ms": 1.323033,
+          "max_latency_ms": 4.517864,
+          "receive_rate_fps": 97.56838748439817,
+          "receive_throughput_mib_s": 97.56838748439817,
+          "wall_throughput_mib_s": 73.8258741800674,
+          "cpu_seconds": 3.1558475350000004,
+          "wall_seconds": 6.596603229000266,
+          "cpu_percent": 47.840493439504286,
+          "zero_copy_frames": null
+        },
+        "SHM Py (Relay)": {
+          "subscriber_count": 2,
+          "expected_frames": 1200,
+          "received_frames": 1200,
+          "valid_frames": 1200,
+          "mean_latency_ms": 1.5067706183333334,
+          "median_latency_ms": 1.4698495,
+          "min_latency_ms": 0.595492,
+          "max_latency_ms": 3.196311,
+          "receive_rate_fps": 240.45967112341597,
+          "receive_throughput_mib_s": 240.45967112341597,
+          "wall_throughput_mib_s": 213.86614358885157,
+          "cpu_seconds": 3.0452187579999994,
+          "wall_seconds": 5.610986292000234,
+          "cpu_percent": 54.27243267982435,
+          "zero_copy_frames": null
+        },
+        "SHM Py": {
+          "subscriber_count": 2,
+          "expected_frames": 1200,
+          "received_frames": 1200,
+          "valid_frames": 1200,
+          "mean_latency_ms": 1.4214367941666666,
+          "median_latency_ms": 1.391584,
+          "min_latency_ms": 0.511239,
+          "max_latency_ms": 2.732225,
+          "receive_rate_fps": 240.515239828069,
+          "receive_throughput_mib_s": 240.515239828069,
+          "wall_throughput_mib_s": 214.30680150094258,
+          "cpu_seconds": 3.1032560140000003,
+          "wall_seconds": 5.599448975000087,
+          "cpu_percent": 55.42073921657536,
+          "zero_copy_frames": null
+        },
+        "Normal C++": {
+          "subscriber_count": 2,
+          "expected_frames": 1200,
+          "received_frames": 352,
+          "valid_frames": 352,
+          "mean_latency_ms": 1.1193453039772727,
+          "median_latency_ms": 1.1175485,
+          "min_latency_ms": 0.352073,
+          "max_latency_ms": 2.905403,
+          "receive_rate_fps": 70.99791662261418,
+          "receive_throughput_mib_s": 70.99791662261418,
+          "wall_throughput_mib_s": 53.34038066442504,
+          "cpu_seconds": 1.7645957249999995,
+          "wall_seconds": 6.599128008000207,
+          "cpu_percent": 26.73983173020371,
+          "zero_copy_frames": null
+        },
+        "SHM C++ (Relay)": {
+          "subscriber_count": 2,
+          "expected_frames": 1200,
+          "received_frames": 1200,
+          "valid_frames": 1200,
+          "mean_latency_ms": 0.9068501483333333,
+          "median_latency_ms": 0.8833415,
+          "min_latency_ms": 0.367137,
+          "max_latency_ms": 2.199061,
+          "receive_rate_fps": 240.33103350367244,
+          "receive_throughput_mib_s": 240.33103350367244,
+          "wall_throughput_mib_s": 213.7891561386745,
+          "cpu_seconds": 1.7371642909999987,
+          "wall_seconds": 5.613006860000041,
+          "cpu_percent": 30.948907320594042,
+          "zero_copy_frames": null
+        },
+        "SHM C++": {
+          "subscriber_count": 2,
+          "expected_frames": 1200,
+          "received_frames": 1200,
+          "valid_frames": 1200,
+          "mean_latency_ms": 0.7652907166666667,
+          "median_latency_ms": 0.756443,
+          "min_latency_ms": 0.287249,
+          "max_latency_ms": 1.667672,
+          "receive_rate_fps": 240.42278163430046,
+          "receive_throughput_mib_s": 240.42278163430046,
+          "wall_throughput_mib_s": 214.36693803336706,
+          "cpu_seconds": 1.7149015909999994,
+          "wall_seconds": 5.597878157000196,
+          "cpu_percent": 30.63485025760162,
+          "zero_copy_frames": null
+        },
+        "IPC": {
+          "subscriber_count": 2,
+          "expected_frames": 1200,
+          "received_frames": 1200,
+          "valid_frames": 1200,
+          "mean_latency_ms": 0.09384339666666666,
+          "median_latency_ms": 0.091079,
+          "min_latency_ms": 0.013558,
+          "max_latency_ms": 0.319304,
+          "receive_rate_fps": 240.44701176949252,
+          "receive_throughput_mib_s": 240.44701176949252,
+          "wall_throughput_mib_s": 234.65584312524115,
+          "cpu_seconds": 0.6798530740000008,
+          "wall_seconds": 5.113872230999732,
+          "cpu_percent": 13.294291356729762,
+          "zero_copy_frames": 1200
+        }
+      }
+    },
+    {
+      "case": "1MiB_120Hz_2sub",
+      "repetition": 2,
+      "frames": 600,
+      "payload_bytes": 1048576,
+      "rate_hz": 120.0,
+      "subscribers": 2,
+      "warmup_frames": 3,
+      "warmup_pause_seconds": 1.0,
+      "phases": {
+        "Normal Py": {
+          "subscriber_count": 2,
+          "expected_frames": 1200,
+          "received_frames": 334,
+          "valid_frames": 334,
+          "mean_latency_ms": 2.614000143712575,
+          "median_latency_ms": 2.5320365000000002,
+          "min_latency_ms": 1.595006,
+          "max_latency_ms": 4.588522,
+          "receive_rate_fps": 67.26210991864943,
+          "receive_throughput_mib_s": 67.26210991864943,
+          "wall_throughput_mib_s": 50.61295537891443,
+          "cpu_seconds": 2.7444917589999998,
+          "wall_seconds": 6.5991009119998125,
+          "cpu_percent": 41.588873932953696,
+          "zero_copy_frames": null
+        },
+        "SHM Py (Relay)": {
+          "subscriber_count": 2,
+          "expected_frames": 1200,
+          "received_frames": 1200,
+          "valid_frames": 1200,
+          "mean_latency_ms": 1.5567601075,
+          "median_latency_ms": 1.5000315,
+          "min_latency_ms": 0.702256,
+          "max_latency_ms": 3.453199,
+          "receive_rate_fps": 240.47679863914107,
+          "receive_throughput_mib_s": 240.47679863914107,
+          "wall_throughput_mib_s": 213.64915749417833,
+          "cpu_seconds": 3.149869558,
+          "wall_seconds": 5.616684914999951,
+          "cpu_percent": 56.08058144027165,
+          "zero_copy_frames": null
+        },
+        "SHM Py": {
+          "subscriber_count": 2,
+          "expected_frames": 1200,
+          "received_frames": 1200,
+          "valid_frames": 1200,
+          "mean_latency_ms": 1.4904267208333333,
+          "median_latency_ms": 1.44669,
+          "min_latency_ms": 0.641476,
+          "max_latency_ms": 3.868734,
+          "receive_rate_fps": 240.37935337848313,
+          "receive_throughput_mib_s": 240.37935337848313,
+          "wall_throughput_mib_s": 214.33998566764961,
+          "cpu_seconds": 3.2016434450000015,
+          "wall_seconds": 5.5985820670002795,
+          "cpu_percent": 57.18668417618539,
+          "zero_copy_frames": null
+        },
+        "Normal C++": {
+          "subscriber_count": 2,
+          "expected_frames": 1200,
+          "received_frames": 383,
+          "valid_frames": 383,
+          "mean_latency_ms": 1.2386083916449087,
+          "median_latency_ms": 1.220754,
+          "min_latency_ms": 0.493731,
+          "max_latency_ms": 2.671598,
+          "receive_rate_fps": 76.99268830271184,
+          "receive_throughput_mib_s": 76.99268830271184,
+          "wall_throughput_mib_s": 58.0725621610213,
+          "cpu_seconds": 1.838615389,
+          "wall_seconds": 6.595197211000141,
+          "cpu_percent": 27.878095683528166,
+          "zero_copy_frames": null
+        },
+        "SHM C++ (Relay)": {
+          "subscriber_count": 2,
+          "expected_frames": 1200,
+          "received_frames": 1200,
+          "valid_frames": 1200,
+          "mean_latency_ms": 0.9378693375,
+          "median_latency_ms": 0.92591,
+          "min_latency_ms": 0.379813,
+          "max_latency_ms": 2.025063,
+          "receive_rate_fps": 240.42905295403537,
+          "receive_throughput_mib_s": 240.42905295403537,
+          "wall_throughput_mib_s": 213.93790141881183,
+          "cpu_seconds": 1.8184181369999988,
+          "wall_seconds": 5.609104286999809,
+          "cpu_percent": 32.41904667764043,
+          "zero_copy_frames": null
+        },
+        "SHM C++": {
+          "subscriber_count": 2,
+          "expected_frames": 1200,
+          "received_frames": 1200,
+          "valid_frames": 1200,
+          "mean_latency_ms": 0.8093866883333334,
+          "median_latency_ms": 0.8002745,
+          "min_latency_ms": 0.240495,
+          "max_latency_ms": 1.699107,
+          "receive_rate_fps": 240.41602112403166,
+          "receive_throughput_mib_s": 240.41602112403166,
+          "wall_throughput_mib_s": 213.34379275457604,
+          "cpu_seconds": 1.771038804999999,
+          "wall_seconds": 5.62472422799965,
+          "cpu_percent": 31.486677981185984,
+          "zero_copy_frames": null
+        },
+        "IPC": {
+          "subscriber_count": 2,
+          "expected_frames": 1200,
+          "received_frames": 1200,
+          "valid_frames": 1200,
+          "mean_latency_ms": 0.08804142916666667,
+          "median_latency_ms": 0.08892800000000001,
+          "min_latency_ms": 0.011602,
+          "max_latency_ms": 0.279169,
+          "receive_rate_fps": 240.39335757414042,
+          "receive_throughput_mib_s": 240.39335757414042,
+          "wall_throughput_mib_s": 234.3611692122188,
+          "cpu_seconds": 0.6386377960000036,
+          "wall_seconds": 5.12030215599998,
+          "cpu_percent": 12.47265838113961,
+          "zero_copy_frames": 1200
+        }
       }
     },
     {
@@ -925,69 +671,392 @@
       "repetition": 3,
       "frames": 600,
       "payload_bytes": 1048576,
-      "rate_hz": 120,
+      "rate_hz": 120.0,
       "subscribers": 2,
-      "metrics": {
-        "Subscribers": [
-          "2",
-          "2"
-        ],
-        "Expected delivered frames": [
-          "1200",
-          "1200"
-        ],
-        "Received frames": [
-          "207",
-          "1200"
-        ],
-        "Valid frames": [
-          "207 / 207",
-          "1200 / 1200"
-        ],
-        "Mean latency": [
-          "1.526 ms",
-          "0.755 ms"
-        ],
-        "Median latency": [
-          "1.471 ms",
-          "0.713 ms"
-        ],
-        "Min latency": [
-          "1.075 ms",
-          "0.435 ms"
-        ],
-        "Max latency": [
-          "2.863 ms",
-          "2.123 ms"
-        ],
-        "Receive rate": [
-          "42.7 fps",
-          "240.5 fps"
-        ],
-        "Receive throughput": [
-          "42.7 MiB/s",
-          "240.5 MiB/s"
-        ],
-        "Wall throughput": [
-          "27.3 MiB/s",
-          "214.4 MiB/s"
-        ],
-        "CPU time / wall time": [
-          "1.509 s / 7.589 s",
-          "1.557 s / 5.597 s"
-        ],
-        "CPU percent": [
-          "19.9%",
-          "27.8%"
-        ],
-        "Max RSS, benchmark process": [
-          "74832 KiB",
-          "75724 KiB"
-        ],
-        "Max RSS, child processes": [
-          "81804 KiB",
-          "87132 KiB"
-        ]
+      "warmup_frames": 3,
+      "warmup_pause_seconds": 1.0,
+      "phases": {
+        "Normal Py": {
+          "subscriber_count": 2,
+          "expected_frames": 1200,
+          "received_frames": 463,
+          "valid_frames": 463,
+          "mean_latency_ms": 2.6924097861771057,
+          "median_latency_ms": 2.648571,
+          "min_latency_ms": 1.440336,
+          "max_latency_ms": 5.017791,
+          "receive_rate_fps": 93.0627234209323,
+          "receive_throughput_mib_s": 93.0627234209323,
+          "wall_throughput_mib_s": 70.177512953469,
+          "cpu_seconds": 3.191148184,
+          "wall_seconds": 6.597554979000051,
+          "cpu_percent": 48.368648600237385,
+          "zero_copy_frames": null
+        },
+        "SHM Py (Relay)": {
+          "subscriber_count": 2,
+          "expected_frames": 1200,
+          "received_frames": 1200,
+          "valid_frames": 1200,
+          "mean_latency_ms": 1.4612752883333333,
+          "median_latency_ms": 1.441487,
+          "min_latency_ms": 0.539432,
+          "max_latency_ms": 3.258093,
+          "receive_rate_fps": 240.55017437944852,
+          "receive_throughput_mib_s": 240.55017437944852,
+          "wall_throughput_mib_s": 213.7826737668918,
+          "cpu_seconds": 3.025074192,
+          "wall_seconds": 5.613177059000009,
+          "cpu_percent": 53.89237075908165,
+          "zero_copy_frames": null
+        },
+        "SHM Py": {
+          "subscriber_count": 2,
+          "expected_frames": 1200,
+          "received_frames": 1200,
+          "valid_frames": 1200,
+          "mean_latency_ms": 1.3733903608333333,
+          "median_latency_ms": 1.3349739999999999,
+          "min_latency_ms": 0.472753,
+          "max_latency_ms": 2.847033,
+          "receive_rate_fps": 240.48013272520927,
+          "receive_throughput_mib_s": 240.48013272520927,
+          "wall_throughput_mib_s": 214.33621775459235,
+          "cpu_seconds": 2.9826489070000006,
+          "wall_seconds": 5.5986804869999105,
+          "cpu_percent": 53.27414046802075,
+          "zero_copy_frames": null
+        },
+        "Normal C++": {
+          "subscriber_count": 2,
+          "expected_frames": 1200,
+          "received_frames": 290,
+          "valid_frames": 290,
+          "mean_latency_ms": 1.2370883379310345,
+          "median_latency_ms": 1.197431,
+          "min_latency_ms": 0.523971,
+          "max_latency_ms": 2.486165,
+          "receive_rate_fps": 58.80570302947968,
+          "receive_throughput_mib_s": 58.80570302947968,
+          "wall_throughput_mib_s": 43.942786049499,
+          "cpu_seconds": 1.7324501549999987,
+          "wall_seconds": 6.599490521000007,
+          "cpu_percent": 26.251271207788385,
+          "zero_copy_frames": null
+        },
+        "SHM C++ (Relay)": {
+          "subscriber_count": 2,
+          "expected_frames": 1200,
+          "received_frames": 1200,
+          "valid_frames": 1200,
+          "mean_latency_ms": 0.9151485841666667,
+          "median_latency_ms": 0.89403,
+          "min_latency_ms": 0.314006,
+          "max_latency_ms": 1.777731,
+          "receive_rate_fps": 240.41812857367344,
+          "receive_throughput_mib_s": 240.41812857367344,
+          "wall_throughput_mib_s": 213.8825254446073,
+          "cpu_seconds": 1.7341411359999999,
+          "wall_seconds": 5.610556530999929,
+          "cpu_percent": 30.90854047042168,
+          "zero_copy_frames": null
+        },
+        "SHM C++": {
+          "subscriber_count": 2,
+          "expected_frames": 1200,
+          "received_frames": 1200,
+          "valid_frames": 1200,
+          "mean_latency_ms": 0.76386625,
+          "median_latency_ms": 0.7523960000000001,
+          "min_latency_ms": 0.296994,
+          "max_latency_ms": 1.82001,
+          "receive_rate_fps": 240.46133203888968,
+          "receive_throughput_mib_s": 240.46133203888968,
+          "wall_throughput_mib_s": 213.451606583939,
+          "cpu_seconds": 1.7253750270000001,
+          "wall_seconds": 5.621883195000009,
+          "cpu_percent": 30.690339289413092,
+          "zero_copy_frames": null
+        },
+        "IPC": {
+          "subscriber_count": 2,
+          "expected_frames": 1200,
+          "received_frames": 1200,
+          "valid_frames": 1200,
+          "mean_latency_ms": 0.10176893916666667,
+          "median_latency_ms": 0.1037855,
+          "min_latency_ms": 0.014667,
+          "max_latency_ms": 0.323764,
+          "receive_rate_fps": 240.46669034624347,
+          "receive_throughput_mib_s": 240.46669034624347,
+          "wall_throughput_mib_s": 234.66836630393783,
+          "cpu_seconds": 0.6453111300000003,
+          "wall_seconds": 5.113599326999974,
+          "cpu_percent": 12.61950905290401,
+          "zero_copy_frames": 1200
+        }
+      }
+    },
+    {
+      "case": "1MiB_120Hz_3sub",
+      "repetition": 1,
+      "frames": 600,
+      "payload_bytes": 1048576,
+      "rate_hz": 120.0,
+      "subscribers": 3,
+      "warmup_frames": 3,
+      "warmup_pause_seconds": 1.0,
+      "phases": {
+        "Normal Py": {
+          "subscriber_count": 3,
+          "expected_frames": 1800,
+          "received_frames": 857,
+          "valid_frames": 857,
+          "mean_latency_ms": 2.949430487747958,
+          "median_latency_ms": 2.843403,
+          "min_latency_ms": 1.428536,
+          "max_latency_ms": 7.628595,
+          "receive_rate_fps": 171.7751639320939,
+          "receive_throughput_mib_s": 171.7751639320939,
+          "wall_throughput_mib_s": 129.91486709381542,
+          "cpu_seconds": 4.840336469,
+          "wall_seconds": 6.596627615999751,
+          "cpu_percent": 73.37592404428037,
+          "zero_copy_frames": null
+        },
+        "SHM Py (Relay)": {
+          "subscriber_count": 3,
+          "expected_frames": 1800,
+          "received_frames": 1800,
+          "valid_frames": 1800,
+          "mean_latency_ms": 1.6400448277777777,
+          "median_latency_ms": 1.6138845,
+          "min_latency_ms": 0.626383,
+          "max_latency_ms": 3.463316,
+          "receive_rate_fps": 360.7561200798106,
+          "receive_throughput_mib_s": 360.7561200798106,
+          "wall_throughput_mib_s": 321.03759670866384,
+          "cpu_seconds": 4.523665267,
+          "wall_seconds": 5.606819944000108,
+          "cpu_percent": 80.68147920178535,
+          "zero_copy_frames": null
+        },
+        "SHM Py": {
+          "subscriber_count": 3,
+          "expected_frames": 1800,
+          "received_frames": 1800,
+          "valid_frames": 1800,
+          "mean_latency_ms": 1.450571871111111,
+          "median_latency_ms": 1.4143315,
+          "min_latency_ms": 0.498814,
+          "max_latency_ms": 3.343596,
+          "receive_rate_fps": 360.60310154738835,
+          "receive_throughput_mib_s": 360.60310154738835,
+          "wall_throughput_mib_s": 321.55269398396825,
+          "cpu_seconds": 4.223496554,
+          "wall_seconds": 5.597838344000138,
+          "cpu_percent": 75.44870527615035,
+          "zero_copy_frames": null
+        },
+        "Normal C++": {
+          "subscriber_count": 3,
+          "expected_frames": 1800,
+          "received_frames": 766,
+          "valid_frames": 766,
+          "mean_latency_ms": 1.2939154464751959,
+          "median_latency_ms": 1.2541325,
+          "min_latency_ms": 0.425938,
+          "max_latency_ms": 2.718212,
+          "receive_rate_fps": 153.7446507569501,
+          "receive_throughput_mib_s": 153.7446507569501,
+          "wall_throughput_mib_s": 116.10180167128654,
+          "cpu_seconds": 2.361723291999998,
+          "wall_seconds": 6.597658167000191,
+          "cpu_percent": 35.79638763057986,
+          "zero_copy_frames": null
+        },
+        "SHM C++ (Relay)": {
+          "subscriber_count": 3,
+          "expected_frames": 1800,
+          "received_frames": 1800,
+          "valid_frames": 1800,
+          "mean_latency_ms": 0.9117619783333333,
+          "median_latency_ms": 0.9060465,
+          "min_latency_ms": 0.321372,
+          "max_latency_ms": 2.014748,
+          "receive_rate_fps": 360.6105180064442,
+          "receive_throughput_mib_s": 360.6105180064442,
+          "wall_throughput_mib_s": 320.76157048244494,
+          "cpu_seconds": 2.054682161999999,
+          "wall_seconds": 5.6116448030002175,
+          "cpu_percent": 36.61461539585472,
+          "zero_copy_frames": null
+        },
+        "SHM C++": {
+          "subscriber_count": 3,
+          "expected_frames": 1800,
+          "received_frames": 1800,
+          "valid_frames": 1800,
+          "mean_latency_ms": 0.7794523438888888,
+          "median_latency_ms": 0.7692380000000001,
+          "min_latency_ms": 0.245722,
+          "max_latency_ms": 1.678514,
+          "receive_rate_fps": 360.6295104015505,
+          "receive_throughput_mib_s": 360.6295104015505,
+          "wall_throughput_mib_s": 321.5262641409329,
+          "cpu_seconds": 1.9988565809999994,
+          "wall_seconds": 5.598298492999675,
+          "cpu_percent": 35.70471605791377,
+          "zero_copy_frames": null
+        },
+        "IPC": {
+          "subscriber_count": 3,
+          "expected_frames": 1800,
+          "received_frames": 1800,
+          "valid_frames": 1800,
+          "mean_latency_ms": 0.10784249333333333,
+          "median_latency_ms": 0.10623550000000001,
+          "min_latency_ms": 0.012616,
+          "max_latency_ms": 0.28572,
+          "receive_rate_fps": 360.6040016780189,
+          "receive_throughput_mib_s": 360.6040016780189,
+          "wall_throughput_mib_s": 351.7631575908242,
+          "cpu_seconds": 0.6701160229999983,
+          "wall_seconds": 5.117079379000188,
+          "cpu_percent": 13.095673789038042,
+          "zero_copy_frames": 1800
+        }
+      }
+    },
+    {
+      "case": "1MiB_120Hz_3sub",
+      "repetition": 2,
+      "frames": 600,
+      "payload_bytes": 1048576,
+      "rate_hz": 120.0,
+      "subscribers": 3,
+      "warmup_frames": 3,
+      "warmup_pause_seconds": 1.0,
+      "phases": {
+        "Normal Py": {
+          "subscriber_count": 3,
+          "expected_frames": 1800,
+          "received_frames": 703,
+          "valid_frames": 703,
+          "mean_latency_ms": 2.9743970327169276,
+          "median_latency_ms": 2.951929,
+          "min_latency_ms": 1.230385,
+          "max_latency_ms": 6.394844,
+          "receive_rate_fps": 141.11956603083365,
+          "receive_throughput_mib_s": 141.11956603083365,
+          "wall_throughput_mib_s": 106.54017728623711,
+          "cpu_seconds": 4.326978324000001,
+          "wall_seconds": 6.598449692000031,
+          "cpu_percent": 65.57568104589832,
+          "zero_copy_frames": null
+        },
+        "SHM Py (Relay)": {
+          "subscriber_count": 3,
+          "expected_frames": 1800,
+          "received_frames": 1800,
+          "valid_frames": 1800,
+          "mean_latency_ms": 1.5527650605555556,
+          "median_latency_ms": 1.5227845,
+          "min_latency_ms": 0.684468,
+          "max_latency_ms": 3.6337,
+          "receive_rate_fps": 360.711083538149,
+          "receive_throughput_mib_s": 360.711083538149,
+          "wall_throughput_mib_s": 320.9379181579778,
+          "cpu_seconds": 4.170198887999999,
+          "wall_seconds": 5.608561339000062,
+          "cpu_percent": 74.3541638566352,
+          "zero_copy_frames": null
+        },
+        "SHM Py": {
+          "subscriber_count": 3,
+          "expected_frames": 1800,
+          "received_frames": 1800,
+          "valid_frames": 1800,
+          "mean_latency_ms": 1.49366236,
+          "median_latency_ms": 1.465078,
+          "min_latency_ms": 0.564349,
+          "max_latency_ms": 4.198736,
+          "receive_rate_fps": 360.7052537255792,
+          "receive_throughput_mib_s": 360.7052537255792,
+          "wall_throughput_mib_s": 321.55521933953037,
+          "cpu_seconds": 4.284301359,
+          "wall_seconds": 5.597794380999858,
+          "cpu_percent": 76.53552573388295,
+          "zero_copy_frames": null
+        },
+        "Normal C++": {
+          "subscriber_count": 3,
+          "expected_frames": 1800,
+          "received_frames": 768,
+          "valid_frames": 768,
+          "mean_latency_ms": 1.1859094791666667,
+          "median_latency_ms": 1.1734895,
+          "min_latency_ms": 0.436599,
+          "max_latency_ms": 2.636714,
+          "receive_rate_fps": 154.390445609674,
+          "receive_throughput_mib_s": 154.390445609674,
+          "wall_throughput_mib_s": 116.42245821089428,
+          "cpu_seconds": 2.241695921999999,
+          "wall_seconds": 6.596665384000062,
+          "cpu_percent": 33.98225908861679,
+          "zero_copy_frames": null
+        },
+        "SHM C++ (Relay)": {
+          "subscriber_count": 3,
+          "expected_frames": 1800,
+          "received_frames": 1800,
+          "valid_frames": 1800,
+          "mean_latency_ms": 0.9203601283333334,
+          "median_latency_ms": 0.911386,
+          "min_latency_ms": 0.351137,
+          "max_latency_ms": 1.806631,
+          "receive_rate_fps": 360.75230376331945,
+          "receive_throughput_mib_s": 360.75230376331945,
+          "wall_throughput_mib_s": 320.7935380498799,
+          "cpu_seconds": 2.086503972000002,
+          "wall_seconds": 5.611085594000087,
+          "cpu_percent": 37.18538840738934,
+          "zero_copy_frames": null
+        },
+        "SHM C++": {
+          "subscriber_count": 3,
+          "expected_frames": 1800,
+          "received_frames": 1800,
+          "valid_frames": 1800,
+          "mean_latency_ms": 0.8317581422222222,
+          "median_latency_ms": 0.812962,
+          "min_latency_ms": 0.29355,
+          "max_latency_ms": 1.696688,
+          "receive_rate_fps": 360.6196508708538,
+          "receive_throughput_mib_s": 360.6196508708538,
+          "wall_throughput_mib_s": 321.74683414667084,
+          "cpu_seconds": 2.070035980000001,
+          "wall_seconds": 5.594460641000296,
+          "cpu_percent": 37.00152906303897,
+          "zero_copy_frames": null
+        },
+        "IPC": {
+          "subscriber_count": 3,
+          "expected_frames": 1800,
+          "received_frames": 1800,
+          "valid_frames": 1800,
+          "mean_latency_ms": 0.10045453333333333,
+          "median_latency_ms": 0.1041335,
+          "min_latency_ms": 0.012572,
+          "max_latency_ms": 0.221567,
+          "receive_rate_fps": 360.6654589332106,
+          "receive_throughput_mib_s": 360.6654589332106,
+          "wall_throughput_mib_s": 352.10662439592915,
+          "cpu_seconds": 0.6730899060000022,
+          "wall_seconds": 5.112087859999974,
+          "cpu_percent": 13.16663415092411,
+          "zero_copy_frames": 1800
+        }
       }
     },
     {
@@ -995,69 +1064,392 @@
       "repetition": 3,
       "frames": 600,
       "payload_bytes": 1048576,
-      "rate_hz": 120,
+      "rate_hz": 120.0,
       "subscribers": 3,
-      "metrics": {
-        "Subscribers": [
-          "3",
-          "3"
-        ],
-        "Expected delivered frames": [
-          "1800",
-          "1800"
-        ],
-        "Received frames": [
-          "194",
-          "1800"
-        ],
-        "Valid frames": [
-          "194 / 194",
-          "1800 / 1800"
-        ],
-        "Mean latency": [
-          "1.690 ms",
-          "0.795 ms"
-        ],
-        "Median latency": [
-          "1.655 ms",
-          "0.740 ms"
-        ],
-        "Min latency": [
-          "1.156 ms",
-          "0.427 ms"
-        ],
-        "Max latency": [
-          "2.710 ms",
-          "2.149 ms"
-        ],
-        "Receive rate": [
-          "40.3 fps",
-          "360.7 fps"
-        ],
-        "Receive throughput": [
-          "40.3 MiB/s",
-          "360.7 MiB/s"
-        ],
-        "Wall throughput": [
-          "29.4 MiB/s",
-          "321.4 MiB/s"
-        ],
-        "CPU time / wall time": [
-          "1.679 s / 6.593 s",
-          "2.046 s / 5.600 s"
-        ],
-        "CPU percent": [
-          "25.5%",
-          "36.5%"
-        ],
-        "Max RSS, benchmark process": [
-          "74936 KiB",
-          "75424 KiB"
-        ],
-        "Max RSS, child processes": [
-          "81860 KiB",
-          "88300 KiB"
-        ]
+      "warmup_frames": 3,
+      "warmup_pause_seconds": 1.0,
+      "phases": {
+        "Normal Py": {
+          "subscriber_count": 3,
+          "expected_frames": 1800,
+          "received_frames": 781,
+          "valid_frames": 781,
+          "mean_latency_ms": 2.7873214468629963,
+          "median_latency_ms": 2.751211,
+          "min_latency_ms": 1.464974,
+          "max_latency_ms": 6.933058,
+          "receive_rate_fps": 157.52875276112272,
+          "receive_throughput_mib_s": 157.52875276112272,
+          "wall_throughput_mib_s": 118.38218006291162,
+          "cpu_seconds": 4.493994413000001,
+          "wall_seconds": 6.597276715000135,
+          "cpu_percent": 68.1189316007023,
+          "zero_copy_frames": null
+        },
+        "SHM Py (Relay)": {
+          "subscriber_count": 3,
+          "expected_frames": 1800,
+          "received_frames": 1800,
+          "valid_frames": 1800,
+          "mean_latency_ms": 1.6526772977777777,
+          "median_latency_ms": 1.620771,
+          "min_latency_ms": 0.634951,
+          "max_latency_ms": 3.850206,
+          "receive_rate_fps": 360.56862162004086,
+          "receive_throughput_mib_s": 360.56862162004086,
+          "wall_throughput_mib_s": 321.0055975431465,
+          "cpu_seconds": 4.410634308999999,
+          "wall_seconds": 5.607378854999752,
+          "cpu_percent": 78.6576834391582,
+          "zero_copy_frames": null
+        },
+        "SHM Py": {
+          "subscriber_count": 3,
+          "expected_frames": 1800,
+          "received_frames": 1800,
+          "valid_frames": 1800,
+          "mean_latency_ms": 1.534600043888889,
+          "median_latency_ms": 1.4958809999999998,
+          "min_latency_ms": 0.601709,
+          "max_latency_ms": 4.621906,
+          "receive_rate_fps": 360.7290677874246,
+          "receive_throughput_mib_s": 360.7290677874246,
+          "wall_throughput_mib_s": 321.7108212579483,
+          "cpu_seconds": 4.345680921,
+          "wall_seconds": 5.595086894999895,
+          "cpu_percent": 77.66958766777262,
+          "zero_copy_frames": null
+        },
+        "Normal C++": {
+          "subscriber_count": 3,
+          "expected_frames": 1800,
+          "received_frames": 640,
+          "valid_frames": 640,
+          "mean_latency_ms": 1.2933716734375,
+          "median_latency_ms": 1.2863075,
+          "min_latency_ms": 0.449321,
+          "max_latency_ms": 3.089739,
+          "receive_rate_fps": 128.22012739152294,
+          "receive_throughput_mib_s": 128.22012739152294,
+          "wall_throughput_mib_s": 96.99240168587374,
+          "cpu_seconds": 2.250047206,
+          "wall_seconds": 6.598455022000053,
+          "cpu_percent": 34.0996066275828,
+          "zero_copy_frames": null
+        },
+        "SHM C++ (Relay)": {
+          "subscriber_count": 3,
+          "expected_frames": 1800,
+          "received_frames": 1800,
+          "valid_frames": 1800,
+          "mean_latency_ms": 0.900264805,
+          "median_latency_ms": 0.8877305,
+          "min_latency_ms": 0.408645,
+          "max_latency_ms": 1.964353,
+          "receive_rate_fps": 360.5831971667551,
+          "receive_throughput_mib_s": 360.5831971667551,
+          "wall_throughput_mib_s": 320.551178262703,
+          "cpu_seconds": 1.9986486940000008,
+          "wall_seconds": 5.615327979000085,
+          "cpu_percent": 35.592732988606265,
+          "zero_copy_frames": null
+        },
+        "SHM C++": {
+          "subscriber_count": 3,
+          "expected_frames": 1800,
+          "received_frames": 1800,
+          "valid_frames": 1800,
+          "mean_latency_ms": 0.7679302938888889,
+          "median_latency_ms": 0.7559750000000001,
+          "min_latency_ms": 0.282993,
+          "max_latency_ms": 1.84892,
+          "receive_rate_fps": 360.6288445281345,
+          "receive_throughput_mib_s": 360.6288445281345,
+          "wall_throughput_mib_s": 321.81099287851515,
+          "cpu_seconds": 1.954569013,
+          "wall_seconds": 5.593345285999931,
+          "cpu_percent": 34.94454415128386,
+          "zero_copy_frames": null
+        },
+        "IPC": {
+          "subscriber_count": 3,
+          "expected_frames": 1800,
+          "received_frames": 1800,
+          "valid_frames": 1800,
+          "mean_latency_ms": 0.10137748444444444,
+          "median_latency_ms": 0.1020025,
+          "min_latency_ms": 0.01727,
+          "max_latency_ms": 0.354536,
+          "receive_rate_fps": 360.6658531470195,
+          "receive_throughput_mib_s": 360.6658531470195,
+          "wall_throughput_mib_s": 351.818376405732,
+          "cpu_seconds": 0.6504591149999994,
+          "wall_seconds": 5.116276239999934,
+          "cpu_percent": 12.71352609764495,
+          "zero_copy_frames": 1800
+        }
+      }
+    },
+    {
+      "case": "1MiB_60Hz_1sub",
+      "repetition": 1,
+      "frames": 300,
+      "payload_bytes": 1048576,
+      "rate_hz": 60.0,
+      "subscribers": 1,
+      "warmup_frames": 3,
+      "warmup_pause_seconds": 1.0,
+      "phases": {
+        "Normal Py": {
+          "subscriber_count": 1,
+          "expected_frames": 300,
+          "received_frames": 144,
+          "valid_frames": 144,
+          "mean_latency_ms": 2.4018273263888887,
+          "median_latency_ms": 2.390702,
+          "min_latency_ms": 1.443615,
+          "max_latency_ms": 3.451017,
+          "receive_rate_fps": 29.29893591595753,
+          "receive_throughput_mib_s": 29.29893591595753,
+          "wall_throughput_mib_s": 21.90099347309433,
+          "cpu_seconds": 1.247604691,
+          "wall_seconds": 6.5750441949999185,
+          "cpu_percent": 18.97484874624505,
+          "zero_copy_frames": null
+        },
+        "SHM Py (Relay)": {
+          "subscriber_count": 1,
+          "expected_frames": 300,
+          "received_frames": 300,
+          "valid_frames": 300,
+          "mean_latency_ms": 1.5681016066666666,
+          "median_latency_ms": 1.5384769999999999,
+          "min_latency_ms": 0.556934,
+          "max_latency_ms": 3.325244,
+          "receive_rate_fps": 60.21712524981372,
+          "receive_throughput_mib_s": 60.21712524981372,
+          "wall_throughput_mib_s": 53.72704538939023,
+          "cpu_seconds": 1.1739944839999996,
+          "wall_seconds": 5.583779971999775,
+          "cpu_percent": 21.025084976253915,
+          "zero_copy_frames": null
+        },
+        "SHM Py": {
+          "subscriber_count": 1,
+          "expected_frames": 300,
+          "received_frames": 300,
+          "valid_frames": 300,
+          "mean_latency_ms": 1.3822453933333334,
+          "median_latency_ms": 1.3675395,
+          "min_latency_ms": 0.60867,
+          "max_latency_ms": 2.928085,
+          "receive_rate_fps": 60.205763286519066,
+          "receive_throughput_mib_s": 60.205763286519066,
+          "wall_throughput_mib_s": 53.84374559351175,
+          "cpu_seconds": 1.031604757,
+          "wall_seconds": 5.571677763000025,
+          "cpu_percent": 18.515154696321503,
+          "zero_copy_frames": null
+        },
+        "Normal C++": {
+          "subscriber_count": 1,
+          "expected_frames": 300,
+          "received_frames": 86,
+          "valid_frames": 86,
+          "mean_latency_ms": 1.2491961395348836,
+          "median_latency_ms": 1.282791,
+          "min_latency_ms": 0.546301,
+          "max_latency_ms": 2.030797,
+          "receive_rate_fps": 17.557396692088528,
+          "receive_throughput_mib_s": 17.557396692088528,
+          "wall_throughput_mib_s": 13.07321392373743,
+          "cpu_seconds": 0.8618457369999994,
+          "wall_seconds": 6.578336475000015,
+          "cpu_percent": 13.101271731467607,
+          "zero_copy_frames": null
+        },
+        "SHM C++ (Relay)": {
+          "subscriber_count": 1,
+          "expected_frames": 300,
+          "received_frames": 300,
+          "valid_frames": 300,
+          "mean_latency_ms": 0.9235637733333333,
+          "median_latency_ms": 0.9244535,
+          "min_latency_ms": 0.383883,
+          "max_latency_ms": 1.648823,
+          "receive_rate_fps": 60.22238979508356,
+          "receive_throughput_mib_s": 60.22238979508356,
+          "wall_throughput_mib_s": 53.71595505105955,
+          "cpu_seconds": 0.8017677040000011,
+          "wall_seconds": 5.584932813999785,
+          "cpu_percent": 14.355905983151759,
+          "zero_copy_frames": null
+        },
+        "SHM C++": {
+          "subscriber_count": 1,
+          "expected_frames": 300,
+          "received_frames": 300,
+          "valid_frames": 300,
+          "mean_latency_ms": 0.76886386,
+          "median_latency_ms": 0.7406820000000001,
+          "min_latency_ms": 0.332744,
+          "max_latency_ms": 1.486856,
+          "receive_rate_fps": 60.20761461588309,
+          "receive_throughput_mib_s": 60.20761461588309,
+          "wall_throughput_mib_s": 53.86940014569235,
+          "cpu_seconds": 0.6890049249999983,
+          "wall_seconds": 5.569024329000058,
+          "cpu_percent": 12.372094002392553,
+          "zero_copy_frames": null
+        },
+        "IPC": {
+          "subscriber_count": 1,
+          "expected_frames": 300,
+          "received_frames": 300,
+          "valid_frames": 300,
+          "mean_latency_ms": 0.08827441333333333,
+          "median_latency_ms": 0.0882075,
+          "min_latency_ms": 0.030374,
+          "max_latency_ms": 0.180659,
+          "receive_rate_fps": 60.21229091966445,
+          "receive_throughput_mib_s": 60.21229091966445,
+          "wall_throughput_mib_s": 58.67749075578204,
+          "cpu_seconds": 0.3547929010000013,
+          "wall_seconds": 5.112693063999814,
+          "cpu_percent": 6.939452389548223,
+          "zero_copy_frames": 300
+        }
+      }
+    },
+    {
+      "case": "1MiB_60Hz_1sub",
+      "repetition": 2,
+      "frames": 300,
+      "payload_bytes": 1048576,
+      "rate_hz": 60.0,
+      "subscribers": 1,
+      "warmup_frames": 3,
+      "warmup_pause_seconds": 1.0,
+      "phases": {
+        "Normal Py": {
+          "subscriber_count": 1,
+          "expected_frames": 300,
+          "received_frames": 73,
+          "valid_frames": 73,
+          "mean_latency_ms": 2.74957,
+          "median_latency_ms": 2.706559,
+          "min_latency_ms": 1.218617,
+          "max_latency_ms": 6.065579,
+          "receive_rate_fps": 15.264490455589328,
+          "receive_throughput_mib_s": 15.264490455589328,
+          "wall_throughput_mib_s": 11.096017158437126,
+          "cpu_seconds": 1.1241190819999998,
+          "wall_seconds": 6.57893719499998,
+          "cpu_percent": 17.086636468491218,
+          "zero_copy_frames": null
+        },
+        "SHM Py (Relay)": {
+          "subscriber_count": 1,
+          "expected_frames": 300,
+          "received_frames": 300,
+          "valid_frames": 300,
+          "mean_latency_ms": 1.5381496766666667,
+          "median_latency_ms": 1.5127875,
+          "min_latency_ms": 0.676255,
+          "max_latency_ms": 3.156889,
+          "receive_rate_fps": 60.23165389222073,
+          "receive_throughput_mib_s": 60.23165389222073,
+          "wall_throughput_mib_s": 53.746805183751,
+          "cpu_seconds": 1.118415312,
+          "wall_seconds": 5.58172711799989,
+          "cpu_percent": 20.03708329619603,
+          "zero_copy_frames": null
+        },
+        "SHM Py": {
+          "subscriber_count": 1,
+          "expected_frames": 300,
+          "received_frames": 300,
+          "valid_frames": 300,
+          "mean_latency_ms": 1.5630312533333333,
+          "median_latency_ms": 1.5210005,
+          "min_latency_ms": 0.698501,
+          "max_latency_ms": 3.744963,
+          "receive_rate_fps": 60.2210481622544,
+          "receive_throughput_mib_s": 60.2210481622544,
+          "wall_throughput_mib_s": 53.76379646244315,
+          "cpu_seconds": 1.2522882349999995,
+          "wall_seconds": 5.57996309300006,
+          "cpu_percent": 22.44258992628405,
+          "zero_copy_frames": null
+        },
+        "Normal C++": {
+          "subscriber_count": 1,
+          "expected_frames": 300,
+          "received_frames": 78,
+          "valid_frames": 78,
+          "mean_latency_ms": 1.139457705128205,
+          "median_latency_ms": 1.1242045,
+          "min_latency_ms": 0.487741,
+          "max_latency_ms": 2.163788,
+          "receive_rate_fps": 15.97610275215069,
+          "receive_throughput_mib_s": 15.97610275215069,
+          "wall_throughput_mib_s": 11.86704205335926,
+          "cpu_seconds": 0.8050241570000003,
+          "wall_seconds": 6.572825785000077,
+          "cpu_percent": 12.247763493703962,
+          "zero_copy_frames": null
+        },
+        "SHM C++ (Relay)": {
+          "subscriber_count": 1,
+          "expected_frames": 300,
+          "received_frames": 300,
+          "valid_frames": 300,
+          "mean_latency_ms": 0.9634979633333334,
+          "median_latency_ms": 0.9737305,
+          "min_latency_ms": 0.410107,
+          "max_latency_ms": 1.885601,
+          "receive_rate_fps": 60.20702481701455,
+          "receive_throughput_mib_s": 60.20702481701455,
+          "wall_throughput_mib_s": 53.74264348773466,
+          "cpu_seconds": 0.8174039549999998,
+          "wall_seconds": 5.582159352999952,
+          "cpu_percent": 14.643149779676435,
+          "zero_copy_frames": null
+        },
+        "SHM C++": {
+          "subscriber_count": 1,
+          "expected_frames": 300,
+          "received_frames": 300,
+          "valid_frames": 300,
+          "mean_latency_ms": 0.7813357866666667,
+          "median_latency_ms": 0.789347,
+          "min_latency_ms": 0.306892,
+          "max_latency_ms": 1.993573,
+          "receive_rate_fps": 60.20692847978839,
+          "receive_throughput_mib_s": 60.20692847978839,
+          "wall_throughput_mib_s": 53.840193036864655,
+          "cpu_seconds": 0.726851062,
+          "wall_seconds": 5.572045400999741,
+          "cpu_percent": 13.044600495710029,
+          "zero_copy_frames": null
+        },
+        "IPC": {
+          "subscriber_count": 1,
+          "expected_frames": 300,
+          "received_frames": 300,
+          "valid_frames": 300,
+          "mean_latency_ms": 0.09234231,
+          "median_latency_ms": 0.095434,
+          "min_latency_ms": 0.029169,
+          "max_latency_ms": 0.19184,
+          "receive_rate_fps": 60.19942179382036,
+          "receive_throughput_mib_s": 60.19942179382036,
+          "wall_throughput_mib_s": 58.61526701196495,
+          "cpu_seconds": 0.3246513750000002,
+          "wall_seconds": 5.118120505000206,
+          "cpu_percent": 6.343175677142192,
+          "zero_copy_frames": 300
+        }
       }
     },
     {
@@ -1065,69 +1457,392 @@
       "repetition": 3,
       "frames": 300,
       "payload_bytes": 1048576,
-      "rate_hz": 60,
+      "rate_hz": 60.0,
       "subscribers": 1,
-      "metrics": {
-        "Subscribers": [
-          "1",
-          "1"
-        ],
-        "Expected delivered frames": [
-          "300",
-          "300"
-        ],
-        "Received frames": [
-          "27",
-          "300"
-        ],
-        "Valid frames": [
-          "27 / 27",
-          "300 / 300"
-        ],
-        "Mean latency": [
-          "1.524 ms",
-          "0.823 ms"
-        ],
-        "Median latency": [
-          "1.439 ms",
-          "0.750 ms"
-        ],
-        "Min latency": [
-          "1.223 ms",
-          "0.423 ms"
-        ],
-        "Max latency": [
-          "2.191 ms",
-          "1.758 ms"
-        ],
-        "Receive rate": [
-          "5.5 fps",
-          "60.2 fps"
-        ],
-        "Receive throughput": [
-          "5.5 MiB/s",
-          "60.2 MiB/s"
-        ],
-        "Wall throughput": [
-          "4.1 MiB/s",
-          "53.8 MiB/s"
-        ],
-        "CPU time / wall time": [
-          "0.578 s / 6.565 s",
-          "0.632 s / 5.574 s"
-        ],
-        "CPU percent": [
-          "8.8%",
-          "11.3%"
-        ],
-        "Max RSS, benchmark process": [
-          "74340 KiB",
-          "75068 KiB"
-        ],
-        "Max RSS, child processes": [
-          "81668 KiB",
-          "87280 KiB"
-        ]
+      "warmup_frames": 3,
+      "warmup_pause_seconds": 1.0,
+      "phases": {
+        "Normal Py": {
+          "subscriber_count": 1,
+          "expected_frames": 300,
+          "received_frames": 80,
+          "valid_frames": 80,
+          "mean_latency_ms": 2.503940875,
+          "median_latency_ms": 2.4773725,
+          "min_latency_ms": 1.760921,
+          "max_latency_ms": 3.384209,
+          "receive_rate_fps": 16.555693172409097,
+          "receive_throughput_mib_s": 16.555693172409097,
+          "wall_throughput_mib_s": 12.174326805442236,
+          "cpu_seconds": 1.118820202,
+          "wall_seconds": 6.571205232000011,
+          "cpu_percent": 17.02610346959862,
+          "zero_copy_frames": null
+        },
+        "SHM Py (Relay)": {
+          "subscriber_count": 1,
+          "expected_frames": 300,
+          "received_frames": 300,
+          "valid_frames": 300,
+          "mean_latency_ms": 1.5348265233333334,
+          "median_latency_ms": 1.5220085,
+          "min_latency_ms": 0.677211,
+          "max_latency_ms": 3.130092,
+          "receive_rate_fps": 60.20687808199576,
+          "receive_throughput_mib_s": 60.20687808199576,
+          "wall_throughput_mib_s": 53.736662523416975,
+          "cpu_seconds": 1.1256116369999998,
+          "wall_seconds": 5.582780655000079,
+          "cpu_percent": 20.162204223299973,
+          "zero_copy_frames": null
+        },
+        "SHM Py": {
+          "subscriber_count": 1,
+          "expected_frames": 300,
+          "received_frames": 300,
+          "valid_frames": 300,
+          "mean_latency_ms": 1.5656396766666667,
+          "median_latency_ms": 1.5287525,
+          "min_latency_ms": 0.656775,
+          "max_latency_ms": 3.177457,
+          "receive_rate_fps": 60.219887185122275,
+          "receive_throughput_mib_s": 60.219887185122275,
+          "wall_throughput_mib_s": 53.813792081961346,
+          "cpu_seconds": 1.2817359649999998,
+          "wall_seconds": 5.5747790370000985,
+          "cpu_percent": 22.99169090816069,
+          "zero_copy_frames": null
+        },
+        "Normal C++": {
+          "subscriber_count": 1,
+          "expected_frames": 300,
+          "received_frames": 127,
+          "valid_frames": 127,
+          "mean_latency_ms": 1.2378951181102362,
+          "median_latency_ms": 1.184895,
+          "min_latency_ms": 0.497119,
+          "max_latency_ms": 2.23872,
+          "receive_rate_fps": 25.57058122975811,
+          "receive_throughput_mib_s": 25.57058122975811,
+          "wall_throughput_mib_s": 19.3278462359107,
+          "cpu_seconds": 0.940078012,
+          "wall_seconds": 6.570830419999766,
+          "cpu_percent": 14.306837217083949,
+          "zero_copy_frames": null
+        },
+        "SHM C++ (Relay)": {
+          "subscriber_count": 1,
+          "expected_frames": 300,
+          "received_frames": 300,
+          "valid_frames": 300,
+          "mean_latency_ms": 0.9126980833333334,
+          "median_latency_ms": 0.893276,
+          "min_latency_ms": 0.360221,
+          "max_latency_ms": 2.132787,
+          "receive_rate_fps": 60.22085568846626,
+          "receive_throughput_mib_s": 60.22085568846626,
+          "wall_throughput_mib_s": 53.728046142544926,
+          "cpu_seconds": 0.733157718,
+          "wall_seconds": 5.58367596700009,
+          "cpu_percent": 13.130377234155647,
+          "zero_copy_frames": null
+        },
+        "SHM C++": {
+          "subscriber_count": 1,
+          "expected_frames": 300,
+          "received_frames": 300,
+          "valid_frames": 300,
+          "mean_latency_ms": 0.7611501433333333,
+          "median_latency_ms": 0.751263,
+          "min_latency_ms": 0.328247,
+          "max_latency_ms": 1.791344,
+          "receive_rate_fps": 60.22481325357223,
+          "receive_throughput_mib_s": 60.22481325357223,
+          "wall_throughput_mib_s": 53.82191176982975,
+          "cpu_seconds": 0.7059386639999999,
+          "wall_seconds": 5.57393801399985,
+          "cpu_percent": 12.664989496239828,
+          "zero_copy_frames": null
+        },
+        "IPC": {
+          "subscriber_count": 1,
+          "expected_frames": 300,
+          "received_frames": 300,
+          "valid_frames": 300,
+          "mean_latency_ms": 0.08977647666666666,
+          "median_latency_ms": 0.0927335,
+          "min_latency_ms": 0.021853,
+          "max_latency_ms": 0.183832,
+          "receive_rate_fps": 60.201855569526515,
+          "receive_throughput_mib_s": 60.201855569526515,
+          "wall_throughput_mib_s": 58.716960086435975,
+          "cpu_seconds": 0.3154156710000001,
+          "wall_seconds": 5.109256330000335,
+          "cpu_percent": 6.173416454914475,
+          "zero_copy_frames": 300
+        }
+      }
+    },
+    {
+      "case": "256KiB_240Hz_1sub",
+      "repetition": 1,
+      "frames": 1200,
+      "payload_bytes": 262144,
+      "rate_hz": 240.0,
+      "subscribers": 1,
+      "warmup_frames": 3,
+      "warmup_pause_seconds": 1.0,
+      "phases": {
+        "Normal Py": {
+          "subscriber_count": 1,
+          "expected_frames": 1200,
+          "received_frames": 1200,
+          "valid_frames": 1200,
+          "mean_latency_ms": 0.90308426,
+          "median_latency_ms": 0.8798729999999999,
+          "min_latency_ms": 0.378676,
+          "max_latency_ms": 1.822221,
+          "receive_rate_fps": 240.19674020185266,
+          "receive_throughput_mib_s": 60.049185050463166,
+          "wall_throughput_mib_s": 53.48356936426321,
+          "cpu_seconds": 2.279961985,
+          "wall_seconds": 5.609199303000423,
+          "cpu_percent": 40.64683499087691,
+          "zero_copy_frames": null
+        },
+        "SHM Py (Relay)": {
+          "subscriber_count": 1,
+          "expected_frames": 1200,
+          "received_frames": 1200,
+          "valid_frames": 1200,
+          "mean_latency_ms": 0.773498305,
+          "median_latency_ms": 0.75122,
+          "min_latency_ms": 0.20865,
+          "max_latency_ms": 3.118719,
+          "receive_rate_fps": 240.25749755869805,
+          "receive_throughput_mib_s": 60.06437438967451,
+          "wall_throughput_mib_s": 53.38141664675322,
+          "cpu_seconds": 1.9944708809999998,
+          "wall_seconds": 5.619933280999703,
+          "cpu_percent": 35.489227029492646,
+          "zero_copy_frames": null
+        },
+        "SHM Py": {
+          "subscriber_count": 1,
+          "expected_frames": 1200,
+          "received_frames": 1200,
+          "valid_frames": 1200,
+          "mean_latency_ms": 0.6982932116666667,
+          "median_latency_ms": 0.6651324999999999,
+          "min_latency_ms": 0.215047,
+          "max_latency_ms": 3.826412,
+          "receive_rate_fps": 240.236206772914,
+          "receive_throughput_mib_s": 60.0590516932285,
+          "wall_throughput_mib_s": 53.48559943727842,
+          "cpu_seconds": 1.9011594950000004,
+          "wall_seconds": 5.608986403000017,
+          "cpu_percent": 33.89488507198284,
+          "zero_copy_frames": null
+        },
+        "Normal C++": {
+          "subscriber_count": 1,
+          "expected_frames": 1200,
+          "received_frames": 1200,
+          "valid_frames": 1200,
+          "mean_latency_ms": 0.43083060333333334,
+          "median_latency_ms": 0.414119,
+          "min_latency_ms": 0.122646,
+          "max_latency_ms": 1.052177,
+          "receive_rate_fps": 240.18607777480415,
+          "receive_throughput_mib_s": 60.04651944370104,
+          "wall_throughput_mib_s": 53.48955925729986,
+          "cpu_seconds": 1.2296370730000006,
+          "wall_seconds": 5.6085711710002215,
+          "cpu_percent": 21.924248360402093,
+          "zero_copy_frames": null
+        },
+        "SHM C++ (Relay)": {
+          "subscriber_count": 1,
+          "expected_frames": 1200,
+          "received_frames": 1200,
+          "valid_frames": 1200,
+          "mean_latency_ms": 0.47892038,
+          "median_latency_ms": 0.468851,
+          "min_latency_ms": 0.162906,
+          "max_latency_ms": 1.002882,
+          "receive_rate_fps": 240.20841784261899,
+          "receive_throughput_mib_s": 60.052104460654746,
+          "wall_throughput_mib_s": 53.40485612631611,
+          "cpu_seconds": 1.3001039050000007,
+          "wall_seconds": 5.6174666830002025,
+          "cpu_percent": 23.143953998595595,
+          "zero_copy_frames": null
+        },
+        "SHM C++": {
+          "subscriber_count": 1,
+          "expected_frames": 1200,
+          "received_frames": 1200,
+          "valid_frames": 1200,
+          "mean_latency_ms": 0.397909305,
+          "median_latency_ms": 0.3920885,
+          "min_latency_ms": 0.078373,
+          "max_latency_ms": 0.894647,
+          "receive_rate_fps": 240.21654079852817,
+          "receive_throughput_mib_s": 60.05413519963204,
+          "wall_throughput_mib_s": 53.47605874755323,
+          "cpu_seconds": 1.189117383000001,
+          "wall_seconds": 5.609987105000073,
+          "cpu_percent": 21.19643701034827,
+          "zero_copy_frames": null
+        },
+        "IPC": {
+          "subscriber_count": 1,
+          "expected_frames": 1200,
+          "received_frames": 1200,
+          "valid_frames": 1200,
+          "mean_latency_ms": 0.044692256666666666,
+          "median_latency_ms": 0.0380215,
+          "min_latency_ms": 0.003156,
+          "max_latency_ms": 0.223605,
+          "receive_rate_fps": 240.20366162269144,
+          "receive_throughput_mib_s": 60.05091540567286,
+          "wall_throughput_mib_s": 58.69293148221328,
+          "cpu_seconds": 0.41239805600000107,
+          "wall_seconds": 5.111348034999992,
+          "cpu_percent": 8.06828361473534,
+          "zero_copy_frames": 1200
+        }
+      }
+    },
+    {
+      "case": "256KiB_240Hz_1sub",
+      "repetition": 2,
+      "frames": 1200,
+      "payload_bytes": 262144,
+      "rate_hz": 240.0,
+      "subscribers": 1,
+      "warmup_frames": 3,
+      "warmup_pause_seconds": 1.0,
+      "phases": {
+        "Normal Py": {
+          "subscriber_count": 1,
+          "expected_frames": 1200,
+          "received_frames": 1200,
+          "valid_frames": 1200,
+          "mean_latency_ms": 0.8695944758333334,
+          "median_latency_ms": 0.821136,
+          "min_latency_ms": 0.359647,
+          "max_latency_ms": 1.898542,
+          "receive_rate_fps": 240.2340514840225,
+          "receive_throughput_mib_s": 60.058512871005625,
+          "wall_throughput_mib_s": 53.49329159860945,
+          "cpu_seconds": 2.1775739290000002,
+          "wall_seconds": 5.608179848999953,
+          "cpu_percent": 38.828532387175564,
+          "zero_copy_frames": null
+        },
+        "SHM Py (Relay)": {
+          "subscriber_count": 1,
+          "expected_frames": 1200,
+          "received_frames": 1200,
+          "valid_frames": 1200,
+          "mean_latency_ms": 0.7781602475,
+          "median_latency_ms": 0.760453,
+          "min_latency_ms": 0.290756,
+          "max_latency_ms": 1.525225,
+          "receive_rate_fps": 240.24480296759467,
+          "receive_throughput_mib_s": 60.061200741898666,
+          "wall_throughput_mib_s": 53.35567645206537,
+          "cpu_seconds": 2.0139690439999995,
+          "wall_seconds": 5.622644485999899,
+          "cpu_percent": 35.81889356537979,
+          "zero_copy_frames": null
+        },
+        "SHM Py": {
+          "subscriber_count": 1,
+          "expected_frames": 1200,
+          "received_frames": 1200,
+          "valid_frames": 1200,
+          "mean_latency_ms": 0.6988842425,
+          "median_latency_ms": 0.6742135,
+          "min_latency_ms": 0.217413,
+          "max_latency_ms": 1.409066,
+          "receive_rate_fps": 240.26209677976993,
+          "receive_throughput_mib_s": 60.06552419494248,
+          "wall_throughput_mib_s": 53.48646317566227,
+          "cpu_seconds": 1.9284560499999994,
+          "wall_seconds": 5.608895825000218,
+          "cpu_percent": 34.38209783473603,
+          "zero_copy_frames": null
+        },
+        "Normal C++": {
+          "subscriber_count": 1,
+          "expected_frames": 1200,
+          "received_frames": 1200,
+          "valid_frames": 1200,
+          "mean_latency_ms": 0.4316166808333333,
+          "median_latency_ms": 0.41781349999999995,
+          "min_latency_ms": 0.136639,
+          "max_latency_ms": 2.294143,
+          "receive_rate_fps": 240.23304974523393,
+          "receive_throughput_mib_s": 60.05826243630848,
+          "wall_throughput_mib_s": 53.48133814948878,
+          "cpu_seconds": 1.2679635199999995,
+          "wall_seconds": 5.609433315999922,
+          "cpu_percent": 22.60412859144535,
+          "zero_copy_frames": null
+        },
+        "SHM C++ (Relay)": {
+          "subscriber_count": 1,
+          "expected_frames": 1200,
+          "received_frames": 1200,
+          "valid_frames": 1200,
+          "mean_latency_ms": 0.4906028433333333,
+          "median_latency_ms": 0.487876,
+          "min_latency_ms": 0.125396,
+          "max_latency_ms": 0.919925,
+          "receive_rate_fps": 240.20555282719633,
+          "receive_throughput_mib_s": 60.05138820679908,
+          "wall_throughput_mib_s": 53.379749098683355,
+          "cpu_seconds": 1.3532178209999992,
+          "wall_seconds": 5.6201088439997875,
+          "cpu_percent": 24.078142586948985,
+          "zero_copy_frames": null
+        },
+        "SHM C++": {
+          "subscriber_count": 1,
+          "expected_frames": 1200,
+          "received_frames": 1200,
+          "valid_frames": 1200,
+          "mean_latency_ms": 0.3908953975,
+          "median_latency_ms": 0.38303750000000003,
+          "min_latency_ms": 0.084758,
+          "max_latency_ms": 0.930223,
+          "receive_rate_fps": 240.22125338320583,
+          "receive_throughput_mib_s": 60.05531334580146,
+          "wall_throughput_mib_s": 53.485733948170015,
+          "cpu_seconds": 1.1559277859999977,
+          "wall_seconds": 5.608972297000037,
+          "cpu_percent": 20.608548675097694,
+          "zero_copy_frames": null
+        },
+        "IPC": {
+          "subscriber_count": 1,
+          "expected_frames": 1200,
+          "received_frames": 1200,
+          "valid_frames": 1200,
+          "mean_latency_ms": 0.0493741325,
+          "median_latency_ms": 0.045924,
+          "min_latency_ms": 0.003296,
+          "max_latency_ms": 0.212843,
+          "receive_rate_fps": 240.22026968803152,
+          "receive_throughput_mib_s": 60.05506742200788,
+          "wall_throughput_mib_s": 58.692648453864635,
+          "cpu_seconds": 0.46563161600000125,
+          "wall_seconds": 5.1113726829998996,
+          "cpu_percent": 9.109717582297655,
+          "zero_copy_frames": 1200
+        }
       }
     },
     {
@@ -1135,69 +1850,392 @@
       "repetition": 3,
       "frames": 1200,
       "payload_bytes": 262144,
-      "rate_hz": 240,
+      "rate_hz": 240.0,
       "subscribers": 1,
-      "metrics": {
-        "Subscribers": [
-          "1",
-          "1"
-        ],
-        "Expected delivered frames": [
-          "1200",
-          "1200"
-        ],
-        "Received frames": [
-          "1200",
-          "1200"
-        ],
-        "Valid frames": [
-          "1200 / 1200",
-          "1200 / 1200"
-        ],
-        "Mean latency": [
-          "0.547 ms",
-          "0.458 ms"
-        ],
-        "Median latency": [
-          "0.529 ms",
-          "0.444 ms"
-        ],
-        "Min latency": [
-          "0.343 ms",
-          "0.190 ms"
-        ],
-        "Max latency": [
-          "0.985 ms",
-          "0.850 ms"
-        ],
-        "Receive rate": [
-          "240.2 fps",
-          "240.2 fps"
-        ],
-        "Receive throughput": [
-          "60.1 MiB/s",
-          "60.1 MiB/s"
-        ],
-        "Wall throughput": [
-          "53.6 MiB/s",
-          "53.5 MiB/s"
-        ],
-        "CPU time / wall time": [
-          "1.356 s / 5.601 s",
-          "1.162 s / 5.607 s"
-        ],
-        "CPU percent": [
-          "24.2%",
-          "20.7%"
-        ],
-        "Max RSS, benchmark process": [
-          "74492 KiB",
-          "75496 KiB"
-        ],
-        "Max RSS, child processes": [
-          "78648 KiB",
-          "79280 KiB"
-        ]
+      "warmup_frames": 3,
+      "warmup_pause_seconds": 1.0,
+      "phases": {
+        "Normal Py": {
+          "subscriber_count": 1,
+          "expected_frames": 1200,
+          "received_frames": 1200,
+          "valid_frames": 1200,
+          "mean_latency_ms": 0.8926433958333333,
+          "median_latency_ms": 0.8569355000000001,
+          "min_latency_ms": 0.419911,
+          "max_latency_ms": 1.827861,
+          "receive_rate_fps": 240.21624617196255,
+          "receive_throughput_mib_s": 60.05406154299064,
+          "wall_throughput_mib_s": 53.49864789309649,
+          "cpu_seconds": 2.2479875239999996,
+          "wall_seconds": 5.607618356999865,
+          "cpu_percent": 40.088097671516586,
+          "zero_copy_frames": null
+        },
+        "SHM Py (Relay)": {
+          "subscriber_count": 1,
+          "expected_frames": 1200,
+          "received_frames": 1200,
+          "valid_frames": 1200,
+          "mean_latency_ms": 0.7957548891666667,
+          "median_latency_ms": 0.7692985,
+          "min_latency_ms": 0.249455,
+          "max_latency_ms": 1.621665,
+          "receive_rate_fps": 240.2003299095079,
+          "receive_throughput_mib_s": 60.050082477376975,
+          "wall_throughput_mib_s": 53.37627984064924,
+          "cpu_seconds": 2.094598838,
+          "wall_seconds": 5.62047412999982,
+          "cpu_percent": 37.267297910328914,
+          "zero_copy_frames": null
+        },
+        "SHM Py": {
+          "subscriber_count": 1,
+          "expected_frames": 1200,
+          "received_frames": 1200,
+          "valid_frames": 1200,
+          "mean_latency_ms": 0.6846606175,
+          "median_latency_ms": 0.6657815,
+          "min_latency_ms": 0.200203,
+          "max_latency_ms": 1.523686,
+          "receive_rate_fps": 240.25516612251272,
+          "receive_throughput_mib_s": 60.06379153062818,
+          "wall_throughput_mib_s": 53.47892597766757,
+          "cpu_seconds": 1.8630160740000008,
+          "wall_seconds": 5.609686329999931,
+          "cpu_percent": 33.21069957221697,
+          "zero_copy_frames": null
+        },
+        "Normal C++": {
+          "subscriber_count": 1,
+          "expected_frames": 1200,
+          "received_frames": 1200,
+          "valid_frames": 1200,
+          "mean_latency_ms": 0.43495508916666664,
+          "median_latency_ms": 0.41663799999999995,
+          "min_latency_ms": 0.103978,
+          "max_latency_ms": 0.923988,
+          "receive_rate_fps": 240.18712613912552,
+          "receive_throughput_mib_s": 60.04678153478138,
+          "wall_throughput_mib_s": 53.485780444509516,
+          "cpu_seconds": 1.2585993589999989,
+          "wall_seconds": 5.608967420999761,
+          "cpu_percent": 22.43905632769145,
+          "zero_copy_frames": null
+        },
+        "SHM C++ (Relay)": {
+          "subscriber_count": 1,
+          "expected_frames": 1200,
+          "received_frames": 1200,
+          "valid_frames": 1200,
+          "mean_latency_ms": 0.48754902333333333,
+          "median_latency_ms": 0.478421,
+          "min_latency_ms": 0.141148,
+          "max_latency_ms": 0.966542,
+          "receive_rate_fps": 240.22849386041952,
+          "receive_throughput_mib_s": 60.05712346510488,
+          "wall_throughput_mib_s": 53.37876029054696,
+          "cpu_seconds": 1.3346212940000015,
+          "wall_seconds": 5.6202129529997364,
+          "cpu_percent": 23.746810043695227,
+          "zero_copy_frames": null
+        },
+        "SHM C++": {
+          "subscriber_count": 1,
+          "expected_frames": 1200,
+          "received_frames": 1200,
+          "valid_frames": 1200,
+          "mean_latency_ms": 0.4024892466666667,
+          "median_latency_ms": 0.3926855,
+          "min_latency_ms": 0.118577,
+          "max_latency_ms": 0.901739,
+          "receive_rate_fps": 240.20728307967917,
+          "receive_throughput_mib_s": 60.05182076991979,
+          "wall_throughput_mib_s": 53.50829745641724,
+          "cpu_seconds": 1.1687901430000005,
+          "wall_seconds": 5.606607092000104,
+          "cpu_percent": 20.84665687859082,
+          "zero_copy_frames": null
+        },
+        "IPC": {
+          "subscriber_count": 1,
+          "expected_frames": 1200,
+          "received_frames": 1200,
+          "valid_frames": 1200,
+          "mean_latency_ms": 0.042976535833333336,
+          "median_latency_ms": 0.0366035,
+          "min_latency_ms": 0.003336,
+          "max_latency_ms": 0.188391,
+          "receive_rate_fps": 240.20549815769297,
+          "receive_throughput_mib_s": 60.05137453942324,
+          "wall_throughput_mib_s": 58.69241929338632,
+          "cpu_seconds": 0.43368286799999883,
+          "wall_seconds": 5.111392639999849,
+          "cpu_percent": 8.484632243004748,
+          "zero_copy_frames": 1200
+        }
+      }
+    },
+    {
+      "case": "4MiB_30Hz_1sub",
+      "repetition": 1,
+      "frames": 150,
+      "payload_bytes": 4194304,
+      "rate_hz": 30.0,
+      "subscribers": 1,
+      "warmup_frames": 3,
+      "warmup_pause_seconds": 1.0,
+      "phases": {
+        "Normal Py": {
+          "subscriber_count": 1,
+          "expected_frames": 150,
+          "received_frames": 37,
+          "valid_frames": 37,
+          "mean_latency_ms": 8.733540135135135,
+          "median_latency_ms": 8.412786,
+          "min_latency_ms": 6.248079,
+          "max_latency_ms": 12.415859,
+          "receive_rate_fps": 12.461540700523619,
+          "receive_throughput_mib_s": 49.846162802094476,
+          "wall_throughput_mib_s": 17.353459857315293,
+          "cpu_seconds": 1.6334126010000005,
+          "wall_seconds": 8.528558640000028,
+          "cpu_percent": 19.152270271544914,
+          "zero_copy_frames": null
+        },
+        "SHM Py (Relay)": {
+          "subscriber_count": 1,
+          "expected_frames": 150,
+          "received_frames": 150,
+          "valid_frames": 150,
+          "mean_latency_ms": 3.4228544133333334,
+          "median_latency_ms": 3.19505,
+          "min_latency_ms": 1.559882,
+          "max_latency_ms": 6.798849,
+          "receive_rate_fps": 30.204298656334934,
+          "receive_throughput_mib_s": 120.81719462533974,
+          "wall_throughput_mib_s": 108.30716751003295,
+          "cpu_seconds": 1.5203911579999996,
+          "wall_seconds": 5.539799570000014,
+          "cpu_percent": 27.444876638379824,
+          "zero_copy_frames": null
+        },
+        "SHM Py": {
+          "subscriber_count": 1,
+          "expected_frames": 150,
+          "received_frames": 150,
+          "valid_frames": 150,
+          "mean_latency_ms": 3.3044746133333334,
+          "median_latency_ms": 3.171018,
+          "min_latency_ms": 1.594952,
+          "max_latency_ms": 7.276669,
+          "receive_rate_fps": 30.25620307093019,
+          "receive_throughput_mib_s": 121.02481228372076,
+          "wall_throughput_mib_s": 108.5888193262844,
+          "cpu_seconds": 1.5140138520000002,
+          "wall_seconds": 5.525430737000079,
+          "cpu_percent": 27.40082943871998,
+          "zero_copy_frames": null
+        },
+        "Normal C++": {
+          "subscriber_count": 1,
+          "expected_frames": 150,
+          "received_frames": 34,
+          "valid_frames": 34,
+          "mean_latency_ms": 4.0833591470588235,
+          "median_latency_ms": 3.8793305,
+          "min_latency_ms": 2.296526,
+          "max_latency_ms": 6.829422,
+          "receive_rate_fps": 7.439549891949768,
+          "receive_throughput_mib_s": 29.75819956779907,
+          "wall_throughput_mib_s": 20.83892635049241,
+          "cpu_seconds": 1.2370797739999997,
+          "wall_seconds": 6.526247931999933,
+          "cpu_percent": 18.955451691227786,
+          "zero_copy_frames": null
+        },
+        "SHM C++ (Relay)": {
+          "subscriber_count": 1,
+          "expected_frames": 150,
+          "received_frames": 150,
+          "valid_frames": 150,
+          "mean_latency_ms": 2.2845499933333335,
+          "median_latency_ms": 2.115976,
+          "min_latency_ms": 0.976227,
+          "max_latency_ms": 6.001766,
+          "receive_rate_fps": 30.257886380103674,
+          "receive_throughput_mib_s": 121.0315455204147,
+          "wall_throughput_mib_s": 108.18906384029505,
+          "cpu_seconds": 1.1213795530000008,
+          "wall_seconds": 5.545847044999846,
+          "cpu_percent": 20.220167341453102,
+          "zero_copy_frames": null
+        },
+        "SHM C++": {
+          "subscriber_count": 1,
+          "expected_frames": 150,
+          "received_frames": 150,
+          "valid_frames": 150,
+          "mean_latency_ms": 2.0030976066666666,
+          "median_latency_ms": 1.88685,
+          "min_latency_ms": 0.895975,
+          "max_latency_ms": 4.3171,
+          "receive_rate_fps": 30.21407229787536,
+          "receive_throughput_mib_s": 120.85628919150145,
+          "wall_throughput_mib_s": 108.51016434855705,
+          "cpu_seconds": 1.1012581559999992,
+          "wall_seconds": 5.529435916000239,
+          "cpu_percent": 19.916283916291466,
+          "zero_copy_frames": null
+        },
+        "IPC": {
+          "subscriber_count": 1,
+          "expected_frames": 150,
+          "received_frames": 150,
+          "valid_frames": 150,
+          "mean_latency_ms": 0.10639509333333333,
+          "median_latency_ms": 0.10361200000000001,
+          "min_latency_ms": 0.037693,
+          "max_latency_ms": 0.258883,
+          "receive_rate_fps": 30.201990744971198,
+          "receive_throughput_mib_s": 120.80796297988479,
+          "wall_throughput_mib_s": 117.3315648514948,
+          "cpu_seconds": 0.554046271000001,
+          "wall_seconds": 5.113713439000094,
+          "cpu_percent": 10.83451932942758,
+          "zero_copy_frames": 150
+        }
+      }
+    },
+    {
+      "case": "4MiB_30Hz_1sub",
+      "repetition": 2,
+      "frames": 150,
+      "payload_bytes": 4194304,
+      "rate_hz": 30.0,
+      "subscribers": 1,
+      "warmup_frames": 3,
+      "warmup_pause_seconds": 1.0,
+      "phases": {
+        "Normal Py": {
+          "subscriber_count": 1,
+          "expected_frames": 150,
+          "received_frames": 28,
+          "valid_frames": 28,
+          "mean_latency_ms": 8.566377535714286,
+          "median_latency_ms": 8.502849,
+          "min_latency_ms": 6.22712,
+          "max_latency_ms": 10.275303,
+          "receive_rate_fps": 5.71860498830372,
+          "receive_throughput_mib_s": 22.87441995321488,
+          "wall_throughput_mib_s": 17.147131036398044,
+          "cpu_seconds": 1.5771160319999997,
+          "wall_seconds": 6.531704910999906,
+          "cpu_percent": 24.145549339560823,
+          "zero_copy_frames": null
+        },
+        "SHM Py (Relay)": {
+          "subscriber_count": 1,
+          "expected_frames": 150,
+          "received_frames": 150,
+          "valid_frames": 150,
+          "mean_latency_ms": 3.4721388466666667,
+          "median_latency_ms": 3.205231,
+          "min_latency_ms": 1.593769,
+          "max_latency_ms": 8.211565,
+          "receive_rate_fps": 30.26176940751142,
+          "receive_throughput_mib_s": 121.04707763004568,
+          "wall_throughput_mib_s": 108.18752510048353,
+          "cpu_seconds": 1.5750577069999998,
+          "wall_seconds": 5.545925923000141,
+          "cpu_percent": 28.400265868462082,
+          "zero_copy_frames": null
+        },
+        "SHM Py": {
+          "subscriber_count": 1,
+          "expected_frames": 150,
+          "received_frames": 150,
+          "valid_frames": 150,
+          "mean_latency_ms": 2.9489467866666668,
+          "median_latency_ms": 2.8086025,
+          "min_latency_ms": 1.38366,
+          "max_latency_ms": 6.52134,
+          "receive_rate_fps": 30.24415123380639,
+          "receive_throughput_mib_s": 120.97660493522557,
+          "wall_throughput_mib_s": 108.5151323758916,
+          "cpu_seconds": 1.4149798019999995,
+          "wall_seconds": 5.529182767999828,
+          "cpu_percent": 25.591120087207138,
+          "zero_copy_frames": null
+        },
+        "Normal C++": {
+          "subscriber_count": 1,
+          "expected_frames": 150,
+          "received_frames": 37,
+          "valid_frames": 37,
+          "mean_latency_ms": 3.7342846216216214,
+          "median_latency_ms": 3.827501,
+          "min_latency_ms": 1.749955,
+          "max_latency_ms": 6.365242,
+          "receive_rate_fps": 7.704401172298926,
+          "receive_throughput_mib_s": 30.817604689195704,
+          "wall_throughput_mib_s": 22.67824042126355,
+          "cpu_seconds": 1.2252504359999998,
+          "wall_seconds": 6.526079504000336,
+          "cpu_percent": 18.774678353963502,
+          "zero_copy_frames": null
+        },
+        "SHM C++ (Relay)": {
+          "subscriber_count": 1,
+          "expected_frames": 150,
+          "received_frames": 150,
+          "valid_frames": 150,
+          "mean_latency_ms": 2.114725206666667,
+          "median_latency_ms": 1.957928,
+          "min_latency_ms": 1.015268,
+          "max_latency_ms": 5.501896,
+          "receive_rate_fps": 30.226875875365664,
+          "receive_throughput_mib_s": 120.90750350146266,
+          "wall_throughput_mib_s": 108.44855806759715,
+          "cpu_seconds": 1.074125758,
+          "wall_seconds": 5.532577017999756,
+          "cpu_percent": 19.41456493972747,
+          "zero_copy_frames": null
+        },
+        "SHM C++": {
+          "subscriber_count": 1,
+          "expected_frames": 150,
+          "received_frames": 150,
+          "valid_frames": 150,
+          "mean_latency_ms": 2.107705606666667,
+          "median_latency_ms": 2.052951,
+          "min_latency_ms": 0.88965,
+          "max_latency_ms": 4.848977,
+          "receive_rate_fps": 30.224330907966895,
+          "receive_throughput_mib_s": 120.89732363186758,
+          "wall_throughput_mib_s": 108.56125548331943,
+          "cpu_seconds": 1.0654586549999983,
+          "wall_seconds": 5.5268336509998335,
+          "cpu_percent": 19.27792154206145,
+          "zero_copy_frames": null
+        },
+        "IPC": {
+          "subscriber_count": 1,
+          "expected_frames": 150,
+          "received_frames": 150,
+          "valid_frames": 150,
+          "mean_latency_ms": 0.11245515333333334,
+          "median_latency_ms": 0.1149,
+          "min_latency_ms": 0.037433,
+          "max_latency_ms": 0.264311,
+          "receive_rate_fps": 30.20335981361245,
+          "receive_throughput_mib_s": 120.8134392544498,
+          "wall_throughput_mib_s": 117.31098312178497,
+          "cpu_seconds": 0.6573562160000016,
+          "wall_seconds": 5.1146106189999045,
+          "cpu_percent": 12.852517326696104,
+          "zero_copy_frames": 150
+        }
       }
     },
     {
@@ -1205,69 +2243,130 @@
       "repetition": 3,
       "frames": 150,
       "payload_bytes": 4194304,
-      "rate_hz": 30,
+      "rate_hz": 30.0,
       "subscribers": 1,
-      "metrics": {
-        "Subscribers": [
-          "1",
-          "1"
-        ],
-        "Expected delivered frames": [
-          "150",
-          "150"
-        ],
-        "Received frames": [
-          "6",
-          "150"
-        ],
-        "Valid frames": [
-          "6 / 6",
-          "150 / 150"
-        ],
-        "Mean latency": [
-          "4.878 ms",
-          "2.790 ms"
-        ],
-        "Median latency": [
-          "4.848 ms",
-          "2.671 ms"
-        ],
-        "Min latency": [
-          "4.636 ms",
-          "1.495 ms"
-        ],
-        "Max latency": [
-          "5.425 ms",
-          "7.605 ms"
-        ],
-        "Receive rate": [
-          "1.3 fps",
-          "30.2 fps"
-        ],
-        "Receive throughput": [
-          "5.3 MiB/s",
-          "120.9 MiB/s"
-        ],
-        "Wall throughput": [
-          "3.7 MiB/s",
-          "108.3 MiB/s"
-        ],
-        "CPU time / wall time": [
-          "0.865 s / 6.516 s",
-          "1.316 s / 5.541 s"
-        ],
-        "CPU percent": [
-          "13.3%",
-          "23.7%"
-        ],
-        "Max RSS, benchmark process": [
-          "74532 KiB",
-          "74868 KiB"
-        ],
-        "Max RSS, child processes": [
-          "99416 KiB",
-          "121956 KiB"
-        ]
+      "warmup_frames": 3,
+      "warmup_pause_seconds": 1.0,
+      "phases": {
+        "Normal Py": {
+          "subscriber_count": 1,
+          "expected_frames": 150,
+          "received_frames": 43,
+          "valid_frames": 43,
+          "mean_latency_ms": 8.513718232558139,
+          "median_latency_ms": 8.29914,
+          "min_latency_ms": 6.167508,
+          "max_latency_ms": 13.261664,
+          "receive_rate_fps": 8.897575039152416,
+          "receive_throughput_mib_s": 35.590300156609665,
+          "wall_throughput_mib_s": 26.35412537555282,
+          "cpu_seconds": 1.613396007,
+          "wall_seconds": 6.526492438999867,
+          "cpu_percent": 24.72072130749668,
+          "zero_copy_frames": null
+        },
+        "SHM Py (Relay)": {
+          "subscriber_count": 1,
+          "expected_frames": 150,
+          "received_frames": 150,
+          "valid_frames": 150,
+          "mean_latency_ms": 3.4650333266666666,
+          "median_latency_ms": 3.3274049999999997,
+          "min_latency_ms": 1.521618,
+          "max_latency_ms": 6.348196,
+          "receive_rate_fps": 30.211859559404793,
+          "receive_throughput_mib_s": 120.84743823761917,
+          "wall_throughput_mib_s": 108.2830450644632,
+          "cpu_seconds": 1.4816256219999997,
+          "wall_seconds": 5.541033683000023,
+          "cpu_percent": 26.73915566594821,
+          "zero_copy_frames": null
+        },
+        "SHM Py": {
+          "subscriber_count": 1,
+          "expected_frames": 150,
+          "received_frames": 150,
+          "valid_frames": 150,
+          "mean_latency_ms": 3.1433398533333334,
+          "median_latency_ms": 2.937869,
+          "min_latency_ms": 1.420814,
+          "max_latency_ms": 5.638563,
+          "receive_rate_fps": 30.22962853280658,
+          "receive_throughput_mib_s": 120.91851413122632,
+          "wall_throughput_mib_s": 108.57583895199257,
+          "cpu_seconds": 1.4094728540000003,
+          "wall_seconds": 5.526091309000094,
+          "cpu_percent": 25.505782933851563,
+          "zero_copy_frames": null
+        },
+        "Normal C++": {
+          "subscriber_count": 1,
+          "expected_frames": 150,
+          "received_frames": 33,
+          "valid_frames": 33,
+          "mean_latency_ms": 3.716061212121212,
+          "median_latency_ms": 3.802645,
+          "min_latency_ms": 2.034701,
+          "max_latency_ms": 5.239097,
+          "receive_rate_fps": 6.782896626557568,
+          "receive_throughput_mib_s": 27.13158650623027,
+          "wall_throughput_mib_s": 20.22531536366704,
+          "cpu_seconds": 1.2080108120000002,
+          "wall_seconds": 6.526474253999822,
+          "cpu_percent": 18.50939366319659,
+          "zero_copy_frames": null
+        },
+        "SHM C++ (Relay)": {
+          "subscriber_count": 1,
+          "expected_frames": 150,
+          "received_frames": 150,
+          "valid_frames": 150,
+          "mean_latency_ms": 2.3806175266666667,
+          "median_latency_ms": 2.2167250000000003,
+          "min_latency_ms": 0.94063,
+          "max_latency_ms": 6.335925,
+          "receive_rate_fps": 30.228521108356222,
+          "receive_throughput_mib_s": 120.91408443342489,
+          "wall_throughput_mib_s": 108.39001937749462,
+          "cpu_seconds": 1.1256334720000007,
+          "wall_seconds": 5.535565022000355,
+          "cpu_percent": 20.33457230700611,
+          "zero_copy_frames": null
+        },
+        "SHM C++": {
+          "subscriber_count": 1,
+          "expected_frames": 150,
+          "received_frames": 150,
+          "valid_frames": 150,
+          "mean_latency_ms": 1.9062438066666667,
+          "median_latency_ms": 1.814416,
+          "min_latency_ms": 0.856382,
+          "max_latency_ms": 4.394653,
+          "receive_rate_fps": 30.190944245113034,
+          "receive_throughput_mib_s": 120.76377698045214,
+          "wall_throughput_mib_s": 108.55279950191073,
+          "cpu_seconds": 1.0614239259999994,
+          "wall_seconds": 5.527264177000234,
+          "cpu_percent": 19.203423104268143,
+          "zero_copy_frames": null
+        },
+        "IPC": {
+          "subscriber_count": 1,
+          "expected_frames": 150,
+          "received_frames": 150,
+          "valid_frames": 150,
+          "mean_latency_ms": 0.10365724,
+          "median_latency_ms": 0.11040749999999999,
+          "min_latency_ms": 0.035393,
+          "max_latency_ms": 0.193643,
+          "receive_rate_fps": 30.19992502574768,
+          "receive_throughput_mib_s": 120.79970010299073,
+          "wall_throughput_mib_s": 117.32563707398317,
+          "cpu_seconds": 0.5634026049999987,
+          "wall_seconds": 5.113971804999892,
+          "cpu_percent": 11.01692826012776,
+          "zero_copy_frames": 150
+        }
       }
     }
   ]

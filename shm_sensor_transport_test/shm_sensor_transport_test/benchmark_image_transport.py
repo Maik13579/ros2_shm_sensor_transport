@@ -15,22 +15,25 @@
 from __future__ import annotations
 
 import argparse
+from concurrent.futures import ThreadPoolExecutor
 import ctypes
+from dataclasses import asdict, dataclass
 import errno
 import json
 import os
+from pathlib import Path
 import resource
 import statistics
 import subprocess
 import sys
+import tempfile
 import threading
 import time
-from dataclasses import dataclass
-from pathlib import Path
 
+from ament_index_python.packages import get_package_prefix
 import launch
-from launch.actions import RegisterEventHandler
-from launch.event_handlers import OnProcessIO
+from launch.actions import ExecuteProcess, RegisterEventHandler
+from launch.event_handlers import OnProcessExit, OnProcessIO
 from launch_ros.actions import ComposableNodeContainer
 from launch_ros.descriptions import ComposableNode
 import rclpy
@@ -45,17 +48,25 @@ from shm_sensor_transport_py.loaders import RosImageLoader
 
 
 IMAGE_TOPIC = '/benchmark/image_raw'
+# (table heading, publishing path, subscriber language)
+PHASES = (
+    ('Normal Py', 'normal', 'py'),
+    ('SHM Py (Relay)', 'relay', 'py'),
+    ('SHM Py', 'shm', 'py'),
+    ('Normal C++', 'normal', 'cpp'),
+    ('SHM C++ (Relay)', 'relay', 'cpp'),
+    ('SHM C++', 'shm', 'cpp'),
+    ('IPC', 'ipc', 'cpp'),
+)
 
 
 @dataclass
 class ResourceSample:
-    """CPU and memory counters captured before or after one benchmark phase."""
+    """CPU counters captured before or after one benchmark phase."""
 
     monotonic: float
     user_seconds: float
     system_seconds: float
-    self_max_rss_kib: int
-    children_max_rss_kib: int
     live_child_cpu_seconds: float = 0.0
 
 
@@ -66,8 +77,6 @@ class PhaseMetrics:
     wall_seconds: float
     cpu_seconds: float
     cpu_percent: float
-    self_max_rss_kib: int
-    children_max_rss_kib: int
 
 
 @dataclass
@@ -80,6 +89,7 @@ class SubscriberResult:
     valid_frames: int
     first_receive_time: float | None
     last_receive_time: float | None
+    zero_copy_frames: int | None = None
 
 
 @dataclass
@@ -100,8 +110,7 @@ class PhaseSummary:
     cpu_seconds: float
     wall_seconds: float
     cpu_percent: float
-    self_max_rss_kib: int
-    children_max_rss_kib: int
+    zero_copy_frames: int | None
 
 
 class BenchmarkSubscriber(Node):
@@ -163,6 +172,9 @@ class BenchmarkSubscriber(Node):
         except ValueError:
             return
 
+        if not 0 <= sequence < self._frame_count:
+            return
+
         now_ns = self.get_clock().now().nanoseconds
         sent_ns = Time.from_msg(header.stamp).nanoseconds
         now_monotonic = time.monotonic()
@@ -197,6 +209,7 @@ def make_container(mode: str, frame_count: int, payload_size: int, rate_hz: floa
             name=f'{mode}_benchmark_image_publisher',
             parameters=[{
                 'topic': IMAGE_TOPIC,
+                'transport': 'shm' if mode == 'shm' else 'normal',
                 'frames': frame_count,
                 'payload_size': payload_size,
                 'rate_hz': rate_hz,
@@ -207,7 +220,7 @@ def make_container(mode: str, frame_count: int, payload_size: int, rate_hz: floa
             extra_arguments=[{'use_intra_process_comms': True}],
         )
     ]
-    if mode == 'shm':
+    if mode == 'relay':
         nodes.append(
             ComposableNode(
                 package='shm_sensor_transport',
@@ -275,8 +288,6 @@ def sample_resources() -> ResourceSample:
         monotonic=time.monotonic(),
         user_seconds=self_usage.ru_utime + child_usage.ru_utime,
         system_seconds=self_usage.ru_stime + child_usage.ru_stime,
-        self_max_rss_kib=self_usage.ru_maxrss,
-        children_max_rss_kib=child_usage.ru_maxrss,
         live_child_cpu_seconds=live_child_cpu_seconds(),
     )
 
@@ -292,8 +303,6 @@ def diff_resources(before: ResourceSample, after: ResourceSample) -> PhaseMetric
         wall_seconds=wall_seconds,
         cpu_seconds=cpu_seconds,
         cpu_percent=(cpu_seconds / wall_seconds) * 100.0,
-        self_max_rss_kib=after.self_max_rss_kib,
-        children_max_rss_kib=after.children_max_rss_kib,
     )
 
 
@@ -304,8 +313,13 @@ def make_subscriber_command(
     payload_size: int,
     rate_hz: float,
     timeout: float,
+    language: str,
 ) -> list[str]:
-    """Build a command line for one isolated Python subscriber process."""
+    """Build a command line for one isolated subscriber process."""
+    if language == 'cpp':
+        return native_worker_command(mode=mode, subscriber_index=subscriber_index,
+                                     frames=frame_count, payload_size=payload_size,
+                                     rate_hz=rate_hz, timeout=timeout)
     return [
         sys.executable,
         __file__,
@@ -319,6 +333,16 @@ def make_subscriber_command(
     ]
 
 
+def native_worker_command(**parameters) -> list[str]:
+    executable = (Path(get_package_prefix('shm_sensor_transport_test')) / 'lib' /
+                  'shm_sensor_transport_test' / 'benchmark_image_subscriber')
+    command = [str(executable), '--ros-args']
+    for name, value in parameters.items():
+        text = str(value).lower() if isinstance(value, bool) else str(value)
+        command.extend(['-p', f'{name}:={text}'])
+    return command
+
+
 def start_subscriber_workers(
     mode: str,
     subscriber_count: int,
@@ -326,6 +350,7 @@ def start_subscriber_workers(
     payload_size: int,
     rate_hz: float,
     timeout: float,
+    language: str,
 ) -> list[subprocess.Popen]:
     env = os.environ.copy()
     env.setdefault('PYTHONUNBUFFERED', '1')
@@ -338,6 +363,7 @@ def start_subscriber_workers(
                 payload_size,
                 rate_hz,
                 timeout,
+                language,
             ),
             stdout=subprocess.PIPE,
             stderr=subprocess.PIPE,
@@ -362,10 +388,9 @@ def terminate_subscriber_workers(processes: list[subprocess.Popen]) -> None:
                 process.kill()
 
 
-def parse_subscriber_results(processes: list[subprocess.Popen]) -> list[SubscriberResult]:
+def parse_subscriber_results(processes, outputs) -> list[SubscriberResult]:
     results = []
-    for index, process in enumerate(processes):
-        stdout, stderr = process.communicate(timeout=2.0)
+    for index, (process, (stdout, stderr)) in enumerate(zip(processes, outputs)):
         if process.returncode != 0:
             raise RuntimeError(
                 f'subscriber worker {index} failed with code {process.returncode}:\n{stderr}'
@@ -375,16 +400,7 @@ def parse_subscriber_results(processes: list[subprocess.Popen]) -> list[Subscrib
             raise RuntimeError(
                 f'subscriber worker {index} did not return JSON:\n{stdout}\n{stderr}')
         data = json.loads(json_lines[-1])
-        results.append(
-            SubscriberResult(
-                latencies_ms=data['latencies_ms'],
-                receive_times=data['receive_times'],
-                valid_samples=data['valid_samples'],
-                valid_frames=data['valid_frames'],
-                first_receive_time=data['first_receive_time'],
-                last_receive_time=data['last_receive_time'],
-            )
-        )
+        results.append(SubscriberResult(**data))
     return results
 
 
@@ -396,6 +412,7 @@ def run_launch_phase(
     payload_size: int,
     rate_hz: float,
     timeout: float,
+    language: str,
 ) -> tuple[PhaseMetrics, list[SubscriberResult]]:
     launch_service = launch.LaunchService()
     starts = []
@@ -408,7 +425,8 @@ def run_launch_phase(
 
     marker_handler = RegisterEventHandler(OnProcessIO(
         target_action=container, on_stdout=measurement_started))
-    launch_service.include_launch_description(launch.LaunchDescription([marker_handler, container]))
+    launch_service.include_launch_description(
+        launch.LaunchDescription([marker_handler, container]))
     subscriber_processes = start_subscriber_workers(
         mode,
         subscriber_count,
@@ -416,13 +434,17 @@ def run_launch_phase(
         payload_size,
         rate_hz,
         timeout,
+        language,
     )
+    # Drain pipes while workers run: large result arrays can exceed pipe capacity.
+    readers = ThreadPoolExecutor(max_workers=subscriber_count)
+    outputs = [readers.submit(process.communicate) for process in subscriber_processes]
     done = threading.Event()
 
     def spin_until_done() -> None:
         deadline = time.monotonic() + timeout
-        while time.monotonic() < deadline and any(
-            process.poll() is None for process in subscriber_processes
+        while not done.is_set() and time.monotonic() < deadline and any(
+            not output.done() for output in outputs
         ):
             time.sleep(0.02)
         done.set()
@@ -436,11 +458,49 @@ def run_launch_phase(
         done.set()
         spin_thread.join(timeout=5.0)
         terminate_subscriber_workers(subscriber_processes)
-    subscriber_results = parse_subscriber_results(subscriber_processes)
+        readers.shutdown(wait=True)
+    subscriber_results = parse_subscriber_results(
+        subscriber_processes, [output.result() for output in outputs])
     if not starts:
         raise RuntimeError('Publisher did not announce the measurement start')
     metrics = diff_resources(starts[0], sample_resources())
     return metrics, subscriber_results
+
+
+def run_ipc_phase(args) -> tuple[PhaseMetrics, list[SubscriberResult]]:
+    """Run a C++ source and all C++ subscribers in one process and ROS context."""
+    with tempfile.TemporaryDirectory(dir=os.environ['ROS_LOG_DIR'], prefix='ipc_') as directory:
+        result_file = Path(directory) / 'results.json'
+        process = ExecuteProcess(cmd=native_worker_command(
+            ipc=True, subscribers=args.subscribers, frames=args.frames,
+            payload_size=args.payload_size,
+            rate_hz=args.rate_hz, timeout=args.timeout, start_delay_sec=1.5,
+            warmup_frames=args.warmup_frames, warmup_pause_sec=args.warmup_pause,
+            result_file=str(result_file)), output='screen')
+        starts, exit_codes = [], []
+        marker_tail = ['']
+
+        def on_output(event):
+            chunk = event.text.decode(errors='replace')
+            marker_tail[0] = (marker_tail[0] + chunk)[-1024:]
+            if not starts and 'SHM_BENCHMARK_MEASUREMENT_START ' in marker_tail[0]:
+                starts.append(sample_resources())
+
+        service = launch.LaunchService()
+        service.include_launch_description(launch.LaunchDescription([
+            RegisterEventHandler(OnProcessIO(target_action=process, on_stdout=on_output)),
+            RegisterEventHandler(OnProcessExit(
+                target_action=process,
+                on_exit=lambda event, _: exit_codes.append(event.returncode))),
+            process,
+        ]))
+        service.run()
+        if exit_codes != [0] or not starts:
+            raise RuntimeError(f'IPC worker failed: exit codes {exit_codes}')
+        results = [SubscriberResult(**result) for result in
+                   json.loads(result_file.read_text())['subscribers']]
+        metrics = diff_resources(starts[0], sample_resources())
+        return metrics, results
 
 
 def summarize_phase(
@@ -472,17 +532,20 @@ def summarize_phase(
         cpu_seconds=metrics.cpu_seconds,
         wall_seconds=metrics.wall_seconds,
         cpu_percent=metrics.cpu_percent,
-        self_max_rss_kib=metrics.self_max_rss_kib,
-        children_max_rss_kib=metrics.children_max_rss_kib,
+        zero_copy_frames=(sum(result.zero_copy_frames for result in subscriber_results)
+                          if all(result.zero_copy_frames is not None
+                                 for result in subscriber_results) else None),
     )
 
 
-def print_summary_table(normal: PhaseSummary, shm: PhaseSummary) -> None:
+def print_summary_table(summaries: dict[str, PhaseSummary]) -> None:
     rows = [
         ('Subscribers', lambda s: str(s.subscriber_count)),
-        ('Expected delivered frames', lambda s: str(s.expected_frames)),
+        ('Expected frames', lambda s: str(s.expected_frames)),
         ('Received frames', lambda s: str(s.received_frames)),
         ('Valid frames', lambda s: f'{s.valid_frames} / {s.received_frames}'),
+        ('IPC pointer matches', lambda s:
+         f'{s.zero_copy_frames} / {s.received_frames}' if s.zero_copy_frames is not None else '—'),
         ('Mean latency', lambda s: f'{s.mean_latency_ms:.3f} ms'),
         ('Median latency', lambda s: f'{s.median_latency_ms:.3f} ms'),
         ('Min latency', lambda s: f'{s.min_latency_ms:.3f} ms'),
@@ -490,15 +553,14 @@ def print_summary_table(normal: PhaseSummary, shm: PhaseSummary) -> None:
         ('Receive rate', lambda s: f'{s.receive_rate_fps:.1f} fps'),
         ('Receive throughput', lambda s: f'{s.receive_throughput_mib_s:.1f} MiB/s'),
         ('Wall throughput', lambda s: f'{s.wall_throughput_mib_s:.1f} MiB/s'),
-        ('CPU time / wall time', lambda s: f'{s.cpu_seconds:.3f} s / {s.wall_seconds:.3f} s'),
+        ('CPU time', lambda s: f'{s.cpu_seconds:.3f} s'),
+        ('Wall time', lambda s: f'{s.wall_seconds:.3f} s'),
         ('CPU percent', lambda s: f'{s.cpu_percent:.1f}%'),
-        ('Max RSS, benchmark process', lambda s: f'{s.self_max_rss_kib} KiB'),
-        ('Max RSS, child processes', lambda s: f'{s.children_max_rss_kib} KiB'),
     ]
-    print('\n| Metric | Normal | SHM |')
-    print('| --- | ---: | ---: |')
+    print('\n| Metric | ' + ' | '.join(summaries) + ' |')
+    print('| --- | ' + ' | '.join('---:' for _ in summaries) + ' |')
     for label, render in rows:
-        print(f'| {label} | {render(normal)} | {render(shm)} |')
+        print(f'| {label} | ' + ' | '.join(render(s) for s in summaries.values()) + ' |')
     print()
 
 
@@ -542,6 +604,7 @@ def main() -> None:
     parser.add_argument('--subscribers', type=int, default=1)
     parser.add_argument('--warmup-frames', type=int, default=3)
     parser.add_argument('--warmup-pause', type=float, default=1.0)
+    parser.add_argument('--json-output', type=Path)
     parser.add_argument('--subscriber-worker', action='store_true')
     parser.add_argument('--mode', choices=['normal', 'shm'], default='normal')
     parser.add_argument('--subscriber-index', type=int, default=0)
@@ -549,46 +612,35 @@ def main() -> None:
     if args.subscriber_worker:
         run_subscriber_worker(args)
         return
+    if min(args.frames, args.payload_size, args.rate_hz, args.timeout) <= 0:
+        parser.error('frames, payload size, rate, and timeout must be positive')
     if args.subscribers < 1:
         parser.error('--subscribers must be at least 1')
     if args.warmup_frames < 0 or args.warmup_pause < 0:
         parser.error('warm-up count and pause must be nonnegative')
 
     os.environ.setdefault('ROS_LOG_DIR', str(Path.cwd() / 'log/shm_benchmark'))
-    normal_metrics, normal_results = run_launch_phase(
-        make_container('normal', args.frames, args.payload_size, args.rate_hz,
-                       args.warmup_frames, args.warmup_pause),
-        'normal',
-        args.subscribers,
-        args.frames,
-        args.payload_size,
-        args.rate_hz,
-        args.timeout,
-    )
-    normal_summary = summarize_phase(
-        normal_results,
-        args.frames,
-        args.payload_size,
-        normal_metrics,
-    )
-
-    shm_metrics, shm_results = run_launch_phase(
-        make_container('shm', args.frames, args.payload_size, args.rate_hz,
-                       args.warmup_frames, args.warmup_pause),
-        'shm',
-        args.subscribers,
-        args.frames,
-        args.payload_size,
-        args.rate_hz,
-        args.timeout,
-    )
-    shm_summary = summarize_phase(
-        shm_results,
-        args.frames,
-        args.payload_size,
-        shm_metrics,
-    )
-    print_summary_table(normal_summary, shm_summary)
+    Path(os.environ['ROS_LOG_DIR']).mkdir(parents=True, exist_ok=True)
+    summaries = {}
+    for label, transport, language in PHASES:
+        if transport == 'ipc':
+            metrics, results = run_ipc_phase(args)
+        else:
+            metrics, results = run_launch_phase(
+                make_container(transport, args.frames, args.payload_size, args.rate_hz,
+                               args.warmup_frames, args.warmup_pause),
+                'normal' if transport == 'normal' else 'shm',
+                args.subscribers, args.frames, args.payload_size, args.rate_hz, args.timeout,
+                language)
+        summaries[label] = summarize_phase(results, args.frames, args.payload_size, metrics)
+    print_summary_table(summaries)
+    if args.json_output:
+        args.json_output.write_text(json.dumps({
+            'frames': args.frames, 'payload_bytes': args.payload_size, 'rate_hz': args.rate_hz,
+            'subscribers': args.subscribers, 'warmup_frames': args.warmup_frames,
+            'warmup_pause_seconds': args.warmup_pause,
+            'phases': {label: asdict(summary) for label, summary in summaries.items()},
+        }, indent=2) + '\n')
 
 
 if __name__ == '__main__':

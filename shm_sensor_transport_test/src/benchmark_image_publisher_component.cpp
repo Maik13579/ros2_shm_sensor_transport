@@ -19,6 +19,8 @@
 #include <cstdint>
 #include <iostream>
 #include <string>
+#include <stdexcept>
+#include <utility>
 
 namespace shm_sensor_transport_test
 {
@@ -40,11 +42,29 @@ BenchmarkImagePublisherComponent::BenchmarkImagePublisherComponent(
   payload_size_ = std::max(1, payload_size_);
   start_time_ = now() + rclcpp::Duration::from_seconds(start_delay_sec);
 
-  publisher_ = create_publisher<sensor_msgs::msg::Image>(topic_, rclcpp::SensorDataQoS());
+  const auto transport = declare_parameter<std::string>("transport", "normal");
+  if (transport == "shm") {
+    shm_sensor_transport::ShmPublisherOptions shm_options;
+    shm_options.name_prefix = "ros2_shm_benchmark_image";
+    shm_options.slot_count = 8;
+    shm_options.slot_size_bytes = static_cast<std::uint64_t>(payload_size_);
+    shm_publisher_ = std::make_unique<shm_sensor_transport::ShmImagePublisher>(
+      this, topic_, shm_options);
+  } else if (transport == "normal") {
+    publisher_ = create_publisher<sensor_msgs::msg::Image>(topic_, rclcpp::SensorDataQoS());
+  } else {
+    throw std::invalid_argument("unknown benchmark publisher transport: " + transport);
+  }
   timer_ = create_wall_timer(
     std::chrono::duration_cast<std::chrono::nanoseconds>(
       std::chrono::duration<double>(1.0 / rate_hz)),
     [this]() {publish_frame();});
+}
+
+void BenchmarkImagePublisherComponent::set_publish_observer(
+  std::function<void(const sensor_msgs::msg::Image &)> observer)
+{
+  publish_observer_ = std::move(observer);
 }
 
 void BenchmarkImagePublisherComponent::publish_frame()
@@ -76,7 +96,14 @@ void BenchmarkImagePublisherComponent::publish_frame()
   msg->encoding = "mono8";
   msg->is_bigendian = 0U;
   msg->step = static_cast<std::uint32_t>(payload_size_);
-  publisher_->publish(std::move(msg));
+  if (publish_observer_) {publish_observer_(*msg);}
+  if (shm_publisher_) {
+    if (!shm_publisher_->publish(*msg)) {
+      throw std::runtime_error("SHM benchmark publication failed");
+    }
+  } else {
+    publisher_->publish(std::move(msg));
+  }
   if (warming_up) {
     ++warmup_published_;
     if (warmup_published_ == warmup_frames_) {
