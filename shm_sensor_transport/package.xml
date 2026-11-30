@@ -1,7 +1,7 @@
 <?xml version="1.0"?>
 <package format="3">
   <name>shm_sensor_transport</name>
-  <version>0.1.0</version>
+  <version>1.0.0</version>
   <description>C++ shared-memory relay components for ROS 2 sensor streams.</description>
   <maintainer email="maik.knof@gmx.de">Maik Knof</maintainer>
   <license>Apache-2.0</license>
@@ -12,6 +12,8 @@
   <depend>rclcpp_components</depend>
   <depend>sensor_msgs</depend>
   <depend>shm_sensor_transport_interfaces</depend>
+  <depend>shm_transport</depend>
+  <test_depend>rmw_fastrtps_cpp</test_depend>
 
   <test_depend>ament_cmake_gtest</test_depend>
   <test_depend>ament_lint_auto</test_depend>

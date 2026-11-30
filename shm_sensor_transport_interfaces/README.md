@@ -4,8 +4,9 @@
 and Python shared-memory transport implementations.
 
 The messages do not carry full sensor payloads. They identify the shared-memory
-object, ring-buffer slot, payload size, sequence information, and sensor layout
-needed by subscribers to copy and reconstruct the payload.
+snapshot through `shm_transport_interfaces/msg/ShmPayload payload`, followed by
+the sensor layout needed to reconstruct the message. This interface package
+depends on `shm_transport_interfaces`, `sensor_msgs`, and `std_msgs`.
 
 ## Messages
 
@@ -25,3 +26,22 @@ Metadata topics are hidden topics derived from the normal sensor topic:
 /camera/image_raw/compressed/_shm   ShmCompressedImage
 /points/_shm                        ShmPointCloud2
 ```
+
+
+## Descriptor access
+
+```cpp
+const auto & descriptor = metadata.payload;
+// descriptor.shm_name, slot_index, sequence, payload_offset, payload_size
+```
+
+```python
+descriptor = metadata.payload
+print(descriptor.shm_name, descriptor.payload_size)
+```
+
+Image metadata retains dimensions, encoding, step, and byte order; compressed
+image metadata retains format; point-cloud metadata retains fields, dimensions,
+strides, byte order, and density. The core publisher fills `payload` after storing
+the data bytes. `ShmTransportStatus` contains sensor relay counters and allocation
+diagnostics and does not carry a sensor snapshot.

@@ -30,7 +30,7 @@ class ImageConsumer(Node):
 
     def _on_image(self, image, meta):
         self.get_logger().info(
-            f"Received {meta.encoding} image {image.shape} from {meta.shm_name}",
+            f"Received {meta.encoding} image {image.shape} from {meta.payload.shm_name}",
             throttle_duration_sec=5.0,
         )
 

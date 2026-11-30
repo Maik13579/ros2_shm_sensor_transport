@@ -1,0 +1,1274 @@
+{
+  "date": "2026-11-30T12:56:12.721431+00:00",
+  "sensor_version": "1.0.0",
+  "core_commit": "c469077",
+  "ros_distro": "jazzy",
+  "python": "3.12.3",
+  "platform": "Linux-6.8.0-151-generic-x86_64-with-glibc2.39",
+  "cpu": "12th Gen Intel(R) Core(TM) i5-12500H",
+  "repetitions": 3,
+  "warmup_frames": 3,
+  "warmup_pause_seconds": 1.0,
+  "results": [
+    {
+      "case": "1MiB_120Hz_1sub",
+      "repetition": 1,
+      "frames": 600,
+      "payload_bytes": 1048576,
+      "rate_hz": 120,
+      "subscribers": 1,
+      "metrics": {
+        "Subscribers": [
+          "1",
+          "1"
+        ],
+        "Expected delivered frames": [
+          "600",
+          "600"
+        ],
+        "Received frames": [
+          "167",
+          "600"
+        ],
+        "Valid frames": [
+          "167 / 167",
+          "600 / 600"
+        ],
+        "Mean latency": [
+          "1.396 ms",
+          "0.763 ms"
+        ],
+        "Median latency": [
+          "1.321 ms",
+          "0.713 ms"
+        ],
+        "Min latency": [
+          "1.032 ms",
+          "0.423 ms"
+        ],
+        "Max latency": [
+          "2.116 ms",
+          "1.778 ms"
+        ],
+        "Receive rate": [
+          "33.6 fps",
+          "120.2 fps"
+        ],
+        "Receive throughput": [
+          "33.6 MiB/s",
+          "120.2 MiB/s"
+        ],
+        "Wall throughput": [
+          "25.3 MiB/s",
+          "107.2 MiB/s"
+        ],
+        "CPU time / wall time": [
+          "1.134 s / 6.588 s",
+          "1.164 s / 5.597 s"
+        ],
+        "CPU percent": [
+          "17.2%",
+          "20.8%"
+        ],
+        "Max RSS, benchmark process": [
+          "74532 KiB",
+          "74940 KiB"
+        ],
+        "Max RSS, child processes": [
+          "81548 KiB",
+          "88252 KiB"
+        ]
+      }
+    },
+    {
+      "case": "1MiB_120Hz_2sub",
+      "repetition": 1,
+      "frames": 600,
+      "payload_bytes": 1048576,
+      "rate_hz": 120,
+      "subscribers": 2,
+      "metrics": {
+        "Subscribers": [
+          "2",
+          "2"
+        ],
+        "Expected delivered frames": [
+          "1200",
+          "1200"
+        ],
+        "Received frames": [
+          "116",
+          "1200"
+        ],
+        "Valid frames": [
+          "116 / 116",
+          "1200 / 1200"
+        ],
+        "Mean latency": [
+          "1.570 ms",
+          "0.761 ms"
+        ],
+        "Median latency": [
+          "1.529 ms",
+          "0.726 ms"
+        ],
+        "Min latency": [
+          "1.145 ms",
+          "0.424 ms"
+        ],
+        "Max latency": [
+          "3.393 ms",
+          "1.888 ms"
+        ],
+        "Receive rate": [
+          "23.4 fps",
+          "240.4 fps"
+        ],
+        "Receive throughput": [
+          "23.4 MiB/s",
+          "240.4 MiB/s"
+        ],
+        "Wall throughput": [
+          "17.6 MiB/s",
+          "214.5 MiB/s"
+        ],
+        "CPU time / wall time": [
+          "1.350 s / 6.589 s",
+          "1.544 s / 5.595 s"
+        ],
+        "CPU percent": [
+          "20.5%",
+          "27.6%"
+        ],
+        "Max RSS, benchmark process": [
+          "75072 KiB",
+          "75452 KiB"
+        ],
+        "Max RSS, child processes": [
+          "81752 KiB",
+          "88568 KiB"
+        ]
+      }
+    },
+    {
+      "case": "1MiB_120Hz_3sub",
+      "repetition": 1,
+      "frames": 600,
+      "payload_bytes": 1048576,
+      "rate_hz": 120,
+      "subscribers": 3,
+      "metrics": {
+        "Subscribers": [
+          "3",
+          "3"
+        ],
+        "Expected delivered frames": [
+          "1800",
+          "1800"
+        ],
+        "Received frames": [
+          "265",
+          "1800"
+        ],
+        "Valid frames": [
+          "265 / 265",
+          "1800 / 1800"
+        ],
+        "Mean latency": [
+          "1.573 ms",
+          "0.793 ms"
+        ],
+        "Median latency": [
+          "1.527 ms",
+          "0.752 ms"
+        ],
+        "Min latency": [
+          "1.129 ms",
+          "0.448 ms"
+        ],
+        "Max latency": [
+          "3.112 ms",
+          "2.087 ms"
+        ],
+        "Receive rate": [
+          "53.4 fps",
+          "360.7 fps"
+        ],
+        "Receive throughput": [
+          "53.4 MiB/s",
+          "360.7 MiB/s"
+        ],
+        "Wall throughput": [
+          "40.2 MiB/s",
+          "321.7 MiB/s"
+        ],
+        "CPU time / wall time": [
+          "1.747 s / 6.589 s",
+          "2.003 s / 5.596 s"
+        ],
+        "CPU percent": [
+          "26.5%",
+          "35.8%"
+        ],
+        "Max RSS, benchmark process": [
+          "74444 KiB",
+          "75168 KiB"
+        ],
+        "Max RSS, child processes": [
+          "82344 KiB",
+          "88964 KiB"
+        ]
+      }
+    },
+    {
+      "case": "1MiB_60Hz_1sub",
+      "repetition": 1,
+      "frames": 300,
+      "payload_bytes": 1048576,
+      "rate_hz": 60,
+      "subscribers": 1,
+      "metrics": {
+        "Subscribers": [
+          "1",
+          "1"
+        ],
+        "Expected delivered frames": [
+          "300",
+          "300"
+        ],
+        "Received frames": [
+          "9",
+          "300"
+        ],
+        "Valid frames": [
+          "9 / 9",
+          "300 / 300"
+        ],
+        "Mean latency": [
+          "1.447 ms",
+          "0.852 ms"
+        ],
+        "Median latency": [
+          "1.393 ms",
+          "0.755 ms"
+        ],
+        "Min latency": [
+          "1.303 ms",
+          "0.483 ms"
+        ],
+        "Max latency": [
+          "1.888 ms",
+          "2.154 ms"
+        ],
+        "Receive rate": [
+          "2.7 fps",
+          "60.2 fps"
+        ],
+        "Receive throughput": [
+          "2.7 MiB/s",
+          "60.2 MiB/s"
+        ],
+        "Wall throughput": [
+          "1.2 MiB/s",
+          "53.8 MiB/s"
+        ],
+        "CPU time / wall time": [
+          "0.567 s / 7.563 s",
+          "0.668 s / 5.572 s"
+        ],
+        "CPU percent": [
+          "7.5%",
+          "12.0%"
+        ],
+        "Max RSS, benchmark process": [
+          "74416 KiB",
+          "75216 KiB"
+        ],
+        "Max RSS, child processes": [
+          "81308 KiB",
+          "87756 KiB"
+        ]
+      }
+    },
+    {
+      "case": "256KiB_240Hz_1sub",
+      "repetition": 1,
+      "frames": 1200,
+      "payload_bytes": 262144,
+      "rate_hz": 240,
+      "subscribers": 1,
+      "metrics": {
+        "Subscribers": [
+          "1",
+          "1"
+        ],
+        "Expected delivered frames": [
+          "1200",
+          "1200"
+        ],
+        "Received frames": [
+          "1200",
+          "1200"
+        ],
+        "Valid frames": [
+          "1200 / 1200",
+          "1200 / 1200"
+        ],
+        "Mean latency": [
+          "0.559 ms",
+          "0.445 ms"
+        ],
+        "Median latency": [
+          "0.542 ms",
+          "0.436 ms"
+        ],
+        "Min latency": [
+          "0.326 ms",
+          "0.200 ms"
+        ],
+        "Max latency": [
+          "1.044 ms",
+          "0.788 ms"
+        ],
+        "Receive rate": [
+          "240.2 fps",
+          "240.2 fps"
+        ],
+        "Receive throughput": [
+          "60.1 MiB/s",
+          "60.0 MiB/s"
+        ],
+        "Wall throughput": [
+          "53.5 MiB/s",
+          "53.5 MiB/s"
+        ],
+        "CPU time / wall time": [
+          "1.394 s / 5.603 s",
+          "1.106 s / 5.608 s"
+        ],
+        "CPU percent": [
+          "24.9%",
+          "19.7%"
+        ],
+        "Max RSS, benchmark process": [
+          "74380 KiB",
+          "74876 KiB"
+        ],
+        "Max RSS, child processes": [
+          "79152 KiB",
+          "79704 KiB"
+        ]
+      }
+    },
+    {
+      "case": "4MiB_30Hz_1sub",
+      "repetition": 1,
+      "frames": 150,
+      "payload_bytes": 4194304,
+      "rate_hz": 30,
+      "subscribers": 1,
+      "metrics": {
+        "Subscribers": [
+          "1",
+          "1"
+        ],
+        "Expected delivered frames": [
+          "150",
+          "150"
+        ],
+        "Received frames": [
+          "13",
+          "150"
+        ],
+        "Valid frames": [
+          "13 / 13",
+          "150 / 150"
+        ],
+        "Mean latency": [
+          "5.108 ms",
+          "1.507 ms"
+        ],
+        "Median latency": [
+          "5.012 ms",
+          "1.436 ms"
+        ],
+        "Min latency": [
+          "4.804 ms",
+          "1.190 ms"
+        ],
+        "Max latency": [
+          "5.669 ms",
+          "3.995 ms"
+        ],
+        "Receive rate": [
+          "3.0 fps",
+          "30.2 fps"
+        ],
+        "Receive throughput": [
+          "11.8 MiB/s",
+          "120.9 MiB/s"
+        ],
+        "Wall throughput": [
+          "6.9 MiB/s",
+          "108.6 MiB/s"
+        ],
+        "CPU time / wall time": [
+          "0.925 s / 7.515 s",
+          "0.880 s / 5.525 s"
+        ],
+        "CPU percent": [
+          "12.3%",
+          "15.9%"
+        ],
+        "Max RSS, benchmark process": [
+          "74136 KiB",
+          "74848 KiB"
+        ],
+        "Max RSS, child processes": [
+          "98588 KiB",
+          "122068 KiB"
+        ]
+      }
+    },
+    {
+      "case": "1MiB_120Hz_1sub",
+      "repetition": 2,
+      "frames": 600,
+      "payload_bytes": 1048576,
+      "rate_hz": 120,
+      "subscribers": 1,
+      "metrics": {
+        "Subscribers": [
+          "1",
+          "1"
+        ],
+        "Expected delivered frames": [
+          "600",
+          "600"
+        ],
+        "Received frames": [
+          "62",
+          "600"
+        ],
+        "Valid frames": [
+          "62 / 62",
+          "600 / 600"
+        ],
+        "Mean latency": [
+          "1.392 ms",
+          "0.762 ms"
+        ],
+        "Median latency": [
+          "1.352 ms",
+          "0.710 ms"
+        ],
+        "Min latency": [
+          "1.021 ms",
+          "0.423 ms"
+        ],
+        "Max latency": [
+          "1.996 ms",
+          "2.061 ms"
+        ],
+        "Receive rate": [
+          "12.5 fps",
+          "120.2 fps"
+        ],
+        "Receive throughput": [
+          "12.5 MiB/s",
+          "120.2 MiB/s"
+        ],
+        "Wall throughput": [
+          "9.4 MiB/s",
+          "107.2 MiB/s"
+        ],
+        "CPU time / wall time": [
+          "1.008 s / 6.588 s",
+          "1.164 s / 5.598 s"
+        ],
+        "CPU percent": [
+          "15.3%",
+          "20.8%"
+        ],
+        "Max RSS, benchmark process": [
+          "74432 KiB",
+          "75112 KiB"
+        ],
+        "Max RSS, child processes": [
+          "81600 KiB",
+          "89036 KiB"
+        ]
+      }
+    },
+    {
+      "case": "1MiB_120Hz_2sub",
+      "repetition": 2,
+      "frames": 600,
+      "payload_bytes": 1048576,
+      "rate_hz": 120,
+      "subscribers": 2,
+      "metrics": {
+        "Subscribers": [
+          "2",
+          "2"
+        ],
+        "Expected delivered frames": [
+          "1200",
+          "1200"
+        ],
+        "Received frames": [
+          "95",
+          "1200"
+        ],
+        "Valid frames": [
+          "95 / 95",
+          "1200 / 1200"
+        ],
+        "Mean latency": [
+          "1.753 ms",
+          "0.763 ms"
+        ],
+        "Median latency": [
+          "1.767 ms",
+          "0.707 ms"
+        ],
+        "Min latency": [
+          "1.170 ms",
+          "0.402 ms"
+        ],
+        "Max latency": [
+          "2.844 ms",
+          "2.114 ms"
+        ],
+        "Receive rate": [
+          "29.0 fps",
+          "240.5 fps"
+        ],
+        "Receive throughput": [
+          "29.0 MiB/s",
+          "240.5 MiB/s"
+        ],
+        "Wall throughput": [
+          "11.1 MiB/s",
+          "214.2 MiB/s"
+        ],
+        "CPU time / wall time": [
+          "1.388 s / 8.592 s",
+          "1.559 s / 5.602 s"
+        ],
+        "CPU percent": [
+          "16.2%",
+          "27.8%"
+        ],
+        "Max RSS, benchmark process": [
+          "74524 KiB",
+          "75012 KiB"
+        ],
+        "Max RSS, child processes": [
+          "81664 KiB",
+          "87564 KiB"
+        ]
+      }
+    },
+    {
+      "case": "1MiB_120Hz_3sub",
+      "repetition": 2,
+      "frames": 600,
+      "payload_bytes": 1048576,
+      "rate_hz": 120,
+      "subscribers": 3,
+      "metrics": {
+        "Subscribers": [
+          "3",
+          "3"
+        ],
+        "Expected delivered frames": [
+          "1800",
+          "1800"
+        ],
+        "Received frames": [
+          "526",
+          "1800"
+        ],
+        "Valid frames": [
+          "526 / 526",
+          "1800 / 1800"
+        ],
+        "Mean latency": [
+          "1.610 ms",
+          "0.801 ms"
+        ],
+        "Median latency": [
+          "1.550 ms",
+          "0.757 ms"
+        ],
+        "Min latency": [
+          "1.053 ms",
+          "0.450 ms"
+        ],
+        "Max latency": [
+          "3.484 ms",
+          "2.007 ms"
+        ],
+        "Receive rate": [
+          "105.8 fps",
+          "360.7 fps"
+        ],
+        "Receive throughput": [
+          "105.8 MiB/s",
+          "360.7 MiB/s"
+        ],
+        "Wall throughput": [
+          "79.8 MiB/s",
+          "321.3 MiB/s"
+        ],
+        "CPU time / wall time": [
+          "2.249 s / 6.590 s",
+          "2.049 s / 5.601 s"
+        ],
+        "CPU percent": [
+          "34.1%",
+          "36.6%"
+        ],
+        "Max RSS, benchmark process": [
+          "74992 KiB",
+          "75996 KiB"
+        ],
+        "Max RSS, child processes": [
+          "81768 KiB",
+          "88748 KiB"
+        ]
+      }
+    },
+    {
+      "case": "1MiB_60Hz_1sub",
+      "repetition": 2,
+      "frames": 300,
+      "payload_bytes": 1048576,
+      "rate_hz": 60,
+      "subscribers": 1,
+      "metrics": {
+        "Subscribers": [
+          "1",
+          "1"
+        ],
+        "Expected delivered frames": [
+          "300",
+          "300"
+        ],
+        "Received frames": [
+          "26",
+          "300"
+        ],
+        "Valid frames": [
+          "26 / 26",
+          "300 / 300"
+        ],
+        "Mean latency": [
+          "1.404 ms",
+          "0.829 ms"
+        ],
+        "Median latency": [
+          "1.380 ms",
+          "0.748 ms"
+        ],
+        "Min latency": [
+          "1.177 ms",
+          "0.459 ms"
+        ],
+        "Max latency": [
+          "1.991 ms",
+          "1.803 ms"
+        ],
+        "Receive rate": [
+          "5.3 fps",
+          "60.2 fps"
+        ],
+        "Receive throughput": [
+          "5.3 MiB/s",
+          "60.2 MiB/s"
+        ],
+        "Wall throughput": [
+          "4.0 MiB/s",
+          "53.8 MiB/s"
+        ],
+        "CPU time / wall time": [
+          "0.569 s / 6.563 s",
+          "0.640 s / 5.572 s"
+        ],
+        "CPU percent": [
+          "8.7%",
+          "11.5%"
+        ],
+        "Max RSS, benchmark process": [
+          "74476 KiB",
+          "74980 KiB"
+        ],
+        "Max RSS, child processes": [
+          "81480 KiB",
+          "87368 KiB"
+        ]
+      }
+    },
+    {
+      "case": "256KiB_240Hz_1sub",
+      "repetition": 2,
+      "frames": 1200,
+      "payload_bytes": 262144,
+      "rate_hz": 240,
+      "subscribers": 1,
+      "metrics": {
+        "Subscribers": [
+          "1",
+          "1"
+        ],
+        "Expected delivered frames": [
+          "1200",
+          "1200"
+        ],
+        "Received frames": [
+          "1200",
+          "1200"
+        ],
+        "Valid frames": [
+          "1200 / 1200",
+          "1200 / 1200"
+        ],
+        "Mean latency": [
+          "0.547 ms",
+          "0.460 ms"
+        ],
+        "Median latency": [
+          "0.531 ms",
+          "0.454 ms"
+        ],
+        "Min latency": [
+          "0.318 ms",
+          "0.196 ms"
+        ],
+        "Max latency": [
+          "1.033 ms",
+          "0.850 ms"
+        ],
+        "Receive rate": [
+          "240.2 fps",
+          "240.2 fps"
+        ],
+        "Receive throughput": [
+          "60.1 MiB/s",
+          "60.1 MiB/s"
+        ],
+        "Wall throughput": [
+          "53.6 MiB/s",
+          "53.5 MiB/s"
+        ],
+        "CPU time / wall time": [
+          "1.362 s / 5.601 s",
+          "1.139 s / 5.607 s"
+        ],
+        "CPU percent": [
+          "24.3%",
+          "20.3%"
+        ],
+        "Max RSS, benchmark process": [
+          "74588 KiB",
+          "75088 KiB"
+        ],
+        "Max RSS, child processes": [
+          "78500 KiB",
+          "79872 KiB"
+        ]
+      }
+    },
+    {
+      "case": "4MiB_30Hz_1sub",
+      "repetition": 2,
+      "frames": 150,
+      "payload_bytes": 4194304,
+      "rate_hz": 30,
+      "subscribers": 1,
+      "metrics": {
+        "Subscribers": [
+          "1",
+          "1"
+        ],
+        "Expected delivered frames": [
+          "150",
+          "150"
+        ],
+        "Received frames": [
+          "21",
+          "150"
+        ],
+        "Valid frames": [
+          "21 / 21",
+          "150 / 150"
+        ],
+        "Mean latency": [
+          "5.107 ms",
+          "1.594 ms"
+        ],
+        "Median latency": [
+          "4.879 ms",
+          "1.504 ms"
+        ],
+        "Min latency": [
+          "4.479 ms",
+          "1.169 ms"
+        ],
+        "Max latency": [
+          "6.608 ms",
+          "3.819 ms"
+        ],
+        "Receive rate": [
+          "5.9 fps",
+          "30.2 fps"
+        ],
+        "Receive throughput": [
+          "23.6 MiB/s",
+          "120.8 MiB/s"
+        ],
+        "Wall throughput": [
+          "9.9 MiB/s",
+          "108.6 MiB/s"
+        ],
+        "CPU time / wall time": [
+          "0.976 s / 8.518 s",
+          "0.880 s / 5.522 s"
+        ],
+        "CPU percent": [
+          "11.5%",
+          "15.9%"
+        ],
+        "Max RSS, benchmark process": [
+          "74860 KiB",
+          "75256 KiB"
+        ],
+        "Max RSS, child processes": [
+          "99168 KiB",
+          "122360 KiB"
+        ]
+      }
+    },
+    {
+      "case": "1MiB_120Hz_1sub",
+      "repetition": 3,
+      "frames": 600,
+      "payload_bytes": 1048576,
+      "rate_hz": 120,
+      "subscribers": 1,
+      "metrics": {
+        "Subscribers": [
+          "1",
+          "1"
+        ],
+        "Expected delivered frames": [
+          "600",
+          "600"
+        ],
+        "Received frames": [
+          "90",
+          "600"
+        ],
+        "Valid frames": [
+          "90 / 90",
+          "600 / 600"
+        ],
+        "Mean latency": [
+          "1.324 ms",
+          "0.733 ms"
+        ],
+        "Median latency": [
+          "1.283 ms",
+          "0.686 ms"
+        ],
+        "Min latency": [
+          "1.048 ms",
+          "0.401 ms"
+        ],
+        "Max latency": [
+          "1.971 ms",
+          "1.647 ms"
+        ],
+        "Receive rate": [
+          "23.6 fps",
+          "120.2 fps"
+        ],
+        "Receive throughput": [
+          "23.6 MiB/s",
+          "120.2 MiB/s"
+        ],
+        "Wall throughput": [
+          "11.9 MiB/s",
+          "107.2 MiB/s"
+        ],
+        "CPU time / wall time": [
+          "1.076 s / 7.588 s",
+          "1.126 s / 5.597 s"
+        ],
+        "CPU percent": [
+          "14.2%",
+          "20.1%"
+        ],
+        "Max RSS, benchmark process": [
+          "74124 KiB",
+          "74792 KiB"
+        ],
+        "Max RSS, child processes": [
+          "81540 KiB",
+          "87640 KiB"
+        ]
+      }
+    },
+    {
+      "case": "1MiB_120Hz_2sub",
+      "repetition": 3,
+      "frames": 600,
+      "payload_bytes": 1048576,
+      "rate_hz": 120,
+      "subscribers": 2,
+      "metrics": {
+        "Subscribers": [
+          "2",
+          "2"
+        ],
+        "Expected delivered frames": [
+          "1200",
+          "1200"
+        ],
+        "Received frames": [
+          "207",
+          "1200"
+        ],
+        "Valid frames": [
+          "207 / 207",
+          "1200 / 1200"
+        ],
+        "Mean latency": [
+          "1.526 ms",
+          "0.755 ms"
+        ],
+        "Median latency": [
+          "1.471 ms",
+          "0.713 ms"
+        ],
+        "Min latency": [
+          "1.075 ms",
+          "0.435 ms"
+        ],
+        "Max latency": [
+          "2.863 ms",
+          "2.123 ms"
+        ],
+        "Receive rate": [
+          "42.7 fps",
+          "240.5 fps"
+        ],
+        "Receive throughput": [
+          "42.7 MiB/s",
+          "240.5 MiB/s"
+        ],
+        "Wall throughput": [
+          "27.3 MiB/s",
+          "214.4 MiB/s"
+        ],
+        "CPU time / wall time": [
+          "1.509 s / 7.589 s",
+          "1.557 s / 5.597 s"
+        ],
+        "CPU percent": [
+          "19.9%",
+          "27.8%"
+        ],
+        "Max RSS, benchmark process": [
+          "74832 KiB",
+          "75724 KiB"
+        ],
+        "Max RSS, child processes": [
+          "81804 KiB",
+          "87132 KiB"
+        ]
+      }
+    },
+    {
+      "case": "1MiB_120Hz_3sub",
+      "repetition": 3,
+      "frames": 600,
+      "payload_bytes": 1048576,
+      "rate_hz": 120,
+      "subscribers": 3,
+      "metrics": {
+        "Subscribers": [
+          "3",
+          "3"
+        ],
+        "Expected delivered frames": [
+          "1800",
+          "1800"
+        ],
+        "Received frames": [
+          "194",
+          "1800"
+        ],
+        "Valid frames": [
+          "194 / 194",
+          "1800 / 1800"
+        ],
+        "Mean latency": [
+          "1.690 ms",
+          "0.795 ms"
+        ],
+        "Median latency": [
+          "1.655 ms",
+          "0.740 ms"
+        ],
+        "Min latency": [
+          "1.156 ms",
+          "0.427 ms"
+        ],
+        "Max latency": [
+          "2.710 ms",
+          "2.149 ms"
+        ],
+        "Receive rate": [
+          "40.3 fps",
+          "360.7 fps"
+        ],
+        "Receive throughput": [
+          "40.3 MiB/s",
+          "360.7 MiB/s"
+        ],
+        "Wall throughput": [
+          "29.4 MiB/s",
+          "321.4 MiB/s"
+        ],
+        "CPU time / wall time": [
+          "1.679 s / 6.593 s",
+          "2.046 s / 5.600 s"
+        ],
+        "CPU percent": [
+          "25.5%",
+          "36.5%"
+        ],
+        "Max RSS, benchmark process": [
+          "74936 KiB",
+          "75424 KiB"
+        ],
+        "Max RSS, child processes": [
+          "81860 KiB",
+          "88300 KiB"
+        ]
+      }
+    },
+    {
+      "case": "1MiB_60Hz_1sub",
+      "repetition": 3,
+      "frames": 300,
+      "payload_bytes": 1048576,
+      "rate_hz": 60,
+      "subscribers": 1,
+      "metrics": {
+        "Subscribers": [
+          "1",
+          "1"
+        ],
+        "Expected delivered frames": [
+          "300",
+          "300"
+        ],
+        "Received frames": [
+          "27",
+          "300"
+        ],
+        "Valid frames": [
+          "27 / 27",
+          "300 / 300"
+        ],
+        "Mean latency": [
+          "1.524 ms",
+          "0.823 ms"
+        ],
+        "Median latency": [
+          "1.439 ms",
+          "0.750 ms"
+        ],
+        "Min latency": [
+          "1.223 ms",
+          "0.423 ms"
+        ],
+        "Max latency": [
+          "2.191 ms",
+          "1.758 ms"
+        ],
+        "Receive rate": [
+          "5.5 fps",
+          "60.2 fps"
+        ],
+        "Receive throughput": [
+          "5.5 MiB/s",
+          "60.2 MiB/s"
+        ],
+        "Wall throughput": [
+          "4.1 MiB/s",
+          "53.8 MiB/s"
+        ],
+        "CPU time / wall time": [
+          "0.578 s / 6.565 s",
+          "0.632 s / 5.574 s"
+        ],
+        "CPU percent": [
+          "8.8%",
+          "11.3%"
+        ],
+        "Max RSS, benchmark process": [
+          "74340 KiB",
+          "75068 KiB"
+        ],
+        "Max RSS, child processes": [
+          "81668 KiB",
+          "87280 KiB"
+        ]
+      }
+    },
+    {
+      "case": "256KiB_240Hz_1sub",
+      "repetition": 3,
+      "frames": 1200,
+      "payload_bytes": 262144,
+      "rate_hz": 240,
+      "subscribers": 1,
+      "metrics": {
+        "Subscribers": [
+          "1",
+          "1"
+        ],
+        "Expected delivered frames": [
+          "1200",
+          "1200"
+        ],
+        "Received frames": [
+          "1200",
+          "1200"
+        ],
+        "Valid frames": [
+          "1200 / 1200",
+          "1200 / 1200"
+        ],
+        "Mean latency": [
+          "0.547 ms",
+          "0.458 ms"
+        ],
+        "Median latency": [
+          "0.529 ms",
+          "0.444 ms"
+        ],
+        "Min latency": [
+          "0.343 ms",
+          "0.190 ms"
+        ],
+        "Max latency": [
+          "0.985 ms",
+          "0.850 ms"
+        ],
+        "Receive rate": [
+          "240.2 fps",
+          "240.2 fps"
+        ],
+        "Receive throughput": [
+          "60.1 MiB/s",
+          "60.1 MiB/s"
+        ],
+        "Wall throughput": [
+          "53.6 MiB/s",
+          "53.5 MiB/s"
+        ],
+        "CPU time / wall time": [
+          "1.356 s / 5.601 s",
+          "1.162 s / 5.607 s"
+        ],
+        "CPU percent": [
+          "24.2%",
+          "20.7%"
+        ],
+        "Max RSS, benchmark process": [
+          "74492 KiB",
+          "75496 KiB"
+        ],
+        "Max RSS, child processes": [
+          "78648 KiB",
+          "79280 KiB"
+        ]
+      }
+    },
+    {
+      "case": "4MiB_30Hz_1sub",
+      "repetition": 3,
+      "frames": 150,
+      "payload_bytes": 4194304,
+      "rate_hz": 30,
+      "subscribers": 1,
+      "metrics": {
+        "Subscribers": [
+          "1",
+          "1"
+        ],
+        "Expected delivered frames": [
+          "150",
+          "150"
+        ],
+        "Received frames": [
+          "6",
+          "150"
+        ],
+        "Valid frames": [
+          "6 / 6",
+          "150 / 150"
+        ],
+        "Mean latency": [
+          "4.878 ms",
+          "2.790 ms"
+        ],
+        "Median latency": [
+          "4.848 ms",
+          "2.671 ms"
+        ],
+        "Min latency": [
+          "4.636 ms",
+          "1.495 ms"
+        ],
+        "Max latency": [
+          "5.425 ms",
+          "7.605 ms"
+        ],
+        "Receive rate": [
+          "1.3 fps",
+          "30.2 fps"
+        ],
+        "Receive throughput": [
+          "5.3 MiB/s",
+          "120.9 MiB/s"
+        ],
+        "Wall throughput": [
+          "3.7 MiB/s",
+          "108.3 MiB/s"
+        ],
+        "CPU time / wall time": [
+          "0.865 s / 6.516 s",
+          "1.316 s / 5.541 s"
+        ],
+        "CPU percent": [
+          "13.3%",
+          "23.7%"
+        ],
+        "Max RSS, benchmark process": [
+          "74532 KiB",
+          "74868 KiB"
+        ],
+        "Max RSS, child processes": [
+          "99416 KiB",
+          "121956 KiB"
+        ]
+      }
+    }
+  ]
+}

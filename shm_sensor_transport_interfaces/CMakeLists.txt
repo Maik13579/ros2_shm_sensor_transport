@@ -18,13 +18,14 @@ find_package(ament_cmake REQUIRED)
 find_package(rosidl_default_generators REQUIRED)
 find_package(sensor_msgs REQUIRED)
 find_package(std_msgs REQUIRED)
+find_package(shm_transport_interfaces REQUIRED)
 
 rosidl_generate_interfaces(${PROJECT_NAME}
   "msg/ShmCompressedImage.msg"
   "msg/ShmImage.msg"
   "msg/ShmPointCloud2.msg"
   "msg/ShmTransportStatus.msg"
-  DEPENDENCIES sensor_msgs std_msgs
+  DEPENDENCIES sensor_msgs std_msgs shm_transport_interfaces
 )
 
 if(BUILD_TESTING)

@@ -22,7 +22,7 @@ from shm_sensor_transport_py.loaders import (
     RosPointCloud2Loader,
 )
 from shm_sensor_transport_py.publisher import ShmPublisher
-from shm_sensor_transport_py.shm_handle import ShmHandle
+from shm_transport_py import ShmHandle
 from shm_sensor_transport_py.subscriber import ShmSubscriber
 
 
@@ -45,7 +45,13 @@ class FakeNode:
         self.publishers.append((msg_type, topic, qos_profile, publisher))
         return publisher
 
-    def create_subscription(self, msg_type, topic, callback, qos_profile):
+    def destroy_publisher(self, publisher):
+        pass
+
+    def destroy_subscription(self, subscription):
+        pass
+
+    def create_subscription(self, msg_type, topic, callback, qos_profile, **kwargs):
         self.subscriptions.append((msg_type, topic, callback, qos_profile))
         return self.subscriptions[-1]
 
@@ -61,7 +67,7 @@ class FakeLogger:
     def debug(self, message):
         self.debug_messages.append(message)
 
-    def exception(self, message):
+    def error(self, message):
         self.exception_messages.append(message)
 
 
@@ -73,7 +79,7 @@ def test_image_publisher_writes_payload_readable_by_handle():
         msg_type=Image,
         slot_count=2,
         slot_size_bytes=16,
-        shm_name=f"/ros2_shm_py_image_{os.getpid()}",
+        name_prefix=f"ros2_shm_py_image_{os.getpid()}",
     )
 
     image = Image()
@@ -85,7 +91,7 @@ def test_image_publisher_writes_payload_readable_by_handle():
     image.data = [1, 2, 3, 4]
 
     assert publisher.publish(image)
-    assert ShmHandle().copy_payload(publisher.last_metadata) == bytes([1, 2, 3, 4])
+    assert ShmHandle().copy_payload(publisher.last_metadata.payload) == bytes([1, 2, 3, 4])
     assert node.publishers[0][1] == "/camera/image_raw/_shm"
     publisher.close()
 
@@ -98,7 +104,7 @@ def test_compressed_image_publisher_writes_payload_readable_by_handle():
         msg_type=CompressedImage,
         slot_count=2,
         slot_size_bytes=32,
-        shm_name=f"/ros2_shm_py_compressed_image_{os.getpid()}",
+        name_prefix=f"ros2_shm_py_compressed_image_{os.getpid()}",
     )
 
     image = CompressedImage()
@@ -107,7 +113,7 @@ def test_compressed_image_publisher_writes_payload_readable_by_handle():
     image.data = [255, 216, 1, 2, 255, 217]
 
     assert publisher.publish(image)
-    assert ShmHandle().copy_payload(publisher.last_metadata) == bytes([255, 216, 1, 2, 255, 217])
+    assert ShmHandle().copy_payload(publisher.last_metadata.payload) == bytes([255, 216, 1, 2, 255, 217])
     assert publisher.last_metadata.format == "jpeg"
     assert node.publishers[0][1] == "/camera/image_raw/compressed/_shm"
     publisher.close()
@@ -121,7 +127,7 @@ def test_image_publisher_feeds_subscriber_callback():
         msg_type=Image,
         slot_count=2,
         slot_size_bytes=16,
-        shm_name=f"/ros2_shm_py_direct_image_{os.getpid()}",
+        name_prefix=f"ros2_shm_py_direct_image_{os.getpid()}",
     )
     received = []
     subscriber = ShmSubscriber(
@@ -140,12 +146,12 @@ def test_image_publisher_feeds_subscriber_callback():
     image.data = [10, 11, 12, 13]
 
     assert publisher.publish(image)
-    subscriber._metadata_callback(publisher.last_metadata)
+    node.subscriptions[-1][2](publisher.last_metadata)
 
     assert len(received) == 1
     assert received[0][0].header.frame_id == "camera"
     assert bytes(received[0][0].data) == bytes([10, 11, 12, 13])
-    assert received[0][1].payload_size == 4
+    assert received[0][1].payload.payload_size == 4
     subscriber.close()
     publisher.close()
 
@@ -158,7 +164,7 @@ def test_compressed_image_publisher_feeds_subscriber_callback():
         msg_type=CompressedImage,
         slot_count=2,
         slot_size_bytes=32,
-        shm_name=f"/ros2_shm_py_direct_compressed_image_{os.getpid()}",
+        name_prefix=f"ros2_shm_py_direct_compressed_image_{os.getpid()}",
     )
     received = []
     subscriber = ShmSubscriber(
@@ -174,13 +180,13 @@ def test_compressed_image_publisher_feeds_subscriber_callback():
     image.data = [137, 80, 78, 71, 1, 2]
 
     assert publisher.publish(image)
-    subscriber._metadata_callback(publisher.last_metadata)
+    node.subscriptions[-1][2](publisher.last_metadata)
 
     assert len(received) == 1
     assert received[0][0].header.frame_id == "camera"
     assert received[0][0].format == "png"
     assert bytes(received[0][0].data) == bytes([137, 80, 78, 71, 1, 2])
-    assert received[0][1].payload_size == 6
+    assert received[0][1].payload.payload_size == 6
     subscriber.close()
     publisher.close()
 
@@ -193,7 +199,7 @@ def test_pointcloud2_publisher_writes_payload_readable_by_handle():
         msg_type=PointCloud2,
         slot_count=2,
         slot_size_bytes=16,
-        shm_name=f"/ros2_shm_py_cloud_{os.getpid()}",
+        name_prefix=f"ros2_shm_py_cloud_{os.getpid()}",
     )
 
     cloud = PointCloud2()
@@ -206,7 +212,7 @@ def test_pointcloud2_publisher_writes_payload_readable_by_handle():
     cloud.data = [5, 6, 7, 8]
 
     assert publisher.publish(cloud)
-    assert ShmHandle().copy_payload(publisher.last_metadata) == bytes([5, 6, 7, 8])
+    assert ShmHandle().copy_payload(publisher.last_metadata.payload) == bytes([5, 6, 7, 8])
     assert node.publishers[0][1] == "/points/_shm"
     publisher.close()
 
@@ -219,7 +225,7 @@ def test_pointcloud2_publisher_feeds_subscriber_callback():
         msg_type=PointCloud2,
         slot_count=2,
         slot_size_bytes=16,
-        shm_name=f"/ros2_shm_py_direct_cloud_{os.getpid()}",
+        name_prefix=f"ros2_shm_py_direct_cloud_{os.getpid()}",
     )
     received = []
     subscriber = ShmSubscriber(
@@ -239,12 +245,12 @@ def test_pointcloud2_publisher_feeds_subscriber_callback():
     cloud.data = [20, 21, 22, 23]
 
     assert publisher.publish(cloud)
-    subscriber._metadata_callback(publisher.last_metadata)
+    node.subscriptions[-1][2](publisher.last_metadata)
 
     assert len(received) == 1
     assert received[0][0].header.frame_id == "lidar"
     assert bytes(received[0][0].data) == bytes([20, 21, 22, 23])
-    assert received[0][1].payload_size == 4
+    assert received[0][1].payload.payload_size == 4
     subscriber.close()
     publisher.close()
 
@@ -258,7 +264,7 @@ def test_publisher_rejects_oversized_payload_when_resize_disabled():
         slot_count=1,
         slot_size_bytes=4,
         allow_resize=False,
-        shm_name=f"/ros2_shm_py_oversized_{os.getpid()}",
+        name_prefix=f"ros2_shm_py_oversized_{os.getpid()}",
     )
 
     image = Image()
@@ -272,7 +278,7 @@ def test_publisher_rejects_oversized_payload_when_resize_disabled():
     image.width = 8
     image.step = 8
     image.data = [1, 2, 3, 4, 5, 6, 7, 8]
-    with pytest.raises(ValueError, match="payload is larger"):
+    with pytest.raises(ValueError, match="payload exceeds"):
         publisher.publish(image)
     publisher.close()
 
@@ -286,7 +292,7 @@ def test_publisher_resizes_payload_slot_when_allowed():
         slot_count=1,
         slot_size_bytes=0,
         allow_resize=True,
-        shm_name=f"/ros2_shm_py_resize_{os.getpid()}",
+        name_prefix=f"ros2_shm_py_resize_{os.getpid()}",
     )
 
     image = Image()
@@ -296,13 +302,13 @@ def test_publisher_resizes_payload_slot_when_allowed():
     image.step = 4
     image.data = [1, 2, 3, 4]
     assert publisher.publish(image)
-    assert publisher.last_metadata.slot_size == 4
+    assert publisher.slot_size == 4
 
     image.width = 8
     image.step = 8
     image.data = [1, 2, 3, 4, 5, 6, 7, 8]
     assert publisher.publish(image)
-    assert publisher.last_metadata.slot_size == 8
+    assert publisher.slot_size == 8
     publisher.close()
 
 
@@ -314,7 +320,7 @@ def test_publisher_unlinks_shared_memory_on_close():
         msg_type=Image,
         slot_count=1,
         slot_size_bytes=4,
-        shm_name=f"/ros2_shm_py_unlink_{os.getpid()}",
+        name_prefix=f"ros2_shm_py_unlink_{os.getpid()}",
     )
 
     image = Image()

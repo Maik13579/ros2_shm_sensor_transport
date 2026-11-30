@@ -15,6 +15,8 @@
 from __future__ import annotations
 
 import argparse
+import ctypes
+import errno
 import json
 import os
 import resource
@@ -24,8 +26,11 @@ import sys
 import threading
 import time
 from dataclasses import dataclass
+from pathlib import Path
 
 import launch
+from launch.actions import RegisterEventHandler
+from launch.event_handlers import OnProcessIO
 from launch_ros.actions import ComposableNodeContainer
 from launch_ros.descriptions import ComposableNode
 import rclpy
@@ -51,6 +56,7 @@ class ResourceSample:
     system_seconds: float
     self_max_rss_kib: int
     children_max_rss_kib: int
+    live_child_cpu_seconds: float = 0.0
 
 
 @dataclass
@@ -62,7 +68,6 @@ class PhaseMetrics:
     cpu_percent: float
     self_max_rss_kib: int
     children_max_rss_kib: int
-    after_1s: PhaseSummary | None = None
 
 
 @dataclass
@@ -89,7 +94,6 @@ class PhaseSummary:
     median_latency_ms: float
     min_latency_ms: float
     max_latency_ms: float
-    max_latency_after_first_ms: float
     receive_rate_fps: float
     receive_throughput_mib_s: float
     wall_throughput_mib_s: float
@@ -184,7 +188,8 @@ def payload_matches_sequence(payload, sequence: int, payload_size: int) -> bool:
     return all(payload[offset] == ((sequence + offset) % 251) for offset in offsets)
 
 
-def make_container(mode: str, frame_count: int, payload_size: int, rate_hz: float):
+def make_container(mode: str, frame_count: int, payload_size: int, rate_hz: float,
+                   warmup_frames: int = 3, warmup_pause: float = 1.0):
     nodes = [
         ComposableNode(
             package='shm_sensor_transport_test',
@@ -196,6 +201,8 @@ def make_container(mode: str, frame_count: int, payload_size: int, rate_hz: floa
                 'payload_size': payload_size,
                 'rate_hz': rate_hz,
                 'start_delay_sec': 1.5,
+                'warmup_frames': warmup_frames,
+                'warmup_pause_sec': warmup_pause,
             }],
             extra_arguments=[{'use_intra_process_comms': True}],
         )
@@ -208,7 +215,7 @@ def make_container(mode: str, frame_count: int, payload_size: int, rate_hz: floa
                 name='benchmark_shm_image_relay',
                 parameters=[{
                     'common.input_topic': IMAGE_TOPIC,
-                    'common.shm_name': '/ros2_shm_benchmark_image',
+                    'common.name_prefix': 'ros2_shm_benchmark_image',
                     'common.slot_count': 8,
                     'common.slot_size_bytes': payload_size,
                     'common.publish_status': False,
@@ -227,6 +234,40 @@ def make_container(mode: str, frame_count: int, payload_size: int, rate_hz: floa
     )
 
 
+_clock_getcpuclockid = ctypes.CDLL(None).clock_getcpuclockid
+_clock_getcpuclockid.argtypes = [ctypes.c_int, ctypes.POINTER(ctypes.c_int)]
+_clock_getcpuclockid.restype = ctypes.c_int
+
+
+def live_child_cpu_seconds() -> float:
+    """Read CPU clocks of live descendants, which getrusage excludes until reaping."""
+    seen = {os.getpid()}
+    pending = [os.getpid()]
+    total = 0.0
+    while pending:
+        parent = pending.pop()
+        children = set()
+        for task in Path(f'/proc/{parent}/task').glob('*'):
+            try:
+                children.update(int(pid) for pid in (task / 'children').read_text().split())
+            except FileNotFoundError:
+                continue
+        for pid in children - seen:
+            seen.add(pid)
+            pending.append(pid)
+            clock_id = ctypes.c_int()
+            error = _clock_getcpuclockid(pid, ctypes.byref(clock_id))
+            if error == errno.ESRCH:
+                continue
+            if error:
+                raise OSError(error, os.strerror(error))
+            try:
+                total += time.clock_gettime(clock_id.value)
+            except ProcessLookupError:
+                continue
+    return total
+
+
 def sample_resources() -> ResourceSample:
     self_usage = resource.getrusage(resource.RUSAGE_SELF)
     child_usage = resource.getrusage(resource.RUSAGE_CHILDREN)
@@ -236,6 +277,7 @@ def sample_resources() -> ResourceSample:
         system_seconds=self_usage.ru_stime + child_usage.ru_stime,
         self_max_rss_kib=self_usage.ru_maxrss,
         children_max_rss_kib=child_usage.ru_maxrss,
+        live_child_cpu_seconds=live_child_cpu_seconds(),
     )
 
 
@@ -243,7 +285,8 @@ def diff_resources(before: ResourceSample, after: ResourceSample) -> PhaseMetric
     wall_seconds = max(0.000001, after.monotonic - before.monotonic)
     cpu_seconds = (
         (after.user_seconds - before.user_seconds) +
-        (after.system_seconds - before.system_seconds)
+        (after.system_seconds - before.system_seconds) +
+        after.live_child_cpu_seconds - before.live_child_cpu_seconds
     )
     return PhaseMetrics(
         wall_seconds=wall_seconds,
@@ -329,7 +372,8 @@ def parse_subscriber_results(processes: list[subprocess.Popen]) -> list[Subscrib
             )
         json_lines = [line for line in stdout.splitlines() if line.startswith('{')]
         if not json_lines:
-            raise RuntimeError(f'subscriber worker {index} did not return JSON:\n{stdout}\n{stderr}')
+            raise RuntimeError(
+                f'subscriber worker {index} did not return JSON:\n{stdout}\n{stderr}')
         data = json.loads(json_lines[-1])
         results.append(
             SubscriberResult(
@@ -354,7 +398,17 @@ def run_launch_phase(
     timeout: float,
 ) -> tuple[PhaseMetrics, list[SubscriberResult]]:
     launch_service = launch.LaunchService()
-    launch_service.include_launch_description(launch.LaunchDescription([container]))
+    starts = []
+    output_buffer = ['']
+
+    def measurement_started(event):
+        output_buffer[0] = (output_buffer[0] + event.text.decode(errors='replace'))[-1024:]
+        if not starts and 'SHM_BENCHMARK_MEASUREMENT_START ' in output_buffer[0]:
+            starts.append(sample_resources())
+
+    marker_handler = RegisterEventHandler(OnProcessIO(
+        target_action=container, on_stdout=measurement_started))
+    launch_service.include_launch_description(launch.LaunchDescription([marker_handler, container]))
     subscriber_processes = start_subscriber_workers(
         mode,
         subscriber_count,
@@ -364,7 +418,6 @@ def run_launch_phase(
         timeout,
     )
     done = threading.Event()
-    before = sample_resources()
 
     def spin_until_done() -> None:
         deadline = time.monotonic() + timeout
@@ -384,89 +437,38 @@ def run_launch_phase(
         spin_thread.join(timeout=5.0)
         terminate_subscriber_workers(subscriber_processes)
     subscriber_results = parse_subscriber_results(subscriber_processes)
-    metrics = diff_resources(before, sample_resources())
+    if not starts:
+        raise RuntimeError('Publisher did not announce the measurement start')
+    metrics = diff_resources(starts[0], sample_resources())
     return metrics, subscriber_results
 
 
 def summarize_phase(
-    subscriber_results: list[SubscriberResult],
-    frame_count: int,
-    payload_size: int,
+    subscriber_results: list[SubscriberResult], frame_count: int, payload_size: int,
     metrics: PhaseMetrics,
-    *,
-    cutoff_seconds: float = 0.0,
 ) -> PhaseSummary:
-    first_receive_times = [
-        result.first_receive_time
-        for result in subscriber_results
-        if result.first_receive_time is not None
-    ]
-    cutoff_time = min(first_receive_times) + cutoff_seconds if first_receive_times else None
-    sample_pairs = [
+    pairs = [
         (latency, receive_time, valid)
         for result in subscriber_results
         for latency, receive_time, valid in zip(
-            result.latencies_ms,
-            result.receive_times,
-            result.valid_samples,
-        )
-        if cutoff_time is None or receive_time >= cutoff_time
+            result.latencies_ms, result.receive_times, result.valid_samples)
     ]
-    samples = [latency for latency, _, _ in sample_pairs]
-    samples_after_first = [
-        latency
-        for result in subscriber_results
-        for latency, receive_time in zip(result.latencies_ms[1:], result.receive_times[1:])
-        if cutoff_time is None or receive_time >= cutoff_time
-    ]
-    valid_frames = sum(1 for _, _, valid in sample_pairs if valid)
-    receive_times = [
-        receive_time
-        for _, receive_time, _ in sample_pairs
-    ]
-    subscriber_count = len(subscriber_results)
-    expected_frames = frame_count * subscriber_count if cutoff_seconds <= 0.0 else None
-    if not samples:
-        return PhaseSummary(
-            subscriber_count=subscriber_count,
-            expected_frames=expected_frames,
-            received_frames=0,
-            valid_frames=0,
-            mean_latency_ms=0.0,
-            median_latency_ms=0.0,
-            min_latency_ms=0.0,
-            max_latency_ms=0.0,
-            max_latency_after_first_ms=0.0,
-            receive_rate_fps=0.0,
-            receive_throughput_mib_s=0.0,
-            wall_throughput_mib_s=0.0,
-            cpu_seconds=metrics.cpu_seconds,
-            wall_seconds=metrics.wall_seconds,
-            cpu_percent=metrics.cpu_percent,
-            self_max_rss_kib=metrics.self_max_rss_kib,
-            children_max_rss_kib=metrics.children_max_rss_kib,
-        )
-
-    receive_span = 0.0
-    if receive_times:
-        receive_span = max(0.000001, max(receive_times) - min(receive_times))
-    mib_received = (len(samples) * payload_size) / (1024.0 * 1024.0)
-    receive_mib_per_s = mib_received / receive_span if receive_span > 0.0 else 0.0
-    wall_mib_per_s = mib_received / metrics.wall_seconds
-    receive_fps = len(samples) / receive_span if receive_span > 0.0 else 0.0
+    samples = [latency for latency, _, _ in pairs]
+    receive_times = [received for _, received, _ in pairs]
+    span = max(0.000001, max(receive_times) - min(receive_times)) if receive_times else 0.0
+    received_mib = len(samples) * payload_size / (1024.0 * 1024.0)
     return PhaseSummary(
-        subscriber_count=subscriber_count,
-        expected_frames=expected_frames,
+        subscriber_count=len(subscriber_results),
+        expected_frames=frame_count * len(subscriber_results),
         received_frames=len(samples),
-        valid_frames=valid_frames,
-        mean_latency_ms=statistics.mean(samples),
-        median_latency_ms=statistics.median(samples),
-        min_latency_ms=min(samples),
-        max_latency_ms=max(samples),
-        max_latency_after_first_ms=max(samples_after_first) if samples_after_first else 0.0,
-        receive_rate_fps=receive_fps,
-        receive_throughput_mib_s=receive_mib_per_s,
-        wall_throughput_mib_s=wall_mib_per_s,
+        valid_frames=sum(1 for _, _, valid in pairs if valid),
+        mean_latency_ms=statistics.mean(samples) if samples else 0.0,
+        median_latency_ms=statistics.median(samples) if samples else 0.0,
+        min_latency_ms=min(samples) if samples else 0.0,
+        max_latency_ms=max(samples) if samples else 0.0,
+        receive_rate_fps=len(samples) / span if span else 0.0,
+        receive_throughput_mib_s=received_mib / span if span else 0.0,
+        wall_throughput_mib_s=received_mib / metrics.wall_seconds,
         cpu_seconds=metrics.cpu_seconds,
         wall_seconds=metrics.wall_seconds,
         cpu_percent=metrics.cpu_percent,
@@ -476,162 +478,27 @@ def summarize_phase(
 
 
 def print_summary_table(normal: PhaseSummary, shm: PhaseSummary) -> None:
-    normal_after_1s = normal.after_1s
-    shm_after_1s = shm.after_1s
-
-    def optional_frames(summary: PhaseSummary) -> str:
-        return 'n/a' if summary.expected_frames is None else f'{summary.expected_frames}'
-
-    def optional_float(value: float, unit: str, precision: int = 3) -> str:
-        if value <= 0.0:
-            return 'n/a'
-        return f'{value:.{precision}f} {unit}'
-
-    def optional_rate(value: float, unit: str) -> str:
-        if value <= 0.0:
-            return 'n/a'
-        return f'{value:.1f} {unit}'
-
     rows = [
-        (
-            'Subscribers',
-            f'{normal.subscriber_count}',
-            f'{shm.subscriber_count}',
-            f'{normal_after_1s.subscriber_count}' if normal_after_1s else 'n/a',
-            f'{shm_after_1s.subscriber_count}' if shm_after_1s else 'n/a',
-        ),
-        (
-            'Expected delivered frames',
-            optional_frames(normal),
-            optional_frames(shm),
-            optional_frames(normal_after_1s) if normal_after_1s else 'n/a',
-            optional_frames(shm_after_1s) if shm_after_1s else 'n/a',
-        ),
-        (
-            'Received frames',
-            f'{normal.received_frames}',
-            f'{shm.received_frames}',
-            f'{normal_after_1s.received_frames}' if normal_after_1s else 'n/a',
-            f'{shm_after_1s.received_frames}' if shm_after_1s else 'n/a',
-        ),
-        (
-            'Valid frames',
-            f'{normal.valid_frames} / {normal.received_frames}',
-            f'{shm.valid_frames} / {shm.received_frames}',
-            f'{normal_after_1s.valid_frames} / {normal_after_1s.received_frames}'
-            if normal_after_1s else 'n/a',
-            f'{shm_after_1s.valid_frames} / {shm_after_1s.received_frames}'
-            if shm_after_1s else 'n/a',
-        ),
-        (
-            'Mean latency',
-            f'{normal.mean_latency_ms:.3f} ms',
-            f'{shm.mean_latency_ms:.3f} ms',
-            optional_float(normal_after_1s.mean_latency_ms, 'ms') if normal_after_1s else 'n/a',
-            optional_float(shm_after_1s.mean_latency_ms, 'ms') if shm_after_1s else 'n/a',
-        ),
-        (
-            'Median latency',
-            f'{normal.median_latency_ms:.3f} ms',
-            f'{shm.median_latency_ms:.3f} ms',
-            optional_float(normal_after_1s.median_latency_ms, 'ms') if normal_after_1s else 'n/a',
-            optional_float(shm_after_1s.median_latency_ms, 'ms') if shm_after_1s else 'n/a',
-        ),
-        (
-            'Min latency',
-            f'{normal.min_latency_ms:.3f} ms',
-            f'{shm.min_latency_ms:.3f} ms',
-            optional_float(normal_after_1s.min_latency_ms, 'ms') if normal_after_1s else 'n/a',
-            optional_float(shm_after_1s.min_latency_ms, 'ms') if shm_after_1s else 'n/a',
-        ),
-        (
-            'Max latency',
-            f'{normal.max_latency_ms:.3f} ms',
-            f'{shm.max_latency_ms:.3f} ms',
-            optional_float(normal_after_1s.max_latency_ms, 'ms') if normal_after_1s else 'n/a',
-            optional_float(shm_after_1s.max_latency_ms, 'ms') if shm_after_1s else 'n/a',
-        ),
-        (
-            'Max latency after first',
-            f'{normal.max_latency_after_first_ms:.3f} ms',
-            f'{shm.max_latency_after_first_ms:.3f} ms',
-            optional_float(normal_after_1s.max_latency_after_first_ms, 'ms')
-            if normal_after_1s else 'n/a',
-            optional_float(shm_after_1s.max_latency_after_first_ms, 'ms')
-            if shm_after_1s else 'n/a',
-        ),
-        (
-            'Receive rate',
-            f'{normal.receive_rate_fps:.1f} fps',
-            f'{shm.receive_rate_fps:.1f} fps',
-            optional_rate(normal_after_1s.receive_rate_fps, 'fps') if normal_after_1s else 'n/a',
-            optional_rate(shm_after_1s.receive_rate_fps, 'fps') if shm_after_1s else 'n/a',
-        ),
-        (
-            'Receive throughput',
-            f'{normal.receive_throughput_mib_s:.1f} MiB/s',
-            f'{shm.receive_throughput_mib_s:.1f} MiB/s',
-            optional_rate(normal_after_1s.receive_throughput_mib_s, 'MiB/s')
-            if normal_after_1s else 'n/a',
-            optional_rate(shm_after_1s.receive_throughput_mib_s, 'MiB/s')
-            if shm_after_1s else 'n/a',
-        ),
-        (
-            'Wall throughput',
-            f'{normal.wall_throughput_mib_s:.1f} MiB/s',
-            f'{shm.wall_throughput_mib_s:.1f} MiB/s',
-            'n/a',
-            'n/a',
-        ),
-        (
-            'CPU time / wall time',
-            f'{normal.cpu_seconds:.3f} s / {normal.wall_seconds:.3f} s',
-            f'{shm.cpu_seconds:.3f} s / {shm.wall_seconds:.3f} s',
-            'n/a',
-            'n/a',
-        ),
-        ('CPU percent', f'{normal.cpu_percent:.1f}%', f'{shm.cpu_percent:.1f}%', 'n/a', 'n/a'),
-        (
-            'Max RSS, benchmark process',
-            f'{normal.self_max_rss_kib} KiB',
-            f'{shm.self_max_rss_kib} KiB',
-            'n/a',
-            'n/a',
-        ),
-        (
-            'Max RSS, child processes',
-            f'{normal.children_max_rss_kib} KiB',
-            f'{shm.children_max_rss_kib} KiB',
-            'n/a',
-            'n/a',
-        ),
+        ('Subscribers', lambda s: str(s.subscriber_count)),
+        ('Expected delivered frames', lambda s: str(s.expected_frames)),
+        ('Received frames', lambda s: str(s.received_frames)),
+        ('Valid frames', lambda s: f'{s.valid_frames} / {s.received_frames}'),
+        ('Mean latency', lambda s: f'{s.mean_latency_ms:.3f} ms'),
+        ('Median latency', lambda s: f'{s.median_latency_ms:.3f} ms'),
+        ('Min latency', lambda s: f'{s.min_latency_ms:.3f} ms'),
+        ('Max latency', lambda s: f'{s.max_latency_ms:.3f} ms'),
+        ('Receive rate', lambda s: f'{s.receive_rate_fps:.1f} fps'),
+        ('Receive throughput', lambda s: f'{s.receive_throughput_mib_s:.1f} MiB/s'),
+        ('Wall throughput', lambda s: f'{s.wall_throughput_mib_s:.1f} MiB/s'),
+        ('CPU time / wall time', lambda s: f'{s.cpu_seconds:.3f} s / {s.wall_seconds:.3f} s'),
+        ('CPU percent', lambda s: f'{s.cpu_percent:.1f}%'),
+        ('Max RSS, benchmark process', lambda s: f'{s.self_max_rss_kib} KiB'),
+        ('Max RSS, child processes', lambda s: f'{s.children_max_rss_kib} KiB'),
     ]
-
-    print()
-    headers = (
-        'Metric',
-        'Normal full',
-        'SHM full',
-        'Normal after 1s',
-        'SHM after 1s',
-    )
-    column_widths = [
-        max(len(headers[index]), *(len(row[index]) for row in rows))
-        for index in range(len(headers))
-    ]
-    print('| ' + ' | '.join(
-        f'{header:<{column_widths[index]}}' if index == 0 else f'{header:>{column_widths[index]}}'
-        for index, header in enumerate(headers)
-    ) + ' |')
-    print('| ' + ' | '.join(
-        '-' * column_widths[index] if index == 0 else f'{"-" * (column_widths[index] - 1)}:'
-        for index in range(len(headers))
-    ) + ' |')
-    for row in rows:
-        print('| ' + ' | '.join(
-            f'{value:<{column_widths[index]}}' if index == 0 else f'{value:>{column_widths[index]}}'
-            for index, value in enumerate(row)
-        ) + ' |')
+    print('\n| Metric | Normal | SHM |')
+    print('| --- | ---: | ---: |')
+    for label, render in rows:
+        print(f'| {label} | {render(normal)} | {render(shm)} |')
     print()
 
 
@@ -673,6 +540,8 @@ def main() -> None:
     parser.add_argument('--rate-hz', type=float, default=120.0)
     parser.add_argument('--timeout', type=float, default=20.0)
     parser.add_argument('--subscribers', type=int, default=1)
+    parser.add_argument('--warmup-frames', type=int, default=3)
+    parser.add_argument('--warmup-pause', type=float, default=1.0)
     parser.add_argument('--subscriber-worker', action='store_true')
     parser.add_argument('--mode', choices=['normal', 'shm'], default='normal')
     parser.add_argument('--subscriber-index', type=int, default=0)
@@ -682,10 +551,13 @@ def main() -> None:
         return
     if args.subscribers < 1:
         parser.error('--subscribers must be at least 1')
+    if args.warmup_frames < 0 or args.warmup_pause < 0:
+        parser.error('warm-up count and pause must be nonnegative')
 
-    os.environ.setdefault('ROS_LOG_DIR', '/tmp/shm_sensor_transport_benchmark_logs')
+    os.environ.setdefault('ROS_LOG_DIR', str(Path.cwd() / 'log/shm_benchmark'))
     normal_metrics, normal_results = run_launch_phase(
-        make_container('normal', args.frames, args.payload_size, args.rate_hz),
+        make_container('normal', args.frames, args.payload_size, args.rate_hz,
+                       args.warmup_frames, args.warmup_pause),
         'normal',
         args.subscribers,
         args.frames,
@@ -699,16 +571,10 @@ def main() -> None:
         args.payload_size,
         normal_metrics,
     )
-    normal_summary.after_1s = summarize_phase(
-        normal_results,
-        args.frames,
-        args.payload_size,
-        normal_metrics,
-        cutoff_seconds=1.0,
-    )
 
     shm_metrics, shm_results = run_launch_phase(
-        make_container('shm', args.frames, args.payload_size, args.rate_hz),
+        make_container('shm', args.frames, args.payload_size, args.rate_hz,
+                       args.warmup_frames, args.warmup_pause),
         'shm',
         args.subscribers,
         args.frames,
@@ -721,13 +587,6 @@ def main() -> None:
         args.frames,
         args.payload_size,
         shm_metrics,
-    )
-    shm_summary.after_1s = summarize_phase(
-        shm_results,
-        args.frames,
-        args.payload_size,
-        shm_metrics,
-        cutoff_seconds=1.0,
     )
     print_summary_table(normal_summary, shm_summary)
 

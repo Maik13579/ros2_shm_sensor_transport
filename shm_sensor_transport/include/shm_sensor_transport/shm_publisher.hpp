@@ -13,29 +13,24 @@
 
 #pragma once
 
-#include <algorithm>
 #include <cstdint>
 #include <stdexcept>
 #include <string>
 #include <utility>
 
 #include <rclcpp/rclcpp.hpp>
-#include <sensor_msgs/msg/compressed_image.hpp>
-#include <sensor_msgs/msg/image.hpp>
-#include <sensor_msgs/msg/point_cloud2.hpp>
+#include <shm_transport/shm_publisher.hpp>
 
 #include "shm_sensor_transport/qos_utils.hpp"
 #include "shm_sensor_transport/shm_message_traits.hpp"
-#include "shm_sensor_transport/shm_name.hpp"
-#include "shm_sensor_transport/shm_ring_buffer.hpp"
 
 namespace shm_sensor_transport
 {
 
-/// @brief Optional settings for C++ shared-memory publishers.
+/// Sensor publication settings; allocation and synchronization belong to shm_transport.
 struct ShmPublisherOptions
 {
-  std::string shm_name;
+  std::string name_prefix{"ros2_shm_sensor"};
   int slot_count{8};
   std::uint64_t slot_size_bytes{0};
   bool allow_resize{false};
@@ -51,7 +46,7 @@ enum class ShmPublishError
   WriteFailed,
 };
 
-/// @brief Publish normal ROS sensor messages through a POSIX shared-memory ring.
+/// Publish sensor data and its layout through the generic SHM transport.
 template<typename SensorMessageT>
 class ShmPublisher
 {
@@ -59,151 +54,74 @@ public:
   using Traits = ShmMessageTraits<SensorMessageT>;
   using MetadataMessage = typename Traits::MetadataMessage;
 
-  ShmPublisher(
-    rclcpp::Node * node,
-    const std::string & topic,
-    ShmPublisherOptions options = {})
-  : node_(node),
-    topic_(topic),
-    metadata_topic_(resolve_metadata_topic(topic)),
-    options_(std::move(options))
-  {
-    if (node_ == nullptr) {
-      throw std::invalid_argument("node must not be null");
-    }
-    if (options_.slot_count <= 0) {
-      throw std::invalid_argument("slot_count must be positive");
-    }
-    metadata_publisher_ = node_->create_publisher<MetadataMessage>(metadata_topic_, options_.qos);
-  }
+  template<typename NodeT>
+  ShmPublisher(NodeT * node, const std::string & topic, ShmPublisherOptions options = {})
+  : logger_(checked_node(node).get_logger()), clock_(node->get_clock()),
+    warn_on_failure_(options.warn_on_oversized_frame),
+    transport_(*node, topic, transport_options(options)) {}
 
-  ~ShmPublisher()
-  {
-    ring_.unlink();
-    ring_.close();
-  }
-
-  ShmPublisher(const ShmPublisher &) = delete;
-  ShmPublisher & operator=(const ShmPublisher &) = delete;
-
-  /// @brief Write one sensor payload into shared memory and publish its metadata.
   bool publish(const SensorMessageT & msg)
   {
     last_error_ = ShmPublishError::None;
-    last_error_message_.clear();
-
-    const auto & payload = Traits::payload(msg);
-    const auto payload_size = static_cast<std::uint64_t>(payload.size());
-    if (!ensure_buffer(payload_size)) {
-      return false;
+    try {
+      transport_.publish(Traits::payload(msg), Traits::encode(msg));
+      return true;
+    } catch (const std::length_error & error) {
+      last_error_ = ShmPublishError::Oversized;
+      warn(error.what());
+    } catch (const std::exception & error) {
+      last_error_ = transport_.is_open() ?
+        ShmPublishError::WriteFailed : ShmPublishError::CreateFailed;
+      RCLCPP_ERROR(logger_, "Sensor SHM publication failed: %s", error.what());
     }
-
-    const auto write = ring_.write(payload.data(), payload.size());
-    if (!write.success) {
-      last_error_ = ShmPublishError::WriteFailed;
-      last_error_message_ = write.message;
-      if (options_.warn_on_oversized_frame) {
-        RCLCPP_WARN_THROTTLE(
-          node_->get_logger(), *node_->get_clock(), 5000, "%s", write.message.c_str());
-      }
-      return false;
-    }
-
-    metadata_publisher_->publish(Traits::encode(msg, ring_, write));
-    return true;
+    return false;
   }
 
-  typename rclcpp::Publisher<MetadataMessage>::SharedPtr metadata_publisher() const
+  void close() {transport_.close();}
+  rclcpp::PublisherBase::SharedPtr metadata_publisher() const
   {
-    return metadata_publisher_;
+    return transport_.metadata_publisher();
   }
-
-  const std::string & metadata_topic() const noexcept
-  {
-    return metadata_topic_;
-  }
-
-  const std::string & shm_name() const noexcept
-  {
-    return ring_.name();
-  }
-
-  bool is_open() const noexcept
-  {
-    return ring_.is_open();
-  }
-
-  std::uint32_t slot_count() const noexcept
-  {
-    return ring_.slot_count();
-  }
-
-  std::uint64_t slot_size() const noexcept
-  {
-    return ring_.slot_size();
-  }
-
-  std::uint64_t total_size() const noexcept
-  {
-    return ring_.total_size();
-  }
-
-  ShmPublishError last_error() const noexcept
-  {
-    return last_error_;
-  }
+  std::string metadata_topic() const {return transport_.metadata_topic();}
+  std::string shm_name() const {return transport_.shm_name();}
+  bool is_open() const {return transport_.is_open();}
+  std::uint32_t slot_count() const {return transport_.slot_count();}
+  std::uint64_t slot_size() const {return transport_.slot_size();}
+  std::uint64_t total_size() const {return transport_.total_size();}
+  ShmPublishError last_error() const {return last_error_;}
 
 private:
-  bool ensure_buffer(const std::uint64_t payload_size)
+  template<typename NodeT>
+  static NodeT & checked_node(NodeT * node)
   {
-    if (ring_.is_open() && payload_size <= ring_.slot_size()) {
-      return true;
-    }
-    if (ring_.is_open() && !options_.allow_resize) {
-      last_error_ = ShmPublishError::Oversized;
-      last_error_message_ = "payload is larger than the configured slot size";
-      if (options_.warn_on_oversized_frame) {
-        RCLCPP_WARN_THROTTLE(
-          node_->get_logger(), *node_->get_clock(), 5000,
-          "Payload is %zu bytes, larger than shared-memory slot size %zu",
-          static_cast<std::size_t>(payload_size), static_cast<std::size_t>(ring_.slot_size()));
-      }
-      return false;
-    }
-
-    const auto slot_size = options_.slot_size_bytes == 0U ? payload_size : options_.slot_size_bytes;
-    if (slot_size == 0U || payload_size > slot_size) {
-      last_error_ = ShmPublishError::Oversized;
-      last_error_message_ = "payload is larger than the configured slot size";
-      return false;
-    }
-
-    const auto shm_name = options_.shm_name.empty() ?
-      make_shared_memory_name(topic_) :
-      normalize_shared_memory_name(options_.shm_name);
-    try {
-      ring_.create(shm_name, static_cast<std::uint32_t>(options_.slot_count), slot_size);
-    } catch (const std::exception & error) {
-      last_error_ = ShmPublishError::CreateFailed;
-      last_error_message_ = error.what();
-      RCLCPP_ERROR(node_->get_logger(), "Failed to create shared memory: %s", error.what());
-      return false;
-    }
-
-    RCLCPP_INFO(
-      node_->get_logger(), "Created shared-memory ring %s with %d slots of %zu bytes",
-      ring_.name().c_str(), options_.slot_count, static_cast<std::size_t>(slot_size));
-    return true;
+    if (node == nullptr) {throw std::invalid_argument("node must not be null");}
+    return *node;
   }
 
-  rclcpp::Node * node_;
-  std::string topic_;
-  std::string metadata_topic_;
-  ShmPublisherOptions options_;
-  ShmRingBuffer ring_;
+  static shm_transport::ShmPublisherOptions transport_options(const ShmPublisherOptions & options)
+  {
+    if (options.slot_count <= 0) {throw std::invalid_argument("slot_count must be positive");}
+    shm_transport::ShmPublisherOptions result;
+    result.ring.slot_count = static_cast<std::uint32_t>(options.slot_count);
+    result.ring.slot_size_bytes = options.slot_size_bytes;
+    result.ring.allow_resize = options.allow_resize;
+    result.ring.name_prefix = options.name_prefix;
+    result.qos = options.qos;
+    return result;
+  }
+
+  void warn(const char * message)
+  {
+    if (warn_on_failure_) {
+      RCLCPP_WARN_THROTTLE(logger_, *clock_, 5000, "%s", message);
+    }
+  }
+
+  rclcpp::Logger logger_;
+  rclcpp::Clock::SharedPtr clock_;
+  bool warn_on_failure_;
+  shm_transport::ShmPublisher<MetadataMessage> transport_;
   ShmPublishError last_error_{ShmPublishError::None};
-  std::string last_error_message_;
-  typename rclcpp::Publisher<MetadataMessage>::SharedPtr metadata_publisher_;
 };
 
 using ShmCompressedImagePublisher = ShmPublisher<sensor_msgs::msg::CompressedImage>;

@@ -19,10 +19,15 @@
 
 #include <image_transport/publisher_plugin.hpp>
 #include <image_transport/subscriber_plugin.hpp>
+#if __has_include(<image_transport/node_interfaces.hpp>)
+#include <image_transport/node_interfaces.hpp>
+#define SHM_IMAGE_NODE_INTERFACES
+#endif
 #include <pluginlib/class_list_macros.hpp>
 #include <rclcpp/rclcpp.hpp>
 #include <sensor_msgs/msg/image.hpp>
 
+#include "shm_sensor_transport/node_context.hpp"
 #include "shm_sensor_transport/shm_publisher.hpp"
 #include "shm_sensor_transport/shm_subscriber.hpp"
 
@@ -47,25 +52,27 @@ std::string parameter_prefix(const std::string & base_topic)
   return prefix;
 }
 
-template<typename T>
-T declare_or_get_parameter(rclcpp::Node & node, const std::string & name, const T & default_value)
+template<typename T, typename NodeT>
+T declare_or_get_parameter(NodeT & node, const std::string & name, const T & default_value)
 {
   try {
-    return node.declare_parameter<T>(name, default_value);
+    return node.template declare_parameter<T>(name, default_value);
   } catch (const rclcpp::exceptions::ParameterAlreadyDeclaredException &) {
-    return node.get_parameter(name).get_value<T>();
+    return node.get_parameter(name).template get_value<T>();
   }
 }
 
+template<typename NodeT>
 shm_sensor_transport::ShmPublisherOptions publisher_options(
-  rclcpp::Node & node,
+  NodeT & node,
   const std::string & base_topic,
   const rmw_qos_profile_t & custom_qos)
 {
   const auto prefix = parameter_prefix(base_topic);
   shm_sensor_transport::ShmPublisherOptions options;
   options.qos = make_qos(custom_qos);
-  options.shm_name = declare_or_get_parameter<std::string>(node, prefix + ".shm_name", "");
+  options.name_prefix = declare_or_get_parameter<std::string>(node, prefix + ".name_prefix",
+        "ros2_shm_sensor");
   options.slot_count = declare_or_get_parameter<int>(node, prefix + ".slot_count", 8);
   const auto slot_size = declare_or_get_parameter<std::int64_t>(
     node, prefix + ".slot_size_bytes", 0);
@@ -76,8 +83,9 @@ shm_sensor_transport::ShmPublisherOptions publisher_options(
   return options;
 }
 
+template<typename NodeT>
 shm_sensor_transport::ShmSubscriberOptions subscriber_options(
-  rclcpp::Node & node,
+  NodeT & node,
   const std::string & base_topic,
   const rmw_qos_profile_t & custom_qos)
 {
@@ -128,6 +136,15 @@ public:
   }
 
 protected:
+#ifdef SHM_IMAGE_NODE_INTERFACES
+  void advertiseImpl(
+    image_transport::RequiredInterfaces interfaces, const std::string & base_topic,
+    rclcpp::QoS qos, rclcpp::PublisherOptions options) override
+  {
+    shm_sensor_transport::NodeContext node(interfaces, std::move(options));
+    advertise_shm(&node, base_topic, qos.get_rmw_qos_profile());
+  }
+#endif
   void advertiseImpl(
     rclcpp::Node * node,
     const std::string & base_topic,
@@ -146,8 +163,9 @@ protected:
   }
 
 private:
+  template<typename NodeT>
   void advertise_shm(
-    rclcpp::Node * node,
+    NodeT * node,
     const std::string & base_topic,
     rmw_qos_profile_t custom_qos)
   {
@@ -182,14 +200,23 @@ public:
   }
 
 protected:
+#ifdef SHM_IMAGE_NODE_INTERFACES
+  void subscribeImpl(
+    image_transport::RequiredInterfaces interfaces, const std::string & base_topic,
+    const Callback & callback, rclcpp::QoS qos, rclcpp::SubscriptionOptions options) override
+  {
+    shm_sensor_transport::NodeContext node(interfaces);
+    subscribe_shm(&node, base_topic, callback, qos.get_rmw_qos_profile(), std::move(options));
+  }
+#endif
   void subscribeImpl(
     rclcpp::Node * node,
     const std::string & base_topic,
     const Callback & callback,
     rmw_qos_profile_t custom_qos,
-    rclcpp::SubscriptionOptions /*options*/) override
+    rclcpp::SubscriptionOptions options) override
   {
-    subscribe_shm(node, base_topic, callback, custom_qos);
+    subscribe_shm(node, base_topic, callback, custom_qos, std::move(options));
   }
 
   void subscribeImpl(
@@ -202,12 +229,15 @@ protected:
   }
 
 private:
+  template<typename NodeT>
   void subscribe_shm(
-    rclcpp::Node * node,
+    NodeT * node,
     const std::string & base_topic,
     const Callback & callback,
-    rmw_qos_profile_t custom_qos)
+    rmw_qos_profile_t custom_qos, rclcpp::SubscriptionOptions subscription_options = {})
   {
+    auto options = subscriber_options(*node, base_topic, custom_qos);
+    options.subscription_options = std::move(subscription_options);
     subscriber_ = std::make_unique<shm_sensor_transport::ShmImageSubscriber>(
       node,
       base_topic,
@@ -217,7 +247,7 @@ private:
       {
         callback(sensor_msgs::msg::Image::ConstSharedPtr(std::move(msg)));
       },
-      subscriber_options(*node, base_topic, custom_qos));
+      options);
   }
 
   std::unique_ptr<shm_sensor_transport::ShmImageSubscriber> subscriber_;

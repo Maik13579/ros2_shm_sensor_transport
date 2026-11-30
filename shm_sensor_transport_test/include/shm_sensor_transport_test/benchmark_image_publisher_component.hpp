@@ -42,6 +42,11 @@ private:
   int frame_count_{100};
   int payload_size_{0};
   int published_frames_{0};
+  int warmup_frames_{0};
+  int warmup_published_{0};
+  rclcpp::Duration warmup_pause_{0, 0};
+  rclcpp::Time warmup_finished_;
+  bool measurement_started_{false};
   rclcpp::Publisher<sensor_msgs::msg::Image>::SharedPtr publisher_;
   rclcpp::TimerBase::SharedPtr timer_;
 };

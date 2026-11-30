@@ -17,7 +17,7 @@ package_name = 'shm_sensor_transport_test'
 
 setup(
     name=package_name,
-    version='0.1.0',
+    version='1.0.0',
     packages=find_packages(exclude=['test']),
     data_files=[
         ('share/ament_index/resource_index/packages', [f'resource/{package_name}']),
@@ -30,7 +30,7 @@ setup(
     maintainer_email='maik.knof@gmx.de',
     description='Integration tests and benchmarks for shm_sensor_transport.',
     license='Apache-2.0',
-    tests_require=['pytest'],
+    extras_require={'test': ['pytest']},
     entry_points={
         'console_scripts': [
             'benchmark_image_transport = shm_sensor_transport_test.benchmark_image_transport:main',

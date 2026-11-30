@@ -23,25 +23,24 @@ find_package(rclcpp REQUIRED)
 find_package(rclcpp_components REQUIRED)
 find_package(sensor_msgs REQUIRED)
 find_package(shm_sensor_transport_interfaces REQUIRED)
+find_package(shm_transport REQUIRED)
 
 add_library(${PROJECT_NAME} SHARED
   src/parameter_utils.cpp
   src/qos_utils.cpp
-  src/shm_handle.cpp
-  src/shm_name.cpp
-  src/shm_ring_buffer.cpp
-  src/shm_subscriber.cpp
 )
 target_compile_features(${PROJECT_NAME} PUBLIC cxx_std_17)
 target_include_directories(${PROJECT_NAME} PUBLIC
   $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
   $<INSTALL_INTERFACE:include>
 )
-ament_target_dependencies(${PROJECT_NAME}
-  rclcpp
-  sensor_msgs
-  shm_sensor_transport_interfaces
+target_link_libraries(${PROJECT_NAME} PUBLIC
+  rclcpp::rclcpp
+  ${sensor_msgs_TARGETS}
+  ${shm_sensor_transport_interfaces_TARGETS}
 )
+
+target_link_libraries(${PROJECT_NAME} PUBLIC shm_transport::shm_transport)
 
 add_library(${PROJECT_NAME}_components SHARED
   src/shm_compressed_image_relay_component.cpp
@@ -50,12 +49,12 @@ add_library(${PROJECT_NAME}_components SHARED
   src/register_components.cpp
 )
 target_compile_features(${PROJECT_NAME}_components PUBLIC cxx_std_17)
-target_link_libraries(${PROJECT_NAME}_components ${PROJECT_NAME})
-ament_target_dependencies(${PROJECT_NAME}_components
-  rclcpp
-  rclcpp_components
-  sensor_msgs
-  shm_sensor_transport_interfaces
+target_link_libraries(${PROJECT_NAME}_components PUBLIC ${PROJECT_NAME})
+target_link_libraries(${PROJECT_NAME}_components PUBLIC
+  rclcpp::rclcpp
+  rclcpp_components::component
+  ${sensor_msgs_TARGETS}
+  ${shm_sensor_transport_interfaces_TARGETS}
 )
 
 rclcpp_components_register_nodes(${PROJECT_NAME}_components
@@ -78,25 +77,16 @@ if(BUILD_TESTING)
   find_package(ament_lint_auto REQUIRED)
   ament_lint_auto_find_test_dependencies()
 
-  ament_add_gtest(test_shm_name test/test_shm_name.cpp)
-  target_link_libraries(test_shm_name ${PROJECT_NAME})
-
-  ament_add_gtest(test_shm_ring_buffer test/test_shm_ring_buffer.cpp)
-  target_link_libraries(test_shm_ring_buffer ${PROJECT_NAME})
-
-  ament_add_gtest(test_shm_handle test/test_shm_handle.cpp)
-  target_link_libraries(test_shm_handle ${PROJECT_NAME})
-
   ament_add_gtest(test_shm_subscriber test/test_shm_subscriber.cpp)
   target_link_libraries(test_shm_subscriber ${PROJECT_NAME})
 
   ament_add_gtest(test_shm_publisher test/test_shm_publisher.cpp)
   target_link_libraries(test_shm_publisher ${PROJECT_NAME} ${PROJECT_NAME}_components)
   set_tests_properties(test_shm_publisher PROPERTIES
-    ENVIRONMENT "RMW_IMPLEMENTATION=rmw_fastrtps_cpp;ROS_LOG_DIR=/tmp/shm_sensor_transport_test_logs"
+    ENVIRONMENT "RMW_IMPLEMENTATION=rmw_fastrtps_cpp;ROS_LOG_DIR=${CMAKE_CURRENT_BINARY_DIR}/ros_logs"
   )
 endif()
 
 ament_export_targets(export_${PROJECT_NAME} HAS_LIBRARY_TARGET)
-ament_export_dependencies(rclcpp rclcpp_components sensor_msgs shm_sensor_transport_interfaces)
+ament_export_dependencies(rclcpp rclcpp_components sensor_msgs shm_sensor_transport_interfaces shm_transport)
 ament_package()

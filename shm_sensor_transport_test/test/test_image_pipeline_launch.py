@@ -64,7 +64,7 @@ def make_container(mode: str):
                 name='shm_pipeline_relay',
                 parameters=[{
                     'common.input_topic': SHM_TOPIC,
-                    'common.shm_name': '/ros2_shm_pipeline_test',
+                    'common.name_prefix': 'ros2_shm_pipeline_test',
                     'common.slot_count': 4,
                     'common.slot_size_bytes': PAYLOAD_SIZE,
                     'common.publish_status': False,

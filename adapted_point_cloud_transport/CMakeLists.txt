@@ -16,10 +16,10 @@ target_include_directories(${PROJECT_NAME} INTERFACE
   $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
   $<INSTALL_INTERFACE:include/${PROJECT_NAME}>
 )
-ament_target_dependencies(${PROJECT_NAME} INTERFACE
-  point_cloud_transport
-  rclcpp
-  sensor_msgs
+target_link_libraries(${PROJECT_NAME} INTERFACE
+  point_cloud_transport::point_cloud_transport
+  rclcpp::rclcpp
+  ${sensor_msgs_TARGETS}
 )
 
 install(DIRECTORY include/ DESTINATION include/${PROJECT_NAME})
@@ -35,13 +35,13 @@ if(BUILD_TESTING)
   ament_add_gtest(test_adapted_point_cloud_transport test/test_adapted_point_cloud_transport.cpp)
   if(TARGET test_adapted_point_cloud_transport)
     target_link_libraries(test_adapted_point_cloud_transport ${PROJECT_NAME})
-    ament_target_dependencies(test_adapted_point_cloud_transport
-      point_cloud_transport
-      rclcpp
-      sensor_msgs
+    target_link_libraries(test_adapted_point_cloud_transport
+      point_cloud_transport::point_cloud_transport
+      rclcpp::rclcpp
+      ${sensor_msgs_TARGETS}
     )
     set_tests_properties(test_adapted_point_cloud_transport PROPERTIES
-      ENVIRONMENT "RMW_IMPLEMENTATION=rmw_fastrtps_cpp;ROS_LOG_DIR=/tmp/adapted_point_cloud_transport_test_logs"
+      ENVIRONMENT "RMW_IMPLEMENTATION=rmw_fastrtps_cpp;ROS_LOG_DIR=${CMAKE_CURRENT_BINARY_DIR}/ros_logs"
     )
   endif()
 endif()

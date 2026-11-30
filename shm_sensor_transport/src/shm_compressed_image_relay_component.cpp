@@ -29,7 +29,7 @@ ShmCompressedImageRelayComponent::ShmCompressedImageRelayComponent(
     params_.use_sensor_data_qos, params_.reliable, params_.depth);
 
   ShmPublisherOptions publisher_options;
-  publisher_options.shm_name = params_.shm_name;
+  publisher_options.name_prefix = params_.name_prefix;
   publisher_options.slot_count = params_.slot_count;
   publisher_options.slot_size_bytes = params_.slot_size_bytes;
   publisher_options.allow_resize = params_.allow_resize;
@@ -73,9 +73,7 @@ void ShmCompressedImageRelayComponent::image_callback(
 
   if (!shm_publisher_->publish(*msg)) {
     ++dropped_frames_;
-    if (shm_publisher_->last_error() == ShmPublishError::Oversized ||
-      shm_publisher_->last_error() == ShmPublishError::WriteFailed)
-    {
+    if (shm_publisher_->last_error() == ShmPublishError::Oversized) {
       ++oversized_frames_;
     }
     return;

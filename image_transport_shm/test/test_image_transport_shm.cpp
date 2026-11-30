@@ -40,7 +40,6 @@ class ImageTransportShmFixture : public ::testing::Test
 protected:
   static void SetUpTestSuite()
   {
-    ::setenv("ROS_LOG_DIR", "/tmp/image_transport_shm_test_logs", 1);
     ::setenv("RMW_IMPLEMENTATION", "rmw_fastrtps_cpp", 1);
     if (!rclcpp::ok()) {
       rclcpp::init(0, nullptr);
@@ -185,5 +184,5 @@ TEST_F(ImageTransportShmFixture, PublishesAndSubscribesThroughImageTransport)
   EXPECT_EQ(received->encoding, image.encoding);
   EXPECT_EQ(received->step, image.step);
   EXPECT_EQ(received->data, image.data);
-  EXPECT_EQ(meta->slot_size, 32U);
+  EXPECT_EQ(meta->payload.payload_size, received->data.size());
 }

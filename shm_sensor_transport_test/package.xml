@@ -1,7 +1,7 @@
 <?xml version="1.0"?>
 <package format="3">
   <name>shm_sensor_transport_test</name>
-  <version>0.1.0</version>
+  <version>1.0.0</version>
   <description>Integration tests and benchmarks for shm_sensor_transport.</description>
   <maintainer email="maik.knof@gmx.de">Maik Knof</maintainer>
   <license>Apache-2.0</license>
@@ -20,6 +20,10 @@
   <exec_depend>shm_sensor_transport_py</exec_depend>
 
   <test_depend>ament_cmake_pytest</test_depend>
+  <test_depend>shm_sensor_transport</test_depend>
+  <test_depend>shm_transport_py</test_depend>
+  <test_depend>rmw_fastrtps_cpp</test_depend>
+  <exec_depend>launch</exec_depend>
   <exec_depend>launch_testing</exec_depend>
   <exec_depend>launch_ros</exec_depend>
 

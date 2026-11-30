@@ -18,116 +18,83 @@
 #include <functional>
 #include <memory>
 #include <optional>
+#include <stdexcept>
 #include <string>
+#include <vector>
 #include <utility>
 
-#include <rclcpp/rclcpp.hpp>
-#include <sensor_msgs/msg/compressed_image.hpp>
-#include <sensor_msgs/msg/image.hpp>
-#include <sensor_msgs/msg/point_cloud2.hpp>
+#include <shm_transport/shm_subscriber.hpp>
 
 #include "shm_sensor_transport/qos_utils.hpp"
-#include "shm_sensor_transport/shm_handle.hpp"
 #include "shm_sensor_transport/shm_message_traits.hpp"
 
 namespace shm_sensor_transport
 {
 
-/// @brief Optional settings for C++ shared-memory subscribers.
 struct ShmSubscriberOptions
 {
   rclcpp::QoS qos{make_metadata_qos(true, false, 1)};
   double rate_limit_hz{0.0};
+  rclcpp::SubscriptionOptions subscription_options;
 };
 
-/// @brief Subscribe to shared-memory metadata and invoke callbacks with normal sensor messages.
+/// Decode owned SHM bytes into normal sensor messages before application callbacks.
 template<typename SensorMessageT>
 class ShmSubscriber
 {
 public:
   using Traits = ShmMessageTraits<SensorMessageT>;
   using MetadataMessage = typename Traits::MetadataMessage;
-  using Callback = std::function<void (std::unique_ptr<SensorMessageT>, const MetadataMessage &)>;
+  using Callback = std::function<void(std::unique_ptr<SensorMessageT>, const MetadataMessage &)>;
 
+  template<typename NodeT>
   ShmSubscriber(
-    rclcpp::Node * node,
-    const std::string & topic,
-    Callback callback,
-    ShmSubscriberOptions options = {})
-  : node_(node),
-    callback_(std::move(callback)),
-    metadata_topic_(resolve_metadata_topic(topic)),
-    rate_limit_hz_(std::max(0.0, options.rate_limit_hz))
+    NodeT * node, const std::string & topic, Callback callback, ShmSubscriberOptions options = {})
   {
-    if (node_ == nullptr) {
-      throw std::invalid_argument("node must not be null");
-    }
-    if (!callback_) {
-      throw std::invalid_argument("callback must not be empty");
-    }
-
-    subscription_ = node_->create_subscription<MetadataMessage>(
-      metadata_topic_,
-      options.qos,
-      [this](typename MetadataMessage::ConstSharedPtr meta) {metadata_callback(*meta);});
+    if (node == nullptr) {throw std::invalid_argument("node must not be null");}
+    if (!callback) {throw std::invalid_argument("callback must not be empty");}
+    auto state = std::make_shared<State>(std::move(callback), options.rate_limit_hz,
+        node->get_logger());
+    shm_transport::ShmSubscriberOptions transport_options;
+    transport_options.qos = options.qos;
+    transport_options.subscription_options = options.subscription_options;
+    transport_ = std::make_unique<shm_transport::ShmSubscriber<MetadataMessage>>(
+      *node, topic,
+      [state](std::vector<std::uint8_t> bytes, typename MetadataMessage::ConstSharedPtr metadata) {
+        const auto now = std::chrono::steady_clock::now();
+        if (state->last_callback && state->rate_limit_hz > 0.0 &&
+        std::chrono::duration<double>(now - *state->last_callback).count() <
+        1.0 / state->rate_limit_hz)
+        {
+          return;
+        }
+        try {
+          state->callback(Traits::decode(std::move(bytes), *metadata), *metadata);
+          state->last_callback = now;
+        } catch (const std::exception & error) {
+          RCLCPP_ERROR(state->logger, "Sensor SHM callback failed: %s", error.what());
+        }
+      }, transport_options);
   }
 
-  /// @brief Return the underlying ROS metadata subscription.
+  void close() {transport_->close();}
   typename rclcpp::Subscription<MetadataMessage>::SharedPtr subscription() const
   {
-    return subscription_;
+    return transport_->subscription();
   }
-
-  /// @brief Return the hidden metadata topic this subscriber listens to.
-  const std::string & metadata_topic() const noexcept
-  {
-    return metadata_topic_;
-  }
-
-  /// @brief Close the cached shared-memory mapping.
-  void close()
-  {
-    handle_.close();
-  }
+  std::string metadata_topic() const {return transport_->metadata_topic();}
 
 private:
-  void metadata_callback(const MetadataMessage & meta)
+  struct State
   {
-    const auto now = std::chrono::steady_clock::now();
-    if (!rate_limit_allows_callback(now)) {
-      return;
-    }
-
-    try {
-      auto payload = handle_.copy_payload(meta);
-      auto msg = Traits::decode(std::move(payload), meta);
-      callback_(std::move(msg), meta);
-      last_callback_time_ = now;
-    } catch (const ShmFrameInvalid & error) {
-      RCLCPP_DEBUG(
-        node_->get_logger(), "Dropped invalid shared-memory frame: %s", error.what());
-    } catch (const std::exception & error) {
-      RCLCPP_ERROR(
-        node_->get_logger(), "Shared-memory subscriber callback failed: %s", error.what());
-    }
-  }
-
-  bool rate_limit_allows_callback(const std::chrono::steady_clock::time_point now) const
-  {
-    if (rate_limit_hz_ <= 0.0 || !last_callback_time_.has_value()) {
-      return true;
-    }
-    const auto min_period = std::chrono::duration<double>(1.0 / rate_limit_hz_);
-    return now - last_callback_time_.value() >= min_period;
-  }
-
-  rclcpp::Node * node_;
-  Callback callback_;
-  std::string metadata_topic_;
-  double rate_limit_hz_{0.0};
-  ShmHandle handle_;
-  std::optional<std::chrono::steady_clock::time_point> last_callback_time_;
-  typename rclcpp::Subscription<MetadataMessage>::SharedPtr subscription_;
+    State(Callback value, double rate, rclcpp::Logger log)
+    : callback(std::move(value)), rate_limit_hz(std::max(0.0, rate)), logger(log) {}
+    Callback callback;
+    double rate_limit_hz;
+    rclcpp::Logger logger;
+    std::optional<std::chrono::steady_clock::time_point> last_callback;
+  };
+  std::unique_ptr<shm_transport::ShmSubscriber<MetadataMessage>> transport_;
 };
 
 using ShmCompressedImageSubscriber = ShmSubscriber<sensor_msgs::msg::CompressedImage>;

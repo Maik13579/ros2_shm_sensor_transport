@@ -41,7 +41,6 @@ class PointCloudTransportShmFixture : public ::testing::Test
 protected:
   static void SetUpTestSuite()
   {
-    ::setenv("ROS_LOG_DIR", "/tmp/point_cloud_transport_shm_test_logs", 1);
     ::setenv("RMW_IMPLEMENTATION", "rmw_fastrtps_cpp", 1);
     if (!rclcpp::ok()) {
       rclcpp::init(0, nullptr);
@@ -215,5 +214,5 @@ TEST_F(PointCloudTransportShmFixture, PublishesAndSubscribesThroughPointCloudTra
   EXPECT_EQ(received->row_step, cloud.row_step);
   EXPECT_EQ(received->is_dense, cloud.is_dense);
   EXPECT_EQ(received->data, cloud.data);
-  EXPECT_EQ(meta->slot_size, 32U);
+  EXPECT_EQ(meta->payload.payload_size, received->data.size());
 }

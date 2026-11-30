@@ -22,14 +22,14 @@ target_include_directories(${PROJECT_NAME} PUBLIC
   $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
   $<INSTALL_INTERFACE:include>
 )
-ament_target_dependencies(${PROJECT_NAME}
-  pluginlib
-  rclcpp
-  rviz_common
-  rviz_default_plugins
-  sensor_msgs
-  shm_sensor_transport
-  shm_sensor_transport_interfaces
+target_link_libraries(${PROJECT_NAME} PUBLIC
+  pluginlib::pluginlib
+  rclcpp::rclcpp
+  rviz_common::rviz_common
+  rviz_default_plugins::rviz_default_plugins
+  ${sensor_msgs_TARGETS}
+  shm_sensor_transport::shm_sensor_transport
+  ${shm_sensor_transport_interfaces_TARGETS}
 )
 
 pluginlib_export_plugin_description_file(rviz_common plugin_description.xml)
@@ -54,9 +54,9 @@ if(BUILD_TESTING)
 
   ament_add_gtest(test_pluginlib_loads test/test_pluginlib_loads.cpp)
   if(TARGET test_pluginlib_loads)
-    ament_target_dependencies(test_pluginlib_loads
-      pluginlib
-      rviz_common
+    target_link_libraries(test_pluginlib_loads
+      pluginlib::pluginlib
+      rviz_common::rviz_common
     )
   endif()
 endif()

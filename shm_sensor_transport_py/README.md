@@ -3,7 +3,8 @@
 `shm_sensor_transport_py` is the Python API for the shared-memory sensor
 transport. It can publish image, compressed-image, and point-cloud payloads to
 the shared-memory path and subscribe to metadata produced by C++ or Python
-publishers.
+publishers. Allocation, synchronization, validation, and copies are supplied by
+`shm_transport_py`.
 
 ## Publisher
 
@@ -18,6 +19,7 @@ pub = ShmPublisher(
     node,
     '/camera/image_raw',
     msg_type=Image,
+    name_prefix='ros2_shm_sensor',
     slot_count=8,
     slot_size_bytes=0,
 )
@@ -53,12 +55,13 @@ class ImageConsumer(Node):
 
     def on_image(self, msg, meta):
         self.get_logger().info(
-            f'received {msg.width}x{msg.height} from {meta.shm_name}')
+            f'received {msg.width}x{msg.height} from {meta.payload.shm_name}')
 
 
 rclpy.init()
 node = ImageConsumer()
 rclpy.spin(node)
+node.sub.close()
 node.destroy_node()
 rclpy.shutdown()
 ```
@@ -105,3 +108,16 @@ This package includes example subscribers:
 examples/image_cv2_subscriber.py
 examples/pointcloud_open3d_subscriber.py
 ```
+
+
+## Ownership and configuration
+
+Each publisher owns a uniquely named ring. `name_prefix` controls its prefix;
+`allow_resize=True` permits larger messages to allocate a larger ring. Empty
+payloads are supported. A publisher accepts one sensor message type, selected by
+`msg_type` or inferred from its first publication.
+
+Use `close()` or a context manager for both endpoints before destroying the node.
+Copies delivered to loaders remain valid after slots are reused or the publisher
+closes. `rate_limit_hz` limits loader and application callbacks after the core
+payload copy. `callback_group` selects a ROS callback group for the subscription.

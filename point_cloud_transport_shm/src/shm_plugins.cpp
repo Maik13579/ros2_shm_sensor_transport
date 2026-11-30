@@ -27,6 +27,7 @@
 #include <rclcpp/rclcpp.hpp>
 #include <sensor_msgs/msg/point_cloud2.hpp>
 
+#include "shm_sensor_transport/node_context.hpp"
 #include "shm_sensor_transport/shm_publisher.hpp"
 #include "shm_sensor_transport/shm_subscriber.hpp"
 
@@ -36,8 +37,19 @@
 #define POINT_CLOUD_TRANSPORT_SHM_HAS_PUBLISH_PTR 0
 #endif
 
+#ifdef SHM_POINT_CLOUD_NODE_INTERFACES
+#include <rclcpp/node_interfaces/node_interfaces.hpp>
+#endif
+
 namespace point_cloud_transport_shm
 {
+#ifdef SHM_POINT_CLOUD_NODE_INTERFACES
+using TransportInterfaces = rclcpp::node_interfaces::NodeInterfaces<
+  rclcpp::node_interfaces::NodeBaseInterface,
+  rclcpp::node_interfaces::NodeParametersInterface,
+  rclcpp::node_interfaces::NodeTopicsInterface,
+  rclcpp::node_interfaces::NodeLoggingInterface>;
+#endif
 
 namespace
 {
@@ -57,25 +69,27 @@ std::string parameter_prefix(const std::string & base_topic)
   return prefix;
 }
 
-template<typename T>
-T declare_or_get_parameter(rclcpp::Node & node, const std::string & name, const T & default_value)
+template<typename T, typename NodeT>
+T declare_or_get_parameter(NodeT & node, const std::string & name, const T & default_value)
 {
   try {
-    return node.declare_parameter<T>(name, default_value);
+    return node.template declare_parameter<T>(name, default_value);
   } catch (const rclcpp::exceptions::ParameterAlreadyDeclaredException &) {
-    return node.get_parameter(name).get_value<T>();
+    return node.get_parameter(name).template get_value<T>();
   }
 }
 
+template<typename NodeT>
 shm_sensor_transport::ShmPublisherOptions publisher_options(
-  rclcpp::Node & node,
+  NodeT & node,
   const std::string & base_topic,
   const rmw_qos_profile_t & custom_qos)
 {
   const auto prefix = parameter_prefix(base_topic);
   shm_sensor_transport::ShmPublisherOptions options;
   options.qos = make_qos(custom_qos);
-  options.shm_name = declare_or_get_parameter<std::string>(node, prefix + ".shm_name", "");
+  options.name_prefix = declare_or_get_parameter<std::string>(node, prefix + ".name_prefix",
+        "ros2_shm_sensor");
   options.slot_count = declare_or_get_parameter<int>(node, prefix + ".slot_count", 8);
   const auto slot_size = declare_or_get_parameter<std::int64_t>(
     node, prefix + ".slot_size_bytes", 0);
@@ -86,8 +100,9 @@ shm_sensor_transport::ShmPublisherOptions publisher_options(
   return options;
 }
 
+template<typename NodeT>
 shm_sensor_transport::ShmSubscriberOptions subscriber_options(
-  rclcpp::Node & node,
+  NodeT & node,
   const std::string & base_topic,
   const rmw_qos_profile_t & custom_qos)
 {
@@ -172,6 +187,16 @@ public:
   }
 
 protected:
+#ifdef SHM_POINT_CLOUD_NODE_INTERFACES
+  void advertiseImpl(
+    TransportInterfaces interfaces, const std::string & base_topic, rclcpp::QoS qos,
+    const rclcpp::PublisherOptions & options) override
+  {
+    shm_sensor_transport::NodeContext node(interfaces, options);
+    publisher_ = std::make_unique<shm_sensor_transport::ShmPointCloud2Publisher>(
+      &node, base_topic, publisher_options(node, base_topic, qos.get_rmw_qos_profile()));
+  }
+#endif
   void advertiseImpl(
     std::shared_ptr<rclcpp::Node> node,
     const std::string & base_topic,
@@ -245,6 +270,29 @@ public:
   }
 
 protected:
+#ifdef SHM_POINT_CLOUD_NODE_INTERFACES
+  void subscribeImpl(
+    TransportInterfaces interfaces, const std::string & base_topic,
+    const Callback & callback, rclcpp::QoS qos) override
+  {
+    subscribeImpl(interfaces, base_topic, callback, qos, rclcpp::SubscriptionOptions{});
+  }
+
+  void subscribeImpl(
+    TransportInterfaces interfaces, const std::string & base_topic,
+    const Callback & callback, rclcpp::QoS qos, rclcpp::SubscriptionOptions subscription_options)
+  override
+  {
+    shm_sensor_transport::NodeContext node(interfaces);
+    auto options = subscriber_options(node, base_topic, qos.get_rmw_qos_profile());
+    options.subscription_options = std::move(subscription_options);
+    subscriber_ = std::make_unique<shm_sensor_transport::ShmPointCloud2Subscriber>(
+      &node, base_topic,
+      [callback](sensor_msgs::msg::PointCloud2::UniquePtr msg, const auto &) {
+        callback(sensor_msgs::msg::PointCloud2::ConstSharedPtr(std::move(msg)));
+      }, options);
+  }
+#endif
   void subscribeImpl(
     std::shared_ptr<rclcpp::Node> node,
     const std::string & base_topic,
@@ -259,9 +307,11 @@ protected:
     const std::string & base_topic,
     const Callback & callback,
     rmw_qos_profile_t custom_qos,
-    rclcpp::SubscriptionOptions /*options*/) override
+    rclcpp::SubscriptionOptions subscription_options) override
   {
     node_ = std::move(node);
+    auto options = subscriber_options(*node_, base_topic, custom_qos);
+    options.subscription_options = std::move(subscription_options);
     subscriber_ = std::make_unique<shm_sensor_transport::ShmPointCloud2Subscriber>(
       node_.get(),
       base_topic,
@@ -272,7 +322,7 @@ protected:
         sensor_msgs::msg::PointCloud2::ConstSharedPtr shared_msg = std::move(msg);
         callback(shared_msg);
       },
-      subscriber_options(*node_, base_topic, custom_qos));
+      options);
   }
 
 private:

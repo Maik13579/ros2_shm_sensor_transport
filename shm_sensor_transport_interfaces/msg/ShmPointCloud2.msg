@@ -13,14 +13,7 @@
 
 std_msgs/Header header
 
-string shm_name
-uint32 slot_index
-uint64 sequence
-
-uint64 slot_offset
-uint64 slot_size
-uint64 payload_offset
-uint64 payload_size
+shm_transport_interfaces/ShmPayload payload
 
 uint32 height
 uint32 width

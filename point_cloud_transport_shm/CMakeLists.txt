@@ -17,14 +17,18 @@ add_library(${PROJECT_NAME} SHARED
   src/shm_plugins.cpp
 )
 target_compile_features(${PROJECT_NAME} PUBLIC cxx_std_17)
-ament_target_dependencies(${PROJECT_NAME}
-  pluginlib
-  point_cloud_transport
-  rclcpp
-  sensor_msgs
-  shm_sensor_transport
-  shm_sensor_transport_interfaces
+target_link_libraries(${PROJECT_NAME} PUBLIC
+  pluginlib::pluginlib
+  point_cloud_transport::point_cloud_transport
+  rclcpp::rclcpp
+  ${sensor_msgs_TARGETS}
+  shm_sensor_transport::shm_sensor_transport
+  ${shm_sensor_transport_interfaces_TARGETS}
 )
+
+if(point_cloud_transport_VERSION VERSION_GREATER_EQUAL "5.0.0")
+  target_compile_definitions(${PROJECT_NAME} PRIVATE SHM_POINT_CLOUD_NODE_INTERFACES)
+endif()
 
 pluginlib_export_plugin_description_file(point_cloud_transport plugin_description.xml)
 
@@ -46,16 +50,16 @@ if(BUILD_TESTING)
   ament_add_gtest(test_point_cloud_transport_shm test/test_point_cloud_transport_shm.cpp)
   if(TARGET test_point_cloud_transport_shm)
     target_link_libraries(test_point_cloud_transport_shm ${PROJECT_NAME})
-    ament_target_dependencies(test_point_cloud_transport_shm
-      pluginlib
-      point_cloud_transport
-      rclcpp
-      sensor_msgs
-      shm_sensor_transport
-      shm_sensor_transport_interfaces
+    target_link_libraries(test_point_cloud_transport_shm
+      pluginlib::pluginlib
+      point_cloud_transport::point_cloud_transport
+      rclcpp::rclcpp
+      ${sensor_msgs_TARGETS}
+      shm_sensor_transport::shm_sensor_transport
+      ${shm_sensor_transport_interfaces_TARGETS}
     )
     set_tests_properties(test_point_cloud_transport_shm PROPERTIES
-      ENVIRONMENT "RMW_IMPLEMENTATION=rmw_fastrtps_cpp;ROS_LOG_DIR=/tmp/point_cloud_transport_shm_test_logs"
+      ENVIRONMENT "RMW_IMPLEMENTATION=rmw_fastrtps_cpp;ROS_LOG_DIR=${CMAKE_CURRENT_BINARY_DIR}/ros_logs"
     )
   endif()
 endif()

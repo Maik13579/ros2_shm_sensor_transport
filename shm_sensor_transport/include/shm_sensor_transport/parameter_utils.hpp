@@ -26,7 +26,7 @@ struct RelayParameters
   std::string input_topic;
   std::string meta_topic;
   std::string status_topic;
-  std::string shm_name;
+  std::string name_prefix;
   int slot_count{8};
   std::uint64_t slot_size_bytes{0};
   bool allow_resize{false};

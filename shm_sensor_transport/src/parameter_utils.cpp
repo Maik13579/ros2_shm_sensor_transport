@@ -14,22 +14,10 @@
 #include "shm_sensor_transport/parameter_utils.hpp"
 
 #include <algorithm>
+#include <shm_transport/metadata.hpp>
 
 namespace shm_sensor_transport
 {
-
-namespace
-{
-
-std::string make_hidden_metadata_topic(const std::string & input_topic)
-{
-  if (!input_topic.empty() && input_topic.back() == '/') {
-    return input_topic + "_shm";
-  }
-  return input_topic + "/_shm";
-}
-
-}  // namespace
 
 RelayParameters declare_relay_parameters(
   rclcpp::Node & node,
@@ -38,12 +26,13 @@ RelayParameters declare_relay_parameters(
   RelayParameters params;
   params.input_topic = node.declare_parameter<std::string>(
     "common.input_topic", default_input_topic);
-  params.meta_topic = make_hidden_metadata_topic(params.input_topic);
+  params.meta_topic = shm_transport::resolve_metadata_topic(params.input_topic);
   params.status_topic = node.declare_parameter<std::string>("common.status_topic", "");
-  params.shm_name = node.declare_parameter<std::string>("common.shm_name", "");
+  params.name_prefix = node.declare_parameter<std::string>("common.name_prefix", "ros2_shm_sensor");
   params.slot_count = node.declare_parameter<int>("common.slot_count", 8);
-  params.slot_size_bytes = static_cast<std::uint64_t>(
-    node.declare_parameter<int>("common.slot_size_bytes", 0));
+  const auto capacity = node.declare_parameter<std::int64_t>("common.slot_size_bytes", 0);
+  if (capacity < 0) {throw std::invalid_argument("common.slot_size_bytes must be nonnegative");}
+  params.slot_size_bytes = static_cast<std::uint64_t>(capacity);
   params.allow_resize = node.declare_parameter<bool>("common.allow_resize", false);
   params.publish_status = node.declare_parameter<bool>("common.publish_status", false);
   params.status_rate = node.declare_parameter<double>("common.status_rate", 1.0);

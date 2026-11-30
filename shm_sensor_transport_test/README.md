@@ -1,46 +1,31 @@
 # shm_sensor_transport_test
 
-`shm_sensor_transport_test` contains integration tests and benchmark utilities
-for the shared-memory sensor transport packages.
+Sensor interoperability fixtures, a composable C++ image publisher, and an image
+benchmark runner for the shared-memory sensor transport packages.
 
-It provides test fixtures, a C++ benchmark image publisher component,
-launch-based integration coverage, and the Python benchmark runner used by the
-repository benchmark report.
+## Sensor exchange fixtures
 
-## Integration Tests
+The fixtures exchange Image, CompressedImage, and PointCloud2 messages between
+independent C++ and Python endpoints, checking sensor metadata and payload bytes.
+A relay fixture exercises a C++ image source, composable relay, and Python loader.
 
-The package includes launch-based tests that exercise a C++ image publisher,
-shared-memory relay, and Python subscriber path together.
+## Image benchmark
 
-Run the package tests from the workspace:
+The runner compares normal ROS image reception and shared-memory reception in
+separate Python subscriber processes. Both paths produce `sensor_msgs.msg.Image`
+and validate deterministic payload bytes.
 
-```bash
-source /opt/ros/${ROS_DISTRO}/setup.bash
-colcon test --base-paths /root/ros2_ws/src --packages-select shm_sensor_transport_test --event-handlers console_direct+
-colcon test-result --verbose
-```
-
-## Benchmarks
-
-The benchmark runner compares normal Python `sensor_msgs/msg/Image`
-subscription with Python shared-memory subscription. Both phases validate
-deterministic payload bytes.
-
-Example:
+Each phase publishes three unmeasured warm-up messages, waits one second, and
+then starts the measured stream. Initialization, warm-up messages, and the pause
+are excluded from latency, delivery counts, and the CPU measurement window.
 
 ```bash
-source /opt/ros/${ROS_DISTRO}/setup.bash
-source /root/ros2_ws/install/setup.bash
-ROS_LOG_DIR=/tmp/shm_sensor_transport_benchmark_logs \
 ros2 run shm_sensor_transport_test benchmark_image_transport \
-  --frames 600 \
-  --payload-size 1048576 \
-  --rate-hz 120 \
-  --timeout 30
+  --frames 600 --payload-size 1048576 --rate-hz 120 --subscribers 1
 ```
 
-Use `--subscribers N` to start multiple Python subscriber worker processes and
-measure inter-process subscriber scaling.
+`--warmup-frames` defaults to `3`; `--warmup-pause` defaults to `1.0` seconds.
+`--subscribers N` creates N separate Python worker processes. Slot retention is
+finite, and best-effort delivery counts must be read alongside latency and CPU.
 
-Recorded results and rerun commands live in the repository-level
-[`BENCHMARK.md`](../BENCHMARK.md).
+Current measurements and measurement details are in [BENCHMARK.md](../BENCHMARK.md).

@@ -1,8 +1,9 @@
 # shm_sensor_transport
 
 `shm_sensor_transport` contains the C++ implementation of the shared-memory
-transport path. It provides the shared-memory ring buffer, direct C++ publishers
-and subscribers, and relay components for existing ROS sensor topics.
+sensor adapters. It provides direct C++ publishers and subscribers, and relay
+components for existing ROS sensor topics. The `shm_transport` dependency owns
+allocation, synchronization, validation, and payload copying.
 
 The optional `image_transport` and `point_cloud_transport` integrations live in
 separate packages.
@@ -53,7 +54,7 @@ public:
       {
         RCLCPP_INFO(
           get_logger(), "received %ux%u from %s",
-          msg->width, msg->height, meta.shm_name.c_str());
+          msg->width, msg->height, meta.payload.shm_name.c_str());
       });
   }
 
@@ -125,9 +126,7 @@ Typical arguments map directly to the `common.*` relay parameters:
 
 ```bash
 ros2 launch shm_sensor_transport shm_image_relay.launch.py \
-  input_topic:=/camera/image_raw \
-  slot_count:=8 \
-  slot_size_bytes:=0
+  input_topic:=/camera/image_raw
 ```
 
 ## Parameters
@@ -137,11 +136,28 @@ Relay components use grouped parameters under `common`:
 | Parameter | Default | Meaning |
 | --- | ---: | --- |
 | `common.input_topic` | varies by relay | Normal ROS sensor topic to read. |
+| `common.name_prefix` | `ros2_shm_sensor` | Prefix of uniquely generated allocation names. |
 | `common.slot_count` | `8` | Number of shared-memory ring slots. |
 | `common.slot_size_bytes` | `0` | Fixed payload capacity per slot, or infer from first frame when zero. |
-| `common.allow_resize` | `true` | Allow resizing when an oversized frame arrives. |
-| `common.warn_on_oversized_frame` | `true` | Log when a frame exceeds the configured slot size. |
+| `common.allow_resize` | `false` | Allow resizing when an oversized frame arrives. |
+| `diagnostics.warn_on_oversized_frame` | `true` | Log when a frame exceeds the configured slot size. |
 | `common.publish_status` | `false` | Publish transport status messages. |
-| `common.status_topic` | derived | Optional status topic override. |
+| `common.status_topic` | empty | Optional status topic override. |
 
 Direct publishers use `ShmPublisherOptions` for the same slot sizing behavior.
+
+
+## Ownership and callbacks
+
+`ShmPublisherOptions::name_prefix` selects a naming prefix; the core generates a
+unique name for each allocation. Zero capacity infers it from the first frame.
+An empty first payload is valid. With resizing enabled, growth creates a new
+allocation and readers follow the new descriptor.
+
+`close()` stops an endpoint and releases its transport resources. Close endpoints
+before their owning node is destroyed. `ShmSubscriberOptions::subscription_options`
+can supply a callback group. Constructors also accept lifecycle node pointers;
+the owner controls lifecycle activation and teardown.
+
+`rate_limit_hz` limits sensor callback invocation. Descriptor reception and the
+core payload copy occur before that callback limit is applied.

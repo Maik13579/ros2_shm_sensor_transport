@@ -16,7 +16,7 @@ shm_sensor_transport:
     common:
       input_topic: "/camera/image_raw"
       status_topic: ""
-      shm_name: ""
+      name_prefix: "ros2_shm_sensor"
       slot_count: 8
       slot_size_bytes: 0
       allow_resize: false

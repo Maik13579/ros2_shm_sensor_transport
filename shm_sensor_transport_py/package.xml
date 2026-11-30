@@ -1,13 +1,15 @@
 <?xml version="1.0"?>
 <package format="3">
   <name>shm_sensor_transport_py</name>
-  <version>0.1.0</version>
+  <version>1.0.0</version>
   <description>Python publisher and subscriber API for shared-memory ROS 2 sensor transport.</description>
   <maintainer email="maik.knof@gmx.de">Maik Knof</maintainer>
   <license>Apache-2.0</license>
 
   <exec_depend>python3-numpy</exec_depend>
+  <buildtool_depend>python3-setuptools</buildtool_depend>
   <exec_depend>rclpy</exec_depend>
+  <exec_depend>shm_transport_py</exec_depend>
   <exec_depend>sensor_msgs</exec_depend>
   <exec_depend>shm_sensor_transport_interfaces</exec_depend>
 

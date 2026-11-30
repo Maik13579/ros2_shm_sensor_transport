@@ -17,13 +17,13 @@ add_library(${PROJECT_NAME} SHARED
   src/shm_plugins.cpp
 )
 target_compile_features(${PROJECT_NAME} PUBLIC cxx_std_17)
-ament_target_dependencies(${PROJECT_NAME}
-  image_transport
-  pluginlib
-  rclcpp
-  sensor_msgs
-  shm_sensor_transport
-  shm_sensor_transport_interfaces
+target_link_libraries(${PROJECT_NAME} PUBLIC
+  image_transport::image_transport
+  pluginlib::pluginlib
+  rclcpp::rclcpp
+  ${sensor_msgs_TARGETS}
+  shm_sensor_transport::shm_sensor_transport
+  ${shm_sensor_transport_interfaces_TARGETS}
 )
 
 pluginlib_export_plugin_description_file(image_transport plugin_description.xml)
@@ -46,16 +46,16 @@ if(BUILD_TESTING)
   ament_add_gtest(test_image_transport_shm test/test_image_transport_shm.cpp)
   if(TARGET test_image_transport_shm)
     target_link_libraries(test_image_transport_shm ${PROJECT_NAME})
-    ament_target_dependencies(test_image_transport_shm
-      image_transport
-      pluginlib
-      rclcpp
-      sensor_msgs
-      shm_sensor_transport
-      shm_sensor_transport_interfaces
+    target_link_libraries(test_image_transport_shm
+      image_transport::image_transport
+      pluginlib::pluginlib
+      rclcpp::rclcpp
+      ${sensor_msgs_TARGETS}
+      shm_sensor_transport::shm_sensor_transport
+      ${shm_sensor_transport_interfaces_TARGETS}
     )
     set_tests_properties(test_image_transport_shm PROPERTIES
-      ENVIRONMENT "RMW_IMPLEMENTATION=rmw_fastrtps_cpp;ROS_LOG_DIR=/tmp/image_transport_shm_test_logs"
+      ENVIRONMENT "RMW_IMPLEMENTATION=rmw_fastrtps_cpp;ROS_LOG_DIR=${CMAKE_CURRENT_BINARY_DIR}/ros_logs"
     )
   endif()
 endif()

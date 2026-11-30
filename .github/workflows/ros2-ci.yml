@@ -1,34 +1,55 @@
-name: Build and run ROS2 tests
+name: Build and run ROS 2 tests
 
 on:
   push:
-    branches: [ main ]
+    branches: [main]
   pull_request:
-    branches: [ main ]
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
 
 jobs:
   build:
     strategy:
+      fail-fast: false
       matrix:
-        rosdistro: [humble, jazzy, rolling]
-
+        rosdistro: [humble, jazzy, lyrical]
     runs-on: ubuntu-latest
-
-    continue-on-error: true
-
     container:
       image: ros:${{ matrix.rosdistro }}-ros-base
-
+    defaults:
+      run:
+        shell: bash
     steps:
-    - uses: actions/checkout@v2
-      with:
-        path: src/ros2_shm_sensor_transport
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+          path: src/ros2_shm_sensor_transport
 
-    - name: Install dependencies
-      run: rosdep update --include-eol-distros && apt-get update && rosdep install --from-path . -i -y --rosdistro ${{ matrix.rosdistro }}
+      - name: Install dependencies
+        run: |
+          mkdir -p /root/ros2_ws
+          ln -s "${GITHUB_WORKSPACE}/src" /root/ros2_ws/src
+          apt-get update
+          rosdep update
+          rosdep install --from-paths /root/ros2_ws/src -riy --rosdistro ${{ matrix.rosdistro }}
 
-    - name: Build tests
-      run: . /opt/ros/${{ matrix.rosdistro }}/setup.sh && colcon build --event-handlers console_cohesion+
+      - name: Build
+        working-directory: /root/ros2_ws
+        run: |
+          source /opt/ros/${{ matrix.rosdistro }}/setup.bash
+          export CMAKE_BUILD_PARALLEL_LEVEL=4 MAKEFLAGS=-j4
+          colcon build --base-paths /root/ros2_ws/src --event-handlers console_direct+ --cmake-args -DCMAKE_BUILD_TYPE=Release --executor sequential
 
-    - name: Run tests
-      run: . /opt/ros/${{ matrix.rosdistro }}/setup.sh && colcon test --event-handlers console_cohesion+ && colcon test-result --verbose
+      - name: Test
+        working-directory: /root/ros2_ws
+        run: |
+          source /opt/ros/${{ matrix.rosdistro }}/setup.bash
+          colcon test --base-paths /root/ros2_ws/src --event-handlers console_direct+
+
+      - name: Check test results
+        if: always()
+        working-directory: /root/ros2_ws
+        run: colcon test-result --verbose

@@ -17,6 +17,7 @@
 #include <algorithm>
 #include <chrono>
 #include <cstdint>
+#include <iostream>
 #include <string>
 
 namespace shm_sensor_transport_test
@@ -32,6 +33,10 @@ BenchmarkImagePublisherComponent::BenchmarkImagePublisherComponent(
   const auto rate_hz = std::max(1.0, declare_parameter<double>("rate_hz", 30.0));
   const auto start_delay_sec = std::max(0.0, declare_parameter<double>("start_delay_sec", 0.0));
 
+  warmup_frames_ = declare_parameter<int>("warmup_frames", 0);
+  warmup_frames_ = std::max(0, warmup_frames_);
+  warmup_pause_ = rclcpp::Duration::from_seconds(
+    std::max(0.0, declare_parameter<double>("warmup_pause_sec", 1.0)));
   payload_size_ = std::max(1, payload_size_);
   start_time_ = now() + rclcpp::Duration::from_seconds(start_delay_sec);
 
@@ -47,21 +52,40 @@ void BenchmarkImagePublisherComponent::publish_frame()
   if (now() < start_time_) {
     return;
   }
-  if (published_frames_ >= frame_count_) {
+  const bool warming_up = warmup_published_ < warmup_frames_;
+  if (!warming_up && !measurement_started_) {
+    if (warmup_frames_ > 0 && now() - warmup_finished_ < warmup_pause_) {
+      return;
+    }
+    std::cout << "SHM_BENCHMARK_MEASUREMENT_START " << now().nanoseconds() << std::endl;
+    measurement_started_ = true;
+    return;
+  }
+  if (!warming_up && published_frames_ >= frame_count_) {
     return;
   }
 
   auto msg = std::make_unique<sensor_msgs::msg::Image>();
-  fill_payload(*msg, published_frames_);
+  const auto sequence = warming_up ? warmup_published_ : published_frames_;
+  fill_payload(*msg, sequence);
   msg->header.stamp = now();
-  msg->header.frame_id = std::to_string(published_frames_);
+  msg->header.frame_id = warming_up ?
+    "warmup_" + std::to_string(sequence) : std::to_string(sequence);
   msg->height = 1U;
   msg->width = static_cast<std::uint32_t>(payload_size_);
   msg->encoding = "mono8";
   msg->is_bigendian = 0U;
   msg->step = static_cast<std::uint32_t>(payload_size_);
   publisher_->publish(std::move(msg));
-  ++published_frames_;
+  if (warming_up) {
+    ++warmup_published_;
+    if (warmup_published_ == warmup_frames_) {
+      warmup_finished_ = now();
+      std::cout << "SHM_BENCHMARK_WARMUP_COMPLETE " << warmup_finished_.nanoseconds() << std::endl;
+    }
+  } else {
+    ++published_frames_;
+  }
 }
 
 void BenchmarkImagePublisherComponent::fill_payload(

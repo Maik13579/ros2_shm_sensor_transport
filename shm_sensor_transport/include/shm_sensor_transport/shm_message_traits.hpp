@@ -26,13 +26,13 @@
 #include <shm_sensor_transport_interfaces/msg/shm_image.hpp>
 #include <shm_sensor_transport_interfaces/msg/shm_point_cloud2.hpp>
 
-#include "shm_sensor_transport/shm_ring_buffer.hpp"
+#include <shm_transport/metadata.hpp>
 
 namespace shm_sensor_transport
 {
 
 /// @brief Return the hidden shared-memory metadata topic for a normal sensor topic.
-std::string resolve_metadata_topic(const std::string & topic);
+using shm_transport::resolve_metadata_topic;
 
 /// @brief Metadata encode/decode traits for supported normal sensor message types.
 template<typename SensorMessageT>
@@ -50,19 +50,10 @@ struct ShmMessageTraits<sensor_msgs::msg::CompressedImage>
   }
 
   static MetadataMessage encode(
-    const sensor_msgs::msg::CompressedImage & msg,
-    const ShmRingBuffer & ring,
-    const WriteResult & write)
+    const sensor_msgs::msg::CompressedImage & msg)
   {
     MetadataMessage meta;
     meta.header = msg.header;
-    meta.shm_name = ring.name();
-    meta.slot_index = write.slot_index;
-    meta.sequence = write.sequence;
-    meta.slot_offset = write.payload_offset;
-    meta.slot_size = write.slot_size;
-    meta.payload_offset = write.payload_offset;
-    meta.payload_size = write.payload_size;
     meta.format = msg.format;
     return meta;
   }
@@ -90,19 +81,10 @@ struct ShmMessageTraits<sensor_msgs::msg::Image>
   }
 
   static MetadataMessage encode(
-    const sensor_msgs::msg::Image & msg,
-    const ShmRingBuffer & ring,
-    const WriteResult & write)
+    const sensor_msgs::msg::Image & msg)
   {
     MetadataMessage meta;
     meta.header = msg.header;
-    meta.shm_name = ring.name();
-    meta.slot_index = write.slot_index;
-    meta.sequence = write.sequence;
-    meta.slot_offset = write.payload_offset;
-    meta.slot_size = write.slot_size;
-    meta.payload_offset = write.payload_offset;
-    meta.payload_size = write.payload_size;
     meta.height = msg.height;
     meta.width = msg.width;
     meta.encoding = msg.encoding;
@@ -138,19 +120,10 @@ struct ShmMessageTraits<sensor_msgs::msg::PointCloud2>
   }
 
   static MetadataMessage encode(
-    const sensor_msgs::msg::PointCloud2 & msg,
-    const ShmRingBuffer & ring,
-    const WriteResult & write)
+    const sensor_msgs::msg::PointCloud2 & msg)
   {
     MetadataMessage meta;
     meta.header = msg.header;
-    meta.shm_name = ring.name();
-    meta.slot_index = write.slot_index;
-    meta.sequence = write.sequence;
-    meta.slot_offset = write.payload_offset;
-    meta.slot_size = write.slot_size;
-    meta.payload_offset = write.payload_offset;
-    meta.payload_size = write.payload_size;
     meta.height = msg.height;
     meta.width = msg.width;
     meta.fields = msg.fields;

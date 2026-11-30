@@ -30,7 +30,7 @@ class PointCloudConsumer(Node):
 
     def _on_cloud(self, cloud, meta):
         self.get_logger().info(
-            f"Received Open3D point cloud with {len(cloud.points)} points from {meta.shm_name}",
+            f"Received Open3D point cloud with {len(cloud.points)} points from {meta.payload.shm_name}",
             throttle_duration_sec=5.0,
         )
 

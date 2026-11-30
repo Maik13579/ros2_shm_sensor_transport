@@ -1,0 +1,3 @@
+[submodule "ros2_shm_transport"]
+	path = ros2_shm_transport
+	url = https://github.com/Maik13579/ros2_shm_transport.git

@@ -13,7 +13,8 @@
 
 import pytest
 
-from shm_sensor_transport_py.subscriber import ShmSubscriber, resolve_metadata_topic
+from shm_sensor_transport_py.subscriber import ShmSubscriber
+from shm_transport_py import resolve_metadata_topic
 
 
 def test_resolve_metadata_topic_appends_hidden_suffix():
