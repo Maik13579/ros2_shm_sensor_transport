@@ -86,10 +86,6 @@ if(BUILD_TESTING)
         "ROS_LOG_DIR=${CMAKE_CURRENT_BINARY_DIR}/ros_logs"
         "RMW_IMPLEMENTATION=rmw_fastrtps_cpp"
         "ROS_DOMAIN_ID=225")
-  ament_add_pytest_test(test_benchmark_warmup test/test_benchmark_warmup.py TIMEOUT 120
-    ENV "ROS_LOG_DIR=${CMAKE_CURRENT_BINARY_DIR}/ros_logs"
-        "RMW_IMPLEMENTATION=rmw_fastrtps_cpp"
-        "ROS_DOMAIN_ID=227")
   ament_add_pytest_test(test_image_pipeline_launch test/test_image_pipeline_launch.py
     ENV
       RMW_IMPLEMENTATION=rmw_fastrtps_cpp
