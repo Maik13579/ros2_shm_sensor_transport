@@ -19,10 +19,11 @@ applications can also use an independently installed core.
 | [shm_sensor_transport_py](shm_sensor_transport_py/README.md) | Python sensor adapters and ROS, NumPy, OpenCV, and Open3D loaders |
 | [image_transport_shm](image_transport_shm/README.md) | `shm` plugin for `image_transport` |
 | [point_cloud_transport_shm](point_cloud_transport_shm/README.md) | `shm` plugin for `point_cloud_transport` |
-| [adapted_image_transport](adapted_image_transport/README.md) | Image type adapters |
-| [adapted_point_cloud_transport](adapted_point_cloud_transport/README.md) | Point-cloud type adapters |
 | [shm_sensor_transport_rviz](shm_sensor_transport_rviz/README.md) | RViz image and point-cloud displays |
 | [shm_sensor_transport_test](shm_sensor_transport_test/README.md) | Sensor interoperability fixtures and benchmark tools |
+
+Type-adapted image and point-cloud publication is provided by
+[ros2_adapted_sensor_transport](https://github.com/Maik13579/ros2_adapted_sensor_transport).
 
 ## Data flow
 
